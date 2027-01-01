@@ -163,3 +163,20 @@ Copy this block. Keep the header current so another agent can resume without cha
 ### Initial handoff
 
 Roadmap created after B04. Documentation only. No new runtime verification. Last known preview used embedded PostgreSQL on API port 4410 and web preview 4173. Check before restarting. Next F01. Read the discrepancy in STATUS and compare the two cited Treasury publications before modifying any figures.
+
+### 2027-01-02 · UI redesign verification (task IDs U02, U04, U05 partial; remaining gates stay open)
+
+    Date / agent / task IDs / branch or workspace
+    2027-01-02 / River Pilot / U02, U04, U05 (partial audit and patch) / PC/my-tax-sa in My Tax SA-my-tax-sa
+    Completed and acceptance evidence
+    Rebuilt the public web surface as an iOS-native, mobile-first PWA: Ink/Paper tokens, editorial R100 landing with lazy chamfered/segmented R3F dial (touch scrub, snap, keyboard, reduced-motion and WebGL-off 2D fallback), capsule-column Budget vs Actual view, 3D-tilted Places province/metro deck with drill-down, Full/Partial/Baseline only coverage badges and vulekamali/eTenders provenance links, floating four-item bottom dock with spring indicator, My Tax private on-device estimate, chart-shaped skeletons/errors, PWA precache. Added strict worker Zod contracts for vulekamali, eTenders OCDS and Stats SA. Removed legacy monolithic Explore UI modules so the new surface owns the entry point.
+    Changed paths and relevant data or build versions
+    apps/web/src modular app (App.tsx, data.ts, lib, ui, components, views, styles), apps/web/src/main.tsx, apps/web/index.html, apps/web/vite.config.ts, apps/workers/contracts.mjs + schemas.mjs + opendata.mjs, packages/finance data consumed read-only, tests/*.e2e.ts, tests/schemas.test.ts, tests/spending.e2e.ts, tests/journey.mjs, e2e.config.ts, docs/STATUS.md, docs/PRODUCT.md. Vite build: lazy R100Dial chunk 898.63 kB (245.91 kB gzip), app index 453.12 kB (150.01 kB gzip).
+    Tests run, results, skipped checks and reason
+    pnpm test: 14 pass, 0 fail. pnpm build: exit 0 (tsc + Vite production build + PWA generateSW; 30 precache entries). node tests/api.mjs: pass. pnpm exec e2e run: 5 files / 6 tests pass. node tests/journey.mjs: chromium and webkit passed (WebKit launched with TEST_WEBKIT pointing at installed Playwright.exe because package revision webkit-2413 was missing). pnpm exec oxlint apps packages tests tools: exit 0. pnpm exec oxfmt --check apps packages tests tools e2e.config.ts: clean. Legacy tests/layout.mjs, tests/evidence.mjs, tests/interactions.mjs and tests/reports.mjs target removed Explore views and were not run; optional AI smoke test not run. No physical-device validation.
+    Open issues, decision needed, dependencies and owner
+    Current UI reads curated finance/municipal seed data; live server ingestion against vulekamali/eTenders/Stats SA has not been revalidated end to end. CSS partials exceed 150 lines (spending.css 281, sheet.css 216) where splitting would fragment component styles. Release gates U02/U04/U05 remain open for full accessibility, visual regression across 320–1920 px, pointer/touch hardware and performance evidence. No public deployment or commit made.
+    Running services, ports and local state worth preserving
+    Production preview started from worktree apps/web on port 4173 (check before restarting). API test server was ephemeral on port 4416. Preview serves worktree dist (index-DOEbBuYX.js, R100Dial-B72wi3FM.js).
+    Next ID and exact first action
+    F01 remains next financial gate. First action: compare the 2026/27 financial assets lines in Budget Highlights and archived Budget Review; do not change figures until both editions and the R100 presentation are reconciled. If continuing UI gates, address U02/U04/U05 gaps above.

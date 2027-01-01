@@ -1,0 +1,319 @@
+.scrubber {
+  display: flex;
+  gap: 8px;
+  margin-inline: -20px;
+  padding: 4px 20px 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.scrubber::-webkit-scrollbar,
+.capsule-scroll::-webkit-scrollbar,
+.place-deck::-webkit-scrollbar {
+  display: none;
+}
+
+.scrub-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-secondary);
+  scroll-snap-align: start;
+  transition:
+    background 0.22s var(--spring),
+    color 0.22s var(--spring),
+    border-color 0.2s;
+}
+
+.scrub-chip.is-active {
+  border-color: transparent;
+  background: var(--text);
+  color: var(--canvas);
+}
+
+.scrub-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.scrub-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.scrub-value {
+  font-size: 0.76rem;
+  opacity: 0.78;
+}
+
+.category-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.category-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 52ch;
+}
+
+.category-detail {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.category-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.category-share {
+  font-size: clamp(2rem, 8vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.delta-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 0.84rem;
+}
+
+.delta-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.delta-values {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.delta-chip {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.capsule-scroll {
+  display: flex;
+  gap: 6px;
+  margin-inline: -20px;
+  padding: 8px 20px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.capsule-col {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 66px;
+  padding: 6px 0;
+  border-radius: 20px;
+  color: var(--text-secondary);
+  scroll-snap-align: center;
+  transition: color 0.2s;
+}
+
+.capsule-col.is-selected {
+  color: var(--text);
+}
+
+.capsule-value {
+  font-size: 0.62rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.capsule-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 44px;
+  height: 150px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.capsule-sleeve {
+  position: absolute;
+  inset: auto 0 0;
+  border: 1px solid color-mix(in srgb, var(--c) 46%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+  transition: height 0.55s var(--spring);
+}
+
+.capsule-fill {
+  position: relative;
+  width: 24px;
+  margin-bottom: 7px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #fff 0%, var(--c) 34%, var(--c) 100%);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--c) 68%, transparent),
+    0 0 6px color-mix(in srgb, var(--c) 85%, transparent);
+  transition: height 0.55s var(--spring);
+}
+
+.capsule-col.is-selected .capsule-track {
+  border-color: color-mix(in srgb, var(--c) 72%, var(--hairline));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.capsule-name {
+  max-width: 66px;
+  min-height: 2.5em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.compare-note,
+.source-note {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.source-note a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.year-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.year-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.88rem;
+}
+
+.year-row:last-child {
+  border-bottom: 0;
+}
+
+.collected-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.collected-total {
+  font-family: var(--font-mono);
+  font-size: clamp(2.2rem, 10vw, 3.4rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.revenue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.revenue-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.revenue-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.revenue-bar {
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+}
+
+.revenue-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 14px rgb(255 255 255 / 22%);
+}
+
+.revenue-share {
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}

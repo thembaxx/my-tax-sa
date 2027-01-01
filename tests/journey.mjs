@@ -1,5 +1,6 @@
 import { chromium, webkit } from "playwright";
 import assert from "node:assert/strict";
+
 for (const engine of [chromium, webkit]) {
   const b = await engine.launch(
     engine === chromium
@@ -19,41 +20,66 @@ for (const engine of [chromium, webkit]) {
     p.on("console", (m) => {
       if (m.type() === "error") console.log(m.text().slice(0, 250));
     });
-    await p.goto("http://localhost:4173/");
-    await p.waitForTimeout(1300);
     const button = (name) => p.getByRole("button", { name, exact: true });
-    await button("Explore spending").click();
+    const dock = (name) =>
+      p.getByRole("navigation", { name: "Primary" }).getByRole("button", { name, exact: true });
+
+    await p.goto("http://localhost:4173/");
+    await p.getByRole("heading", { name: "Where does your R100 go?" }).waitFor();
+    await button("Open app").click();
     await p.getByRole("heading", { name: "Spending" }).waitFor();
-    await p.waitForTimeout(900);
-    await p.locator(".row").filter({ hasText: "Health" }).click();
+
+    await button("Health R11.63").click();
+    await p.getByRole("heading", { name: "Health", level: 3 }).waitFor();
     await button("Explore details").click();
-    await p.getByText("R11.63", { exact: true }).waitFor();
-    await button("Ask").click();
-    await button("Health spending").click();
-    await p.locator(".convo p").filter({ hasText: "11.63" }).waitFor();
+    await p.getByRole("heading", { name: "Health over time" }).waitFor();
     await button("Close").click();
-    await button("My tax").last().click();
-    await p.getByLabel("Gross salary").fill("25000");
-    await p.getByText("R21,441.88").waitFor();
-    await button("See where my tax goes").click();
-    await p.getByText("R3,381.00", { exact: true }).waitFor();
-    await button("Places").click();
-    await p.waitForTimeout(500);
-    await p.screenshot({ path: ".test/places.png" });
-    await p.getByRole("searchbox").fill("Franschhoek");
-    await p.locator("button.row").filter({ hasText: "Stellenbosch" }).click();
-    await p.getByText(/Audited total expenditure/).waitFor();
-    await button("Save").click();
-    await button("Tax collected").click();
-    await p.getByText("R2.01 trillion").waitFor();
+    await p.getByRole("button", { name: /^General public services:/ }).click();
+    await p.getByRole("status").getByText("R21,002.5m over plan").waitFor();
+
+    await dock("My Tax").click();
+    await p.getByRole("heading", { name: "My Tax" }).waitFor();
+    await p.getByLabel("Monthly salary").fill("25000");
+    await p.getByTestId("takehome").waitFor();
+    assert.equal((await p.getByTestId("takehome").textContent())?.trim(), "R21,441.88");
+    assert.equal(
+      await p.evaluate(() =>
+        JSON.stringify({ href: location.href, ...localStorage, ...sessionStorage }).includes(
+          "25000",
+        ),
+      ),
+      false,
+    );
+
+    await dock("Places").click();
+    await p.getByRole("heading", { name: "Places" }).waitFor();
+    await p.getByRole("button", { name: /^Gauteng/ }).click();
+    await p.getByRole("dialog").waitFor();
+    await p.getByRole("button", { name: /City of Johannesburg/ }).click();
+    await p.getByRole("heading", { name: "City of Johannesburg" }).waitFor();
+    assert.equal(
+      await p.getByRole("link", { name: "vulekamali" }).getAttribute("href"),
+      "https://vulekamali.gov.za/",
+    );
+    await button("Close").click();
+    await p.getByRole("dialog").waitFor({ state: "hidden" });
+
+    await dock("Collected").click();
+    await p.getByRole("heading", { name: "Collected" }).waitFor();
+    await p.locator(".collected-total").waitFor();
+    assert.match(await p.locator(".collected-total").textContent(), /2,010,340/);
+
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
     await context.setOffline(true);
     await p.reload({ waitUntil: "domcontentloaded" });
-    await p.getByText("R2.01 trillion").waitFor();
-    await button("My tax").last().click();
-    assert.equal(await p.getByLabel("Gross salary").inputValue(), "");
-    await button("Try R25,000 a month").click();
-    await p.getByText("R21,441.88").waitFor();
+    await p.getByRole("heading", { name: "Collected" }).waitFor();
+    await p.locator(".collected-total").waitFor();
+
+    await dock("My Tax").click();
+    await p.getByRole("heading", { name: "My Tax" }).waitFor();
+    assert.equal(await p.getByLabel("Monthly salary").inputValue(), "");
+    await p.getByLabel("Monthly salary").fill("25000");
+    assert.equal((await p.getByTestId("takehome").textContent())?.trim(), "R21,441.88");
     assert.deepEqual(errors, []);
     console.log(engine.name(), "journey passed");
   } finally {
