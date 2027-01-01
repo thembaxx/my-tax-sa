@@ -17,11 +17,10 @@ export function TaxRepack() {
   return (
     <section className="repack" data-testid="my-tax-repack" aria-labelledby="repack-title">
       <div className="repack-head">
-        <p className="eyebrow">Tactile repack</p>
+        <p className="eyebrow">Try a different mix · simulation</p>
         <h3 id="repack-title">Repack your R100</h3>
         <p className="repack-lede">
-          Move the amber sliders to reallocate every rand between income tax, VAT and fuel or other
-          levies. Changes happen as you drag and nothing leaves this device.
+          Change the mix of taxes in an imaginary R100. Your pay estimate stays the same.
         </p>
       </div>
 

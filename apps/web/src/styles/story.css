@@ -44,14 +44,15 @@
   will-change: transform, opacity;
 }
 
-.story-panel[aria-hidden="true"] {
+.story-panel[inert] {
   visibility: hidden;
+  pointer-events: none;
 }
 
 .story-title {
   max-width: 19ch;
   font-size: clamp(2rem, 6.4vw, 3.6rem);
-  line-height: 0.95;
+  line-height: 1.04;
 }
 
 .story-chrome {
@@ -159,7 +160,7 @@
     padding-inline: 0;
   }
 
-  .story-panel .lollipops {
+  .story-panel .fan {
     max-width: 820px;
   }
 }

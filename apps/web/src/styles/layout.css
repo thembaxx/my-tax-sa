@@ -281,3 +281,9 @@
   font-weight: 430;
   letter-spacing: -0.02em;
 }
+
+@media (max-width: 360px) {
+  .brand-name {
+    display: none;
+  }
+}

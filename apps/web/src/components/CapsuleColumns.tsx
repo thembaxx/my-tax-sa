@@ -61,13 +61,19 @@ export function CapsuleColumns({
             <span className="capsule-track" aria-hidden>
               <motion.span
                 className="capsule-sleeve"
-                initial={reduce ? false : { height: 0 }}
+                initial={reduce ? false : { scaleY: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileInView={{ scaleY: 1 }}
+                style={{ transformOrigin: "bottom" }}
                 animate={{ height: `${planPct}%` }}
                 transition={transition}
               />
               <motion.span
                 className="capsule-fill"
-                initial={reduce ? false : { height: 0 }}
+                initial={reduce ? false : { scaleY: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileInView={{ scaleY: 1 }}
+                style={{ transformOrigin: "bottom" }}
                 animate={{ height: `${actualPct}%` }}
                 transition={transition}
               >

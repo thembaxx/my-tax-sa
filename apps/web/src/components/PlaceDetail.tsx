@@ -8,7 +8,7 @@ export type Place = { id: string; name: string; total: number };
 
 export function PlaceDetail({ place, onBack }: { place: Place; onBack: () => void }) {
   const coverage = coverageOf(place.id);
-  const projects = release.national.projects.slice(0, 3);
+
   const tenders = release.national.contracts.slice(0, 3);
 
   return (
@@ -44,26 +44,14 @@ export function PlaceDetail({ place, onBack }: { place: Place; onBack: () => voi
         </ul>
       </section>
 
-      <section aria-labelledby="place-projects">
-        <h3 id="place-projects" className="sheet-section-title">
-          Infrastructure projects
-        </h3>
-        <ul className="plain-list">
-          {projects.map((project) => (
-            <li key={project.name} className="tender-row">
-              <strong>{project.name}</strong>
-              <span className="muted">
-                {project.stage} · {formatCompact(project.millions * 1_000_000)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section aria-labelledby="place-tenders">
         <h3 id="place-tenders" className="sheet-section-title">
           Recent tenders
         </h3>
+        <p className="sheet-note">
+          National examples from June and July 2026. These contracts have no verified link to{" "}
+          {place.name}. Award and contract amounts disagree, so values are hidden.
+        </p>
         <ul className="plain-list">
           {tenders.map((tender) => (
             <li key={tender.ocid + tender.id} className="tender-row">
@@ -72,8 +60,7 @@ export function PlaceDetail({ place, onBack }: { place: Place; onBack: () => voi
                 <LinkSimple size={13} weight="bold" aria-hidden />
               </a>
               <span className="muted">
-                {tender.buyer} · {tender.supplier || "Supplier not listed"} ·{" "}
-                {formatCompact(tender.amount)}
+                {tender.buyer} · {tender.supplier || "Supplier not listed"}
               </span>
             </li>
           ))}

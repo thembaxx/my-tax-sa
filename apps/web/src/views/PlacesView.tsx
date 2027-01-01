@@ -57,13 +57,19 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
       scrollLock.current = false;
       return;
     }
-    deck.scrollTo({ left, behavior: "smooth" });
+    deck.scrollTo({
+      left,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   }
 
   useEffect(() => {
     if (!jumpSignal) return;
     scrollToProvince(activeRef.current);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   }, [jumpSignal]);
 
   useEffect(
@@ -87,12 +93,18 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
   );
 
   function nudge(direction: number) {
-    deckRef.current?.scrollBy({ left: direction * 300, behavior: "smooth" });
+    deckRef.current?.scrollBy({
+      left: direction * 300,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   }
   function jump(index: number) {
     onActive(index);
     scrollToProvince(index);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   }
   function openProvince(index: number) {
     setPlace(null);
@@ -112,11 +124,10 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
   return (
     <div className="view wrap page">
       <header className="view-head">
-        <p className="eyebrow">Province &amp; metro deck</p>
+        <p className="eyebrow">South Africa · 9 provinces</p>
         <h2>Places</h2>
         <p className="view-lede">
-          Swipe through the nine provinces. Tap a card to open its metros, municipalities,
-          categories and recent tenders.
+          Swipe through the provinces. Tap a card to explore municipal spending.
         </p>
       </header>
 
@@ -148,8 +159,7 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
           <h3 id="overview-title">{activeName} at a glance</h3>
         </div>
         <p className="compare-note">
-          Ten largest municipal allocations in the audited baseline. Tap one for categories,
-          projects and recent tenders.
+          Up to ten municipalities ranked by audited spending in 2023/24. Tap one for the breakdown.
         </p>
         <ul className="place-list">
           {topRows.map((row) => (

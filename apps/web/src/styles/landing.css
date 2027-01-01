@@ -70,13 +70,13 @@
   max-width: 12ch;
   font-size: clamp(3.4rem, 15.5vw, 7rem);
   letter-spacing: -0.025em;
-  line-height: 0.88;
+  line-height: 0.99;
   text-wrap: balance;
 }
 
 .hero-r {
   color: var(--accent);
-  font-style: italic;
+  font-style: normal;
   letter-spacing: -0.01em;
 }
 

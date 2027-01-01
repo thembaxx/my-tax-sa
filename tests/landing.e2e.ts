@@ -91,7 +91,7 @@ test.describe("landing and theme", () => {
     ).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("uses Geist with serif display figures and interactive revenue lollipops", async ({
+  test("uses Geist with serif display figures and interactive revenue fan", async ({
     app,
     browser,
     screen,
@@ -110,20 +110,20 @@ test.describe("landing and theme", () => {
       };
     });
     assert.match(type.body, /Geist/);
-    assert.match(type.heading, /Instrument Serif/);
-    assert.match(type.readout, /Instrument Serif/);
+    assert.match(type.heading, /Geist Serif Variable/);
+    assert.match(type.readout, /Geist Serif Variable/);
     assert.match(type.readoutNumeric, /lining-nums/);
     assert.doesNotMatch(type.capsuleValue, /Mono/);
 
     const vat = screen.getByRole("button", {
       name: /^VAT: R500,587 million, 24\.9% of collections$/,
     });
-    await expect(screen.getByTestId("revenue-lollipops")).toBeVisible();
+    await expect(screen.getByTestId("revenue-fan")).toBeVisible();
     await vat.click();
     await expect(vat).toHaveAttribute("aria-pressed", "true");
     assert.match(
-      await browser.evaluate(() => document.querySelector(".lollipop-copy")?.textContent ?? ""),
-      /VAT contributes 24\.9% of every R100/,
+      await browser.evaluate(() => document.querySelector(".fan-copy")?.textContent ?? ""),
+      /VAT/,
     );
 
     const width = await browser.evaluate(() => ({

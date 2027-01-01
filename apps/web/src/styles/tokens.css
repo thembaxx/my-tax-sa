@@ -1,6 +1,6 @@
 @theme {
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: "Geist Serif Variable", "Iowan Old Style", Georgia, serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", monospace;
 }
 
@@ -41,7 +41,7 @@
   --glow-opacity: 0.42;
 
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: "Geist Serif Variable", "Iowan Old Style", Georgia, serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", monospace;
   --radius-sm: 12px;
   --radius-md: 18px;

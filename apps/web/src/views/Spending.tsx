@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
+import { Sculpture } from "../components/Sculpture";
+import { Projects } from "../components/Projects";
 import { Receipt } from "@phosphor-icons/react";
 import { budgetRows, years } from "../data";
 import { CapsuleCompare } from "../components/CapsuleCompare";
@@ -15,6 +17,19 @@ export function Spending() {
   const { fiscalYear } = usePrefs();
   const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
   const [active, setActive] = useState(0);
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = strip.current;
+    const chip = node?.children[active];
+    if (!node || !chip) return;
+    const a = node.getBoundingClientRect(),
+      b = chip.getBoundingClientRect();
+    if (b.left < a.left || b.right > a.right)
+      node.scrollBy({
+        left: b.left - a.left + (b.width - a.width) / 2,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
+  }, [active]);
   const [detailOpen, setDetailOpen] = useState(false);
   const selected = rows[active] ?? rows[0];
 
@@ -24,16 +39,18 @@ export function Spending() {
         <p className="eyebrow">National budget · R100 view</p>
         <h2>Spending</h2>
         <p className="view-lede">
-          Each category below shows its share of every R100 the national government plans to spend.
+          Thicker layers take a bigger share of the budget. Choose a layer to see what it funds.
         </p>
       </header>
 
       <section aria-labelledby="scrubber-title">
+        <Sculpture rows={rows} active={active} choose={setActive} />
+
         <div className="section-head">
-          <p className="eyebrow">{rows.length} functions · one rand each</p>
+          <p className="eyebrow">{rows.length} categories · R100 in total</p>
           <h3 id="scrubber-title">Choose a category</h3>
         </div>
-        <div className="scrubber" role="group" aria-label="Choose a spending category">
+        <div ref={strip} className="scrubber" role="group" aria-label="Choose a spending category">
           {rows.map((row, index) => (
             <button
               key={row.name}
@@ -79,12 +96,13 @@ export function Spending() {
 
       <section className="compare" aria-labelledby="compare-title">
         <div className="section-head">
-          <p className="eyebrow">Budget vs actual · R million</p>
+          <p className="eyebrow">2024/25 · R million</p>
           <h3 id="compare-title">Planned against what was spent</h3>
         </div>
         <CapsuleCompare />
       </section>
 
+      <Projects />
       <Sheet
         open={detailOpen}
         onOpenChange={setDetailOpen}

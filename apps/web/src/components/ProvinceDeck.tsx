@@ -4,7 +4,7 @@ import { coverageOfProvince, provinces } from "../data";
 import { CoverageBadge, ProvenanceLinks } from "../ui/Badges";
 import { SPRING } from "../lib/motion";
 import { cx } from "../lib/format";
-import { ScanOrbs } from "./ScanOrbs";
+import { Landscape } from "./Landscape";
 
 type DeckProps = {
   active: number;
@@ -51,8 +51,9 @@ export function ProvinceDeck({
       role="region"
       aria-label="Province carousel"
       onPointerDown={(event) => {
-        if (event.pointerType !== "mouse" || !deckRef.current) return;
         moved.current = false;
+        scrollLock.current = false;
+        if (event.pointerType !== "mouse" || !deckRef.current || event.button !== 0) return;
         drag.current = { x: event.clientX, left: deckRef.current.scrollLeft };
       }}
       onPointerMove={(event) => {
@@ -62,6 +63,9 @@ export function ProvinceDeck({
         deckRef.current.scrollLeft = drag.current.left - dx;
       }}
       onPointerUp={() => {
+        drag.current = null;
+      }}
+      onPointerCancel={() => {
         drag.current = null;
       }}
       onPointerLeave={() => {
@@ -84,9 +88,10 @@ export function ProvinceDeck({
             <button
               type="button"
               className="place-card-main"
-              aria-label={`${name} — ${coverage.label} data coverage, ${assessed.toLocaleString("en-US")} assessed taxpayers`}
+              aria-label={`${name} — ${coverage.label} data coverage, ${assessed.toLocaleString("en-US")} million rand in assessed personal income tax · 2024/25`}
               onClick={() => {
                 if (!moved.current) onOpen(index);
+                moved.current = false;
               }}
             >
               <span className="province-head">
@@ -114,9 +119,10 @@ export function ProvinceDeck({
                   </span>
                 )}
               </span>
-              <ScanOrbs province={index} />
+              <Landscape province={index} />
               <span className="place-card-metric">
-                {assessed.toLocaleString("en-US")} assessed taxpayers
+                R{assessed.toLocaleString("en-US")} million · personal income tax assessed in
+                2024/25
               </span>
               <CoverageBadge level={coverage.label} />
             </button>

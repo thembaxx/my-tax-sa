@@ -1,6 +1,6 @@
 # My Tax SA · Production checklist and agent handoff
 
-**State** Local preview. No public release. **Next** F01. **Active** None. **Blocked** None recorded for F01. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance). The 2027-01-02 U02 editorial typography/landing/scroll-story/data-viz pass is complete locally and recorded in the latest handoff; committed as 61af238 and pushed to origin/master.
+**State** Local preview. No public release. **Next** F01. **Active** None. **Blocked** None recorded for F01. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
 
 This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status](STATUS.md) records shipped behaviour and limitations, and [README](../README.md) covers local setup. Read [AGENTS.md](../AGENTS.md) first. The latest user instruction takes precedence. Keep these files consistent.
 
@@ -281,3 +281,16 @@ OpenCode / maintenance / local workspace, pushed to `master`.
     API on 127.0.0.1:4410 and production preview on 127.0.0.1:4173 served this verification (dist index-DJaANz-s.js, R100Split-Cu_2ag6n.js, index-YBYf4iuD.css) and were stopped afterwards; ports are free. Restart pnpm api and pnpm preview before browser tests.
     Next ID and exact first action
     F01 remains the next financial gate. First action: compare the 2026/27 financial assets lines in Budget Highlights and the archived Budget Review; do not change figures until both editions and the R100 presentation are reconciled. If continuing UI gates, first capture 320 px and 1920 px Ink/Paper baselines and run a broader WCAG 2.2 AA keyboard/modal audit.
+
+### 2027-01-02 · Codex · U02/U03/U05 design iteration
+- Local workspace. Geist Serif Variable replaces Instrument Serif. RevenueFan replaces RevenueLollipops on the landing story and Collected. Angle carries the source share. Ribs provide texture. Touch or drag, keyboard buttons and exact amounts are available. The motion story switches to static sections on short screens or reduced motion.
+- Updated apps/web typography, StoryScroll, Collected, styles, dependencies and tests/landing.e2e.ts. No financial data changes.
+- pnpm test 14 passed, build passed with large chunk warnings, API and admin checks passed, Chromium and WebKit journey passed, pnpm e2e 14 passed. Inspected .test/fan390.png, fan320.png and fan1366.png in Chromium emulation. Earlier overlay and narrow top bar collisions corrected. No physical device tests.
+- UI gates stay open for the full theme, width, motion and assistive technology matrix. Preview 4173 and API 4410 started locally with automatic imports off. No deployment.
+- Next F01. Compare both 2026/27 financial asset lines before changing figures.
+
+### 2027-01-02 | U02-U05 | Cross-app motion pass
+
+- Added shared R100 and PAYE layers, illustrated province deck, Geist Serif, revenue fan, scroll transitions and dated project histories. Fixed stale routes, controls behind the dock and inconsistent chip heights.
+- Passed pnpm format, lint, build, test (14), node tests/api.mjs, node tests/sculpture.mjs, node tests/journey.mjs (Chromium and WebKit) and pnpm e2e (14). Inspected 390x844 and 1440x900 previews. Software WebGL only. Hardware refresh rate, assistive technology and full viewport matrix still open.
+- Preview 4173 and API 4410 running locally with automatic imports off. No deployment. Next F01, reconcile the two 2026/27 financial asset lines before changing figures.

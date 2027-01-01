@@ -1,7 +1,7 @@
 import { PROVENANCE, revenue } from "../data";
 import { TAX_HISTORY } from "../lib/series";
 import { PulseTimeline } from "../components/PulseTimeline";
-import { RevenueLollipops } from "../components/RevenueLollipops";
+import { RevenueFan } from "../components/RevenueFan";
 
 const total = revenue.reduce((sum, [, value]) => sum + value, 0);
 const formattedTotal = total.toLocaleString("en-US");
@@ -15,10 +15,7 @@ export function Collected() {
       <header className="view-head">
         <p className="eyebrow">Tax collected · 2025/26</p>
         <h2>Collected</h2>
-        <p className="view-lede">
-          Before government can spend a rand, it has to collect it. Here is where the money comes
-          from.
-        </p>
+        <p className="view-lede">See how much each tax contributed to every R100 collected.</p>
       </header>
 
       <section className="collected-card" aria-labelledby="collected-total">
@@ -33,8 +30,8 @@ export function Collected() {
         </p>
         <p className="muted">R million collected by SARS in 2025/26.</p>
         <div className="collected-meta" aria-hidden>
-          <span>{revenue.length} tax heads</span>
-          <span>Nominal receipts</span>
+          <span>{revenue.length} tax groups</span>
+          <span>2025/26</span>
           <span>National</span>
         </div>
       </section>
@@ -44,7 +41,7 @@ export function Collected() {
           <p className="eyebrow">Receipts by source</p>
           <h3 id="revenue-title">Where it comes from</h3>
         </div>
-        <RevenueLollipops />
+        <RevenueFan />
       </section>
 
       <section aria-labelledby="history-title">

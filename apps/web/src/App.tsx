@@ -1,5 +1,5 @@
-import { lazy, Suspense, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { lazy, Suspense, useState, useLayoutEffect } from "react";
+import { MotionConfig, motion } from "motion/react";
 import { useRoute } from "./lib/router";
 import { useTheme } from "./lib/theme";
 import { ChartBoundary, ChartSkeleton, InlineError } from "./ui/States";
@@ -19,6 +19,12 @@ const MyTax = lazy(() => import("./views/MyTax").then((m) => ({ default: m.MyTax
 const ALIASES: Record<string, string> = { tax: "my-tax", revenue: "collected" };
 const APP_ROUTES = ["spending", "places", "collected", "my-tax"];
 
+function ResetScroll() {
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+  return null;
+}
 export function App() {
   const { dark, theme, setTheme } = useTheme();
   const { route: raw, go } = useRoute();
@@ -69,36 +75,35 @@ export function App() {
                 </div>
               }
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={route}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {onLanding && <Landing go={go} dark={dark} />}
-                  {route === "spending" && <Spending />}
-                  {route === "places" && (
-                    <PlacesView
-                      active={placesActive}
-                      onActive={setPlacesActive}
-                      jumpSignal={placeJump}
+              <motion.div
+                key={route}
+                initial={{ opacity: 0.45, y: 9 }}
+                animate={{ opacity: 1, y: 0 }}
+
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ResetScroll />
+                {onLanding && <Landing go={go} dark={dark} />}
+                {route === "spending" && <Spending />}
+                {route === "places" && (
+                  <PlacesView
+                    active={placesActive}
+                    onActive={setPlacesActive}
+                    jumpSignal={placeJump}
+                  />
+                )}
+                {route === "collected" && <Collected />}
+                {route === "my-tax" && <MyTax />}
+                {!onLanding && !inApp && (
+                  <div className="wrap page">
+                    <InlineError
+                      title="Page not found"
+                      detail="That link does not match a view in this app."
+                      onRetry={() => go("home")}
                     />
-                  )}
-                  {route === "collected" && <Collected />}
-                  {route === "my-tax" && <MyTax />}
-                  {!onLanding && !inApp && (
-                    <div className="wrap page">
-                      <InlineError
-                        title="Page not found"
-                        detail="That link does not match a view in this app."
-                        onRetry={() => go("home")}
-                      />
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
+                  </div>
+                )}
+              </motion.div>
             </Suspense>
           </ChartBoundary>
         </main>
