@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.1",
-    "@fontsource-variable/geist-mono": "^5",
+    "@fontsource-variable/geist-mono": "^6",
     "@fontsource-variable/inter": "^5",
     "@fontsource-variable/manrope": "^5",
     "@huggingface/transformers": "3.8.1",
