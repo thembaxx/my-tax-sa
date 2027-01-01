@@ -1,7 +1,14 @@
 import { useMemo, useState } from "react";
 import { payroll, salaryText } from "../../../../packages/finance";
 import { Money } from "../ui/Money";
+import { Select } from "../ui/Select";
 import { formatMoney, percent } from "../lib/format";
+
+const AGE_OPTIONS = [
+  { value: "0", label: "Under 65" },
+  { value: "1", label: "65 to 74" },
+  { value: "2", label: "75 and older" },
+];
 
 export function TaxSalary() {
   const [salary, setSalary] = useState("");
@@ -48,14 +55,15 @@ export function TaxSalary() {
         </label>
         {invalidSalary && <p className="field-error">Enter a salary like 25,000.</p>}
 
-        <label className="field" htmlFor="age">
-          <span>Age</span>
-          <select id="age" value={age} onChange={(event) => setAge(Number(event.target.value))}>
-            <option value={0}>Under 65</option>
-            <option value={1}>65 to 74</option>
-            <option value={2}>75 and older</option>
-          </select>
-        </label>
+        <div className="field">
+          <span id="age-label">Age</span>
+          <Select
+            label="Age"
+            value={String(age)}
+            onValueChange={(next) => setAge(Number(next))}
+            options={AGE_OPTIONS}
+          />
+        </div>
 
         <label className="field" htmlFor="retirement">
           <span>Monthly retirement contribution</span>

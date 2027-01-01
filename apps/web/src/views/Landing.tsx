@@ -5,6 +5,8 @@ import { budgetRows } from "../data";
 import { R100SplitHost } from "../components/R100SplitHost";
 import { StoryScroll } from "../components/StoryScroll";
 import { SPRING } from "../lib/motion";
+import { usePrefs } from "../lib/prefs";
+import { Button } from "../ui/Button";
 
 const staggger: Variants = {
   hidden: {},
@@ -44,7 +46,8 @@ const features = [
 ] as const;
 
 export function Landing({ go, dark }: { go: (route: string) => void; dark: boolean }) {
-  const rows = useMemo(() => budgetRows(1), []);
+  const { fiscalYear, shortYear } = usePrefs();
+  const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
   const [active, setActive] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -63,7 +66,7 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
         <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
           <motion.div variants={staggger} initial="hidden" animate="show" className="hero-copy">
             <motion.p variants={rise} className="eyebrow">
-              South Africa · 2026/27 budget
+              South Africa · {shortYear()} budget
             </motion.p>
             <motion.h1
               id="hero-title"
@@ -76,6 +79,14 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
               Every rand of national spending, split into one hundred tiles. Scrub the field, then
               follow the money down to your province, your municipality and your payslip.
             </motion.p>
+            <motion.div variants={rise} className="hero-actions">
+              <Button
+                trailing={<ArrowRight size={17} weight="bold" aria-hidden />}
+                onClick={() => go("spending")}
+              >
+                Open app
+              </Button>
+            </motion.div>
           </motion.div>
 
           <motion.div

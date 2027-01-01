@@ -2,6 +2,9 @@ export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
 }
 
+/** Alias kept for shadcn-style primitives. */
+export const sx = cx;
+
 export function formatMoney(value: number, decimals = 2) {
   return (
     "R" +

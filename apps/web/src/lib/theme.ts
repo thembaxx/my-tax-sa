@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-type Theme = "system" | "light" | "dark";
+export type Theme = "system" | "light" | "dark";
 const KEY = "my-tax-sa-theme";
 
 function readTheme(): Theme {

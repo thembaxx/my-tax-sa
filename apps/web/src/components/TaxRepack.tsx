@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { REPACK_BUCKETS, REPACK_DEFAULT, repackShares, type RepackKey } from "../lib/repack";
+import { Slider } from "../ui/Slider";
 
 const MIN = 5;
 const MAX = 80;
@@ -50,18 +51,16 @@ export function TaxRepack() {
                   R{count}
                 </span>
               </div>
-              <input
+              <Slider
                 className="repack-slider"
-                type="range"
+                label={`${bucket.name} weight`}
+                valueText={`${count} rand of every R100, ${share} percent`}
+                value={weights[bucket.key]}
                 min={MIN}
                 max={MAX}
                 step={1}
-                value={weights[bucket.key]}
-                aria-label={`${bucket.name} weight`}
-                aria-valuetext={`${count} rand of every R100, ${share} percent`}
-                data-testid={`repack-slider-${bucket.key}`}
-                style={{ "--pct": `${count}%` } as React.CSSProperties}
-                onChange={(event) => adjust(bucket.key, Number(event.target.value))}
+                testId={`repack-slider-${bucket.key}`}
+                onValueChange={(value) => adjust(bucket.key, value)}
               />
               <span className="repack-sub muted mono">
                 {share}% share · weight {weights[bucket.key]}

@@ -19,7 +19,8 @@
   align-items: center;
   flex-shrink: 0;
   gap: 8px;
-  padding: 8px 14px;
+  height: 40px;
+  padding: 0 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -51,7 +52,6 @@
 
 .scrub-value {
   font-size: 0.76rem;
-  opacity: 0.78;
 }
 
 .category-card {

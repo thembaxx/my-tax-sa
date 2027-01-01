@@ -27,6 +27,10 @@
   animation: sheet-rise 0.32s var(--spring);
 }
 
+.sheet.drawer {
+  max-height: min(90dvh, 820px);
+}
+
 .sheet-grabber {
   width: 36px;
   height: 4px;

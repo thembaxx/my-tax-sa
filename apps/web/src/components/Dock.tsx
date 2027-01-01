@@ -22,11 +22,14 @@ export function Dock({ route, go }: { route: string; go: (to: string) => void })
     <nav className="dock" aria-label="Primary">
       {DESTINATIONS.map(({ route: id, label, Icon }) => {
         const active = route === id;
+        const weight = active ? "fill" : "regular";
         return (
           <button
             key={id}
             type="button"
             className={cx("dock-item", active && "is-active")}
+            aria-label={label}
+            title={label}
             aria-current={active ? "page" : undefined}
             onClick={() => go(id)}
           >
@@ -38,12 +41,12 @@ export function Dock({ route, go }: { route: string; go: (to: string) => void })
               />
             )}
             <Icon
-              size={22}
-              weight={active ? "fill" : "regular"}
+              size={24}
+              weight={weight}
+              data-weight={weight}
               className="dock-icon"
               aria-hidden
             />
-            <span className="dock-label">{label}</span>
           </button>
         );
       })}

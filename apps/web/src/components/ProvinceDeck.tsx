@@ -12,15 +12,23 @@ type DeckProps = {
   onActive: (index: number) => void;
   onOpen: (index: number) => void;
   deckRef: RefObject<HTMLDivElement | null>;
+  scrollLock: RefObject<boolean>;
 };
 
-export function ProvinceDeck({ active, railVisible, onActive, onOpen, deckRef }: DeckProps) {
+export function ProvinceDeck({
+  active,
+  railVisible,
+  onActive,
+  onOpen,
+  deckRef,
+  scrollLock,
+}: DeckProps) {
   const drag = useRef<{ x: number; left: number } | null>(null);
   const moved = useRef(false);
 
   function onScroll() {
     const el = deckRef.current;
-    if (!el) return;
+    if (!el || scrollLock.current) return;
     const center = el.scrollLeft + el.clientWidth / 2;
     let best = active;
     let bestDist = Infinity;

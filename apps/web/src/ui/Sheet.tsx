@@ -1,26 +1,36 @@
 import type { ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "@phosphor-icons/react";
+import { sx } from "../lib/format";
 import { IconButton } from "./Button";
 
-type SheetProps = {
+export type SheetProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
   eyebrow?: string;
   children: ReactNode;
   footer?: ReactNode;
+  className?: string;
 };
 
-export function Sheet({ open, onOpenChange, title, eyebrow, children, footer }: SheetProps) {
+function ModalSheet({
+  open,
+  onOpenChange,
+  title,
+  eyebrow,
+  children,
+  footer,
+  className,
+}: SheetProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="sheet-overlay" />
-        <Dialog.Content className="sheet" aria-describedby={undefined}>
+        <Dialog.Content className={sx("sheet", className)} aria-describedby={undefined}>
           <div className="sheet-grabber" aria-hidden />
           <header className="sheet-header">
-            <div>
+            <div className="sheet-heading">
               {eyebrow && <small className="eyebrow">{eyebrow}</small>}
               <Dialog.Title className="sheet-title">{title}</Dialog.Title>
             </div>
@@ -36,4 +46,14 @@ export function Sheet({ open, onOpenChange, title, eyebrow, children, footer }: 
       </Dialog.Portal>
     </Dialog.Root>
   );
+}
+
+/** shadcn-style bottom sheet for settings and record detail. */
+export function Sheet(props: SheetProps) {
+  return <ModalSheet {...props} />;
+}
+
+/** shadcn-style bottom drawer used by the Ask surface. */
+export function Drawer(props: SheetProps) {
+  return <ModalSheet {...props} className={sx("drawer", props.className)} />;
 }

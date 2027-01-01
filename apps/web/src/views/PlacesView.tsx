@@ -9,10 +9,19 @@ import { PlaceRow } from "../components/PlaceRow";
 import { ProvinceDeck } from "../components/ProvinceDeck";
 import { ProvinceRail } from "../components/ProvinceRail";
 
-export function PlacesView() {
+type PlacesProps = {
+  active: number;
+  onActive: (index: number) => void;
+  jumpSignal: number;
+};
+
+export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
   const deckRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const scrollLock = useRef(false);
+  const scrollTimer = useRef<number | null>(null);
+  const activeRef = useRef(active);
+  activeRef.current = active;
   const [railVisible, setRailVisible] = useState(false);
   const [province, setProvince] = useState<number | null>(null);
   const [place, setPlace] = useState<Place | null>(null);
@@ -27,6 +36,42 @@ export function PlacesView() {
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  function scrollToProvince(index: number) {
+    const deck = deckRef.current;
+    const card = deck?.querySelector<HTMLElement>(`[data-province="${index}"]`);
+    if (!deck || !card) return;
+    const left = card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2;
+    const reduce =
+      typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollLock.current = true;
+    if (scrollTimer.current) window.clearTimeout(scrollTimer.current);
+    scrollTimer.current = window.setTimeout(
+      () => {
+        scrollLock.current = false;
+      },
+      reduce ? 0 : 650,
+    );
+    if (reduce) {
+      deck.scrollLeft = left;
+      scrollLock.current = false;
+      return;
+    }
+    deck.scrollTo({ left, behavior: "smooth" });
+  }
+
+  useEffect(() => {
+    if (!jumpSignal) return;
+    scrollToProvince(activeRef.current);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [jumpSignal]);
+
+  useEffect(
+    () => () => {
+      if (scrollTimer.current) window.clearTimeout(scrollTimer.current);
+    },
+    [],
+  );
 
   const activeName = provinces[active]?.[0] ?? "";
   const rows = useMemo(() => municipalitiesInProvince(active), [active]);
@@ -45,15 +90,8 @@ export function PlacesView() {
     deckRef.current?.scrollBy({ left: direction * 300, behavior: "smooth" });
   }
   function jump(index: number) {
-    setActive(index);
-    const deck = deckRef.current;
-    const card = deck?.querySelector<HTMLElement>(`[data-province="${index}"]`);
-    if (deck && card) {
-      deck.scrollTo({
-        left: card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2,
-        behavior: "smooth",
-      });
-    }
+    onActive(index);
+    scrollToProvince(index);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function openProvince(index: number) {
@@ -74,7 +112,7 @@ export function PlacesView() {
   return (
     <div className="view wrap page">
       <header className="view-head">
-        <p className="eyebrow">Province & metro deck</p>
+        <p className="eyebrow">Province &amp; metro deck</p>
         <h2>Places</h2>
         <p className="view-lede">
           Swipe through the nine provinces. Tap a card to open its metros, municipalities,
@@ -87,9 +125,10 @@ export function PlacesView() {
       <ProvinceDeck
         active={active}
         railVisible={railVisible}
-        onActive={setActive}
+        onActive={onActive}
         onOpen={openProvince}
         deckRef={deckRef}
+        scrollLock={scrollLock}
       />
       <div ref={sentinelRef} className="rail-sentinel" aria-hidden />
 
@@ -117,7 +156,7 @@ export function PlacesView() {
             <PlaceRow
               key={row.id}
               row={{ id: row.id, name: row.name, total: row.total }}
-              onOpen={(place) => openPlace(active, place)}
+              onOpen={(next) => openPlace(active, next)}
             />
           ))}
         </ul>

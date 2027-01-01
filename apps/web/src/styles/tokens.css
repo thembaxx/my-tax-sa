@@ -12,7 +12,7 @@
   --hairline: #cfcac0;
   --text: #0d0d0d;
   --text-secondary: #66625b;
-  --text-tertiary: #8c8880;
+  --text-tertiary: #66625b;
 
   /* Data colours only: never chrome */
   --mint: #7dffb3;
@@ -24,10 +24,14 @@
   --yellow: #ffee66;
   --lime: #a3e635;
   --amber: #f59e0b;
-  --accent: #ff5a2c;
+  --accent: #c2410c;
 
   --btn-bg: #0d0d0d;
   --btn-fg: #f6f4ef;
+  --dock-inactive: #66625b;
+  --dock-active: #f3efe6;
+  --dock-indicator-bg: #141416;
+  --dock-indicator-border: #2c2c30;
   --shadow-soft: 0 18px 48px rgb(13 13 13 / 8%);
   --shadow-dock: 0 14px 40px rgb(13 13 13 / 16%);
   --glow-opacity: 0.32;
@@ -53,11 +57,16 @@
   --surface-soft: #0a0a0a;
   --hairline: #262629;
   --text: #f3efe6;
-  --text-secondary: #8c8880;
-  --text-tertiary: #8c8880;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #a1a1aa;
 
   --btn-bg: #f3efe6;
   --btn-fg: #0a0a0a;
+  --dock-inactive: #a1a1aa;
+  --dock-active: #ffffff;
+  --dock-indicator-bg: #242429;
+  --dock-indicator-border: #3a3a41;
+  --accent: #ff7a4d;
   --shadow-soft: 0 22px 60px rgb(0 0 0 / 55%);
   --shadow-dock: 0 18px 46px rgb(0 0 0 / 72%);
   --glow-opacity: 0.5;

@@ -35,11 +35,69 @@
 }
 
 .topbar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+}
+
+.topbar-side {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 56px;
+  min-width: 0;
+}
+
+.topbar-side.is-end {
+  justify-content: flex-end;
+}
+
+.topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.topbar-btn {
+  border-color: color-mix(in srgb, var(--hairline) 78%, transparent);
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.topbar-context {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+  max-width: 100%;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: 0.94rem;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.topbar-context > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-context:hover {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+
+.topbar-context.is-static {
+  cursor: default;
+}
+
+.topbar-context.is-static:hover {
+  background: none;
 }
 
 .brand {
@@ -115,6 +173,8 @@
   place-items: center;
   width: 40px;
   height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   flex-shrink: 0;
   border-radius: 999px;
   border: 1px solid var(--hairline);
@@ -139,7 +199,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
+  height: 44px;
+  min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
   border: 1px solid transparent;
@@ -176,7 +237,8 @@
 }
 
 .button.sm {
-  min-height: 36px;
+  height: 40px;
+  min-height: 40px;
   padding: 0 14px;
   font-size: 0.84rem;
 }

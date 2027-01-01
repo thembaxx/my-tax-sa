@@ -29,7 +29,15 @@ test.describe("landing and theme", () => {
       "rgb(0, 0, 0)",
     );
 
-    await screen.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(screen.getByRole("button", { name: /Switch to (light|dark) theme/ })).toHaveCount(
+      0,
+    );
+
+    await screen.getByRole("button", { name: "Settings" }).click();
+    const dialog = screen.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { name: "Settings", level: 2 })).toBeVisible();
+    await expect(dialog.getByText("Preferences")).toBeVisible();
+    await dialog.getByRole("tab", { name: "Paper Light" }).click();
 
     await expect(screen.getByTestId("app")).toHaveAttribute("data-theme", "light");
     assert.equal(
@@ -38,7 +46,12 @@ test.describe("landing and theme", () => {
       ),
       "rgb(238, 235, 228)",
     );
-    await expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+    assert.equal(await browser.evaluate(() => localStorage.getItem("my-tax-sa-theme")), "light");
+
+    await dialog.getByRole("tab", { name: "Ink Dark" }).click();
+    await expect(screen.getByTestId("app")).toHaveAttribute("data-theme", "dark");
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(screen.getByRole("dialog")).toBeHidden();
   });
 
   test("scrubs the 2D field across tiles and updates the tabular readout", async ({

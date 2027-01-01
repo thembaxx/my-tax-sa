@@ -85,64 +85,7 @@
 }
 
 .repack-slider {
-  width: 100%;
-  height: 40px;
   margin: 0;
-  background: transparent;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.repack-slider::-webkit-slider-runnable-track {
-  height: 8px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    90deg,
-    var(--amber) 0 var(--pct),
-    var(--surface-soft) var(--pct) 100%
-  );
-}
-
-.repack-slider::-webkit-slider-thumb {
-  width: 28px;
-  height: 28px;
-  margin-top: -11px;
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow:
-    0 4px 14px rgb(0 0 0 / 30%),
-    0 0 16px color-mix(in srgb, var(--amber) 55%, transparent);
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.repack-slider::-moz-range-track {
-  height: 8px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    90deg,
-    var(--amber) 0 var(--pct),
-    var(--surface-soft) var(--pct) 100%
-  );
-}
-
-.repack-slider::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 30%);
-}
-
-.repack-slider:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 4px;
-  border-radius: var(--radius-pill);
 }
 
 .repack-foot {

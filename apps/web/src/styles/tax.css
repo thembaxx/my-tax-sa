@@ -26,7 +26,8 @@
 }
 
 .field input,
-.field select {
+.field select,
+.field .select-trigger {
   width: 100%;
   min-height: 46px;
   padding: 0 14px;
@@ -46,9 +47,17 @@
 }
 
 .field input:focus-visible,
-.field select:focus-visible {
+.field select:focus-visible,
+.field .select-trigger:focus-visible {
   border-color: var(--text-secondary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.field .select-trigger {
+  width: 100%;
+  max-width: none;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .input-wrap {

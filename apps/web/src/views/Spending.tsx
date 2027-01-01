@@ -9,9 +9,11 @@ import { Sheet } from "../ui/Sheet";
 import { ProvenanceLinks } from "../ui/Badges";
 import { SPRING } from "../lib/motion";
 import { cx, formatMoney } from "../lib/format";
+import { usePrefs } from "../lib/prefs";
 
 export function Spending() {
-  const rows = useMemo(() => budgetRows(1), []);
+  const { fiscalYear } = usePrefs();
+  const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
   const [active, setActive] = useState(0);
   const [detailOpen, setDetailOpen] = useState(false);
   const selected = rows[active] ?? rows[0];

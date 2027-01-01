@@ -57,7 +57,7 @@
 }
 
 .place-card-index span {
-  opacity: 0.6;
+  color: var(--text-secondary);
 }
 
 .place-card-title {

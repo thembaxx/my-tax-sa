@@ -121,7 +121,6 @@ small,
   color: var(--text-tertiary);
   font-size: 0.7em;
   font-weight: 500;
-  opacity: 0.76;
 }
 
 .muted {
@@ -135,7 +134,7 @@ small,
 }
 
 .page {
-  padding-bottom: calc(172px + var(--safe-bottom));
+  padding-bottom: calc(206px + var(--safe-bottom));
 }
 
 .sr-only {

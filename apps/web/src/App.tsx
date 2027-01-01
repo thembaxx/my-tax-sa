@@ -1,12 +1,12 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { ArrowRight, CaretLeft } from "@phosphor-icons/react";
 import { useRoute } from "./lib/router";
 import { useTheme } from "./lib/theme";
-import { ThemeToggle } from "./ui/ThemeToggle";
-import { Button, IconButton } from "./ui/Button";
 import { ChartBoundary, ChartSkeleton, InlineError } from "./ui/States";
 import { Dock } from "./components/Dock";
+import { TopBar } from "./components/TopBar";
+import { SettingsSheet } from "./components/SettingsSheet";
+import { ChatHost } from "./components/ChatHost";
 import { Landing } from "./views/Landing";
 
 const Spending = lazy(() => import("./views/Spending").then((m) => ({ default: m.Spending })));
@@ -17,25 +17,23 @@ const Collected = lazy(() => import("./views/Collected").then((m) => ({ default:
 const MyTax = lazy(() => import("./views/MyTax").then((m) => ({ default: m.MyTax })));
 
 const ALIASES: Record<string, string> = { tax: "my-tax", revenue: "collected" };
-
-function Brand({ go }: { go: (to: string) => void }) {
-  return (
-    <button type="button" className="brand" onClick={() => go("home")} aria-label="My Tax SA home">
-      <span className="brand-mark" aria-hidden>
-        R100
-      </span>
-      <span className="brand-name">My Tax SA</span>
-    </button>
-  );
-}
+const APP_ROUTES = ["spending", "places", "collected", "my-tax"];
 
 export function App() {
-  const { dark, toggle } = useTheme();
+  const { dark, theme, setTheme } = useTheme();
   const { route: raw, go } = useRoute();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [placesActive, setPlacesActive] = useState(0);
+  const [placeJump, setPlaceJump] = useState(0);
   const route = ALIASES[raw] ?? raw;
   const onLanding = route === "home";
-  const appRoutes = ["spending", "places", "collected", "my-tax"];
-  const inApp = appRoutes.includes(route);
+  const inApp = APP_ROUTES.includes(route);
+
+  function pickProvince(index: number) {
+    setPlacesActive(index);
+    setPlaceJump((value) => value + 1);
+    if (route !== "places") go("places");
+  }
 
   return (
     <MotionConfig reducedMotion="user">
@@ -43,29 +41,14 @@ export function App() {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <header className="topbar" role="banner">
-          <div className="topbar-inner wrap">
-            {inApp ? (
-              <IconButton label="Back to overview" onClick={() => go("home")}>
-                <CaretLeft size={20} weight="bold" />
-              </IconButton>
-            ) : (
-              <Brand go={go} />
-            )}
-            <div className="topbar-actions">
-              <ThemeToggle dark={dark} onToggle={toggle} />
-              {onLanding && (
-                <Button
-                  size="sm"
-                  icon={<ArrowRight size={15} weight="bold" aria-hidden />}
-                  onClick={() => go("spending")}
-                >
-                  Open app
-                </Button>
-              )}
-            </div>
-          </div>
-        </header>
+        <TopBar
+          route={route}
+          inApp={inApp}
+          go={go}
+          onSettings={() => setSettingsOpen(true)}
+          placesActive={placesActive}
+          onPickProvince={pickProvince}
+        />
 
         <main id="main" className={inApp ? "app-main" : "app-main is-landing"}>
           <ChartBoundary
@@ -96,7 +79,13 @@ export function App() {
                 >
                   {onLanding && <Landing go={go} dark={dark} />}
                   {route === "spending" && <Spending />}
-                  {route === "places" && <PlacesView />}
+                  {route === "places" && (
+                    <PlacesView
+                      active={placesActive}
+                      onActive={setPlacesActive}
+                      jumpSignal={placeJump}
+                    />
+                  )}
                   {route === "collected" && <Collected />}
                   {route === "my-tax" && <MyTax />}
                   {!onLanding && !inApp && (
@@ -114,7 +103,18 @@ export function App() {
           </ChartBoundary>
         </main>
 
-        {inApp && <Dock route={route} go={go} />}
+        {inApp && (
+          <>
+            <ChatHost />
+            <Dock route={route} go={go} />
+          </>
+        )}
+        <SettingsSheet
+          open={settingsOpen}
+          onOpenChange={setSettingsOpen}
+          theme={theme}
+          setTheme={setTheme}
+        />
       </div>
     </MotionConfig>
   );

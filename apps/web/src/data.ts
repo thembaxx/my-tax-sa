@@ -34,6 +34,7 @@ export function budgetRows(yearIndex: number) {
 }
 
 export const release = { national, municipal, detail };
+export const municipalRows = municipal.rows;
 export { years, revenue, provinces };
 
 export const DETAIL_LABELS: Record<string, string> = {
