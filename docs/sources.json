@@ -1,0 +1,117 @@
+{
+  "comparison": {
+    "checked": "2027-01-01T18:26:29.278Z",
+    "sha256": "884caa11dbbb60157c43b9baab695be2228fef67139a31358cdf38b9fc71b2ac",
+    "url": [
+      "https://archive.treasury.gov.za/documents/national%20budget/2024/review/FullBR.pdf",
+      "https://archive.treasury.gov.za/documents/national%20budget/2026/review/FullBR.pdf"
+    ],
+    "pages": [
+      266,
+      259
+    ],
+    "normalized": "fe4db2f95370f643ded610104acb11766100d0aea04498946cd9feec2733ad67"
+  },
+  "contracts": {
+    "checked": "2027-01-01T18:26:31.207Z",
+    "sha256": "3ea4bbfa2c2e084e8b888f014ea5ade4fc0ee2be810e679a31fa4184239ac025",
+    "url": [
+      "https://data.etenders.gov.za/Home/DownloadFile/?fileName=01062026.json",
+      "https://data.etenders.gov.za/Home/DownloadFile/?fileName=01072026.json"
+    ],
+    "normalized": "9c4520930ecfa06e5c13c9047e147d8970524dbbbef0d699c6ff8c3093810d8a"
+  },
+  "budget": {
+    "checked": "2027-01-01T18:08:31.229Z",
+    "sha256": "79d6ce446ced3edafa8010e93e873efe67037f79b954704fd467493dcb0ab2f8",
+    "url": "https://www.treasury.gov.za/documents/National%20Budget/2026/2026%20Budget%20Highlights.pdf",
+    "pages": [
+      1
+    ],
+    "normalized": "405143366334fa591a56c99e8a6e3559e2f8ceedacc7e73d5e7d38ae7134d644"
+  },
+  "tax": {
+    "checked": "2027-01-01T18:09:14.505Z",
+    "sha256": "3b3c3330f7c9a392913812e86b574d0a03942d999a1c226bfbf472d969cfee89",
+    "url": "https://www.sars.gov.za/wp-content/uploads/Docs/TaxStats/2026TaxStats/2026-Tax-Statistics-Main-document.pdf",
+    "pages": [
+      32,
+      80
+    ],
+    "normalized": "3e53614bc7335be09f2b3ce8728d4a199c69b43cbece3cee5f28a7d7573ea2d6"
+  },
+  "projects": {
+    "checked": "2027-01-01T18:09:16.654Z",
+    "sha256": "3eafdcfc79f386b5e01e46f54bb239037465393f1ab09948391fe4149ddf06b3",
+    "url": "https://archive.treasury.gov.za/documents/national%20budget/2026/review/FullBR.pdf",
+    "pages": [
+      196
+    ],
+    "normalized": "780be733840298f4de8c47a2f159f2821b603e0a3ec0d093fc2f0ca2f89fb30c"
+  },
+  "4400": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%224400%22&aggregates=amount.sum",
+    "sha256": "e8efb4e8575e2111d4ecfae39af4c90c03b3dcf36d65c0ae27053daa1b959019"
+  },
+  "1800": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%221800%22&aggregates=amount.sum",
+    "sha256": "73fef05327d4c7213bdc021d3164eb08e9123f60b8453960ef0934625203bf0d"
+  },
+  "2023": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2023%7Camount_type.code:AUDA%7Cfinancial_period.period:2023%7Citem.code:%224400%22&aggregates=amount.sum",
+    "sha256": "cba3d4cb5691fac96cdf7980215c2d2baedeb9efd0c02381bee4806265e7fd0e"
+  },
+  "2025": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2025%7Camount_type.code:AUDA%7Cfinancial_period.period:2025%7Citem.code:%224400%22&aggregates=amount.sum",
+    "sha256": "97184fac6e5c5d80046514cb72d074c1408da14fbe74e555dbcebb7e16111402"
+  },
+  "2900": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%222900%22&aggregates=amount.sum",
+    "sha256": "15ea99896c982e9de0b815a200928bbd75d295e6c5eba2f9e84501351c89311b"
+  },
+  "3100": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%223100%22&aggregates=amount.sum",
+    "sha256": "ab04a09a899ce8ad6a0874625a638974e4d90240d0fdc8785cc6d8b641ac9f34"
+  },
+  "3200": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%223200%22&aggregates=amount.sum",
+    "sha256": "bf065530455de3fbc69689ed6dc47fbc55aac84200f4d0b0eec068e15d8d3716"
+  },
+  "3300": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%223300%22&aggregates=amount.sum",
+    "sha256": "0182cf763f5a997fd06ea7701b709707025ad2837f61ba6e46fef0522931f595"
+  },
+  "3800": {
+    "checked": "2027-01-01T15:17:21.784Z",
+    "url": "https://municipaldata.treasury.gov.za/api/cubes/incexp_v2/aggregate?drilldown=demarcation.code%7Cdemarcation.label%7Citem.code%7Citem.label&cut=financial_year_end.year:2024%7Camount_type.code:AUDA%7Cfinancial_period.period:2024%7Citem.code:%223800%22&aggregates=amount.sum",
+    "sha256": "0769894c3d0055646266143d0da18a9a795d7d0cccb5dc6b419652d7ee4c831e"
+  },
+  "history": {
+    "checked": "2027-01-02",
+    "url": "https://archive.treasury.gov.za/documents/national%20budget/2025May/review/FullBR.pdf#page=200",
+    "sha256": "859c7a8c8da4bf73a9ffd8828fca4e16c0ad53d2d4b638e3b6f629ce214090d7"
+  },
+  "payroll": {
+    "checked": "2027-01-02",
+    "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf",
+    "sha256": "ec7c3e806b7f70159c56a01cc3ffa2769762da173131beb57c168755271238c2"
+  },
+  "uif": {
+    "checked": "2027-01-02",
+    "url": "https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/",
+    "sha256": "9a092d4ec884247865790eda8af46ce7b01c07f69cfd7393b49469dfcd44d7ec"
+  },
+  "sdl": {
+    "checked": "2027-01-02",
+    "url": "https://www.sars.gov.za/types-of-tax/skills-development-levy/",
+    "sha256": "0d036a71bd01d3b1d4fbbd6b82745bf2a0eb70134072092100568fcb69f1c33c"
+  }
+}

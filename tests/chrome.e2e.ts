@@ -299,8 +299,8 @@ test.describe("native chrome, settings and ask", () => {
     await screen.getByLabel("Ask where your R100 goes").fill("Tell me about Gauteng");
     await screen.getByLabel("Ask where your R100 goes").press("Enter");
     const answer = screen.getByTestId("chat-answer");
-    await expect(answer).toContainText("Gauteng has");
-    await expect(answer).toContainText("SARS residence figures");
+    await expect(answer).toContainText("Gauteng had R283,327 million");
+    await expect(answer).toContainText("personal income tax assessed for 2024/25");
     assert.equal(await browser.evaluate(() => document.querySelectorAll(".chat-caret").length), 0);
     await expect(screen.getByRole("link", { name: "SARS Tax Statistics 2026" })).toBeVisible();
   });

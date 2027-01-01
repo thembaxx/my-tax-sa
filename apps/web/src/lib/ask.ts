@@ -152,7 +152,7 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
       .join(", ");
     return {
       text: `In the ${year}, the three largest shares of every R100 are ${top}. Tap a category on the landing page or ask about one by name for its full detail.`,
-      sources: [SRC.review, SRC.vulekamali],
+      sources: [SRC.highlights, SRC.review],
     };
   }
 
@@ -181,8 +181,8 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
     const [name, assessed] = provinces[provinceIndex];
     const coverage = coverageOfProvince(provinceIndex);
     return {
-      text: `${name} has ${assessed.toLocaleString("en-US")} assessed individual taxpayers in the SARS residence figures. Municipal baseline coverage is ${coverage.label} (${coverage.available} of ${coverage.total} tracked fields). Residence assessments are separate from provincial transfers.`,
-      sources: [SRC.sars, SRC.vulekamali],
+      text: `${name} had R${assessed.toLocaleString("en-US")} million in personal income tax assessed for 2024/25, based on where taxpayers lived. Municipal baseline coverage is ${coverage.label} (${coverage.available} of ${coverage.total} tracked fields). Residence assessments are separate from provincial transfers.`,
+      sources: [SRC.sars, SRC.municipal],
     };
   }
 
@@ -195,7 +195,7 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
     const coverage = coverageOf(row.id);
     const province = provinces[provinceOf(row.id)]?.[0] ?? "South Africa";
     return {
-      text: `${row.name} (${province}) has an audited baseline allocation of ${formatMoney(row.total / 1e6, 1)} million for the year ending June 2024. Data coverage is ${coverage.label}: ${coverage.available} of ${coverage.total} tracked spending fields are reported.`,
+      text: `${row.name} (${province}) has audited spending of ${formatMoney(row.total / 1e6, 1)} million for the year ending June 2024. Data coverage is ${coverage.label}: ${coverage.available} of ${coverage.total} tracked financial fields are reported.`,
       sources: [SRC.municipal, SRC.vulekamali],
     };
   }

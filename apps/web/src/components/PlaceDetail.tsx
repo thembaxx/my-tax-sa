@@ -1,5 +1,6 @@
+import { motion } from "motion/react";
 import { CaretLeft, LinkSimple } from "@phosphor-icons/react";
-import { DETAIL_KEYS, DETAIL_LABELS, coverageOf, detailValue, release } from "../data";
+import { DATA_COLORS, DETAIL_LABELS, coverageOf, detailValue, release } from "../data";
 import { formatCompact } from "../lib/format";
 import { CoverageBadge, ProvenanceLinks } from "../ui/Badges";
 import { IconButton } from "../ui/Button";
@@ -21,32 +22,67 @@ export function PlaceDetail({ place, onBack }: { place: Place; onBack: () => voi
       </div>
       <ProvenanceLinks />
 
-      <section aria-labelledby="place-categories">
-        <h3 id="place-categories" className="sheet-section-title">
-          Spending categories
-        </h3>
-        <p className="sheet-note">
-          Audited baseline totals for {place.name}. {coverage.available} of {coverage.total} fields
-          reported.
-        </p>
-        <ul className="category-rows">
-          {DETAIL_KEYS.map((key) => {
-            const value = detailValue(key, place.id);
-            return (
-              <li key={key} className="category-row">
-                <span>{DETAIL_LABELS[key] ?? key}</span>
-                <span className={value === undefined ? "muted" : "place-detail-value"}>
-                  {value === undefined ? "Not reported" : formatCompact(value)}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
+      <p className="sheet-note">
+        {coverage.available} of {coverage.total} additional figures reported for {place.name}.
+      </p>
+      {[
+        { title: "Audited spending", keys: ["2023", "4400", "2025"] },
+        { title: "Spending categories", keys: ["3100", "3200", "3300", "3800"] },
+        { title: "Revenue", keys: ["2900", "1800"] },
+      ].map(({ title, keys }, i) => {
+        const values = keys.map((key) =>
+          key === "4400" ? place.total : detailValue(key, place.id),
+        );
+        const peak = Math.max(1, ...values.map((n) => Math.abs(n ?? 0)));
+        return (
+          <section key={title}>
+            <h3 className="sheet-section-title">{title}</h3>
+            <p className="sheet-note">
+              {
+                [
+                  "Totals for each financial year",
+                  "2023/24 · Selected costs",
+                  "2023/24 · Property rates are part of total revenue",
+                ][i]
+              }
+            </p>
+            <ul className="municipal-lines">
+              {keys.map((key, j) => {
+                const value = values[j];
+                const url =
+                  key === "4400"
+                    ? release.municipal.url
+                    : release.detail[key as keyof typeof release.detail].url;
+                return (
+                  <li key={key}>
+                    <a href={url} target="_blank" rel="noreferrer">
+                      <span>
+                        {key === "4400" ? "2023/24" : DETAIL_LABELS[key]}{" "}
+                        <LinkSimple size={13} aria-hidden />
+                      </span>
+                      <b>{value === undefined ? "Not reported" : formatCompact(value)}</b>
+                    </a>
+                    {value !== undefined && (
+                      <div aria-hidden>
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: Math.abs(value) / peak }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.36, delay: j * 0.04 }}
+                          style={{ background: DATA_COLORS[[3, 0, 7][i]] }}
+                        />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
       <section aria-labelledby="place-tenders">
         <h3 id="place-tenders" className="sheet-section-title">
-          Recent tenders
+          National contracts
         </h3>
         <p className="sheet-note">
           National examples from June and July 2026. These contracts have no verified link to{" "}

@@ -58,3 +58,7 @@ SHA-256 on retrieval
 
 - Highlights 79D6CE446CED3EDAFA8010E93E873EFE67037F79B954704FD467493DCB0AB2F8
 - Review 3EAFDCFC79F386B5E01E46F54BB239037465393F1AB09948391FE4149DDF06B3
+
+## F02 release inventory
+
+[Displayed metrics](METRICS.md) and [source checks](sources.json) cover the bundled public app, including manually entered facts and derived views. The release matched the local API at review. This is a point-in-time inventory. Runtime data still comes from the bundled snapshots. National job versions and nine local query results have regression checks. Detail digests cover normalized values. The local and province answers now use audited spending and assessed rand amounts. Local details distinguish spending history, selected costs, revenue and national contracts. The shared tile map skips zero shares. F03 still needs to evaluate how tiny positive shares appear.

@@ -11,11 +11,11 @@ const tailTotal = formattedTotal.slice(cut);
 
 export function Collected() {
   return (
-    <div className="view wrap page">
+    <div className="view wrap page receipts">
       <header className="view-head">
         <p className="eyebrow">Tax collected · 2025/26</p>
         <h2>Collected</h2>
-        <p className="view-lede">See how much each tax contributed to every R100 collected.</p>
+        <p className="view-lede">Where did each R100 come from?</p>
       </header>
 
       <section className="collected-card" aria-labelledby="collected-total">
@@ -28,12 +28,7 @@ export function Collected() {
           <span className="figure-dim">{tailTotal}</span>
           <span className="figure-unit">m</span>
         </p>
-        <p className="muted">R million collected by SARS in 2025/26.</p>
-        <div className="collected-meta" aria-hidden>
-          <span>{revenue.length} tax groups</span>
-          <span>2025/26</span>
-          <span>National</span>
-        </div>
+        <p className="muted">Million rand collected by SARS</p>
       </section>
 
       <section aria-labelledby="revenue-title">
@@ -54,8 +49,8 @@ export function Collected() {
 
       <p className="source-note">
         Source:{" "}
-        <a href={PROVENANCE.sars} target="_blank" rel="noreferrer">
-          SARS Tax Statistics 2026
+        <a href={PROVENANCE.sars + "#page=32"} target="_blank" rel="noreferrer">
+          SARS Tax Statistics 2026, Table 1.5
         </a>
         . Values are nominal collections in rand million.
       </p>

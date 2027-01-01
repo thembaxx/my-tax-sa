@@ -39,9 +39,9 @@ export { years, revenue, provinces };
 
 export const DETAIL_LABELS: Record<string, string> = {
   "1800": "Property rates",
-  "2022": "Revenue before capital transfers",
-  "2023": "Service charges",
-  "2025": "Other revenue",
+
+  "2023": "2022/23",
+  "2025": "2024/25",
   "2900": "Revenue before capital transfers and contributions",
   "3100": "Employee costs",
   "3200": "Councillor remuneration",

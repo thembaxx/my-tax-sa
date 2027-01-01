@@ -50,7 +50,7 @@ export function SettingsSources() {
         >
           <span className="settings-copy">
             <span className="settings-label">Coverage &amp; Freshness</span>
-            <small>What is reviewed, seeded and dated</small>
+            <small>Which years and records are included</small>
           </span>
           <CaretDown
             className={sx("settings-chevron", coverageOpen && "is-open")}

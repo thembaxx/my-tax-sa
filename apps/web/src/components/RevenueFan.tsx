@@ -1,7 +1,8 @@
 import { useId, useRef, useState } from "react";
 import {
   motion,
-  useMotionValue,
+  useScroll,
+  useSpring,
   useReducedMotion,
   useTransform,
   type MotionValue,
@@ -69,7 +70,11 @@ function Petals({
 }
 
 export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
-  const still = useMotionValue(1);
+  const flower = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: flower, offset: ["start end", "center center"] });
+  const arrival = useSpring(scrollYProgress, { stiffness: 190, damping: 27 });
+  const phase = progress ?? arrival;
   const [active, select] = useState(0);
   const drag = useRef<number | null>(null);
   const item = sectors[active];
@@ -78,7 +83,7 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
     const dx = e.clientX - r.left - r.width / 2,
       dy = e.clientY - r.top - r.height / 2;
     if (Math.hypot(dx, dy) < r.width * 0.215 || Math.hypot(dx, dy) > r.width * 0.5) return;
-    const rotation = progress ? -42 * Math.max(0, Math.min(1, (0.88 - progress.get()) / 0.2)) : 0;
+    const rotation = reduce ? 0 : -42 * Math.max(0, Math.min(1, (0.88 - phase.get()) / 0.2));
     const f = (Math.atan2(dx, -dy) / (2 * Math.PI) + 1 - rotation / 360) % 1;
     select(
       Math.max(
@@ -89,7 +94,7 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
   }
   return (
     <div className="fan" data-testid="revenue-fan">
-      <div className="fan-flower">
+      <div ref={flower} className="fan-flower">
         <svg
           aria-hidden="true"
           viewBox="0 0 300 300"
@@ -103,6 +108,9 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
           }}
           onPointerMove={(e) => {
             if (drag.current === e.pointerId) scrub(e);
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
           }}
           onLostPointerCapture={() => {
             drag.current = null;
@@ -119,12 +127,20 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
               strokeWidth="3"
             />
             {sectors.map((s, i) => (
-              <Petals key={s.name} index={i} selected={active === i} progress={progress ?? still} />
+              <Petals key={s.name} index={i} selected={active === i} progress={phase} />
             ))}
           </g>
         </svg>
         <div className="fan-centre" aria-hidden>
-          <span>R{(item.share * 100).toFixed(2)}</span>of R100
+          <motion.span
+            key={item.name}
+            initial={reduce ? false : { opacity: 0.5, y: 3 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.16 }}
+          >
+            R{(item.share * 100).toFixed(2)}
+          </motion.span>
+          of R100
         </div>
       </div>
       <div className="fan-list" role="group" aria-label="Tax receipts by source">
@@ -134,6 +150,19 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
             type="button"
             aria-label={`${name}: R${n.toLocaleString("en-US")} million, ${(share * 100).toFixed(1)}% of collections`}
             aria-pressed={i === active}
+            onKeyDown={(e) => {
+              const step = (
+                { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<
+                  string,
+                  number
+                >
+              )[e.key];
+              if (!step) return;
+              e.preventDefault();
+              const next = (i + step + sectors.length) % sectors.length;
+              select(next);
+              e.currentTarget.parentElement?.querySelectorAll("button")[next].focus();
+            }}
             onClick={() => select(i)}
           >
             <span style={{ background: color }} />

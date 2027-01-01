@@ -31,7 +31,9 @@ test.describe("places", () => {
     await expect(
       screen.getByRole("heading", { name: "Spending categories", level: 3 }),
     ).toBeVisible();
-    await expect(screen.getByRole("heading", { name: "Recent tenders", level: 3 })).toBeVisible();
+    await expect(
+      screen.getByRole("heading", { name: "National contracts", level: 3 }),
+    ).toBeVisible();
     await expect(dialog.getByRole("link", { name: "vulekamali" })).toHaveAttribute(
       "href",
       "https://vulekamali.gov.za/",

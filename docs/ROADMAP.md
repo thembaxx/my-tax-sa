@@ -1,6 +1,6 @@
 # My Tax SA · Production checklist and agent handoff
 
-**State** Local preview. No public release. **Next** F02. **Active** None. **Blocked** None recorded for F02. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
+**State** Local preview. No public release. **Next** F03. **Active** None. **Blocked** None recorded for F03. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
 
 This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status](STATUS.md) records shipped behaviour and limitations, and [README](../README.md) covers local setup. Read [AGENTS.md](../AGENTS.md) first. The latest user instruction takes precedence. Keep these files consistent.
 
@@ -30,7 +30,7 @@ F through L are proposed production gates for the independent English-first publ
 Start in packages/finance, apps/workers/national.mjs, comparison.mjs and docs/spending.md.
 
 - [x] F01 Reconcile the 2026/27 financial assets discrepancy noted in STATUS. Compare Budget Highlights with the archived Budget Review visually and via extraction. Record edition, page, row, units, rounding and the two values. Add a regression case. If unresolved, retain separate series, explain the difference in-app and obtain review before closing. Never force a balancing value.
-- [ ] F02 Inventory every displayed metric and derived figure. Record publisher, source URL, document table or API query, period, geographic scope, units, stage, retrieval date, digest, transformation and reviewer. Flag manually maintained data.
+- [x] F02 Inventory every displayed metric and derived figure. Record publisher, source URL, document table or API query, period, geographic scope, units, stage, retrieval date, digest, transformation and reviewer. Flag manually maintained data.
 - [ ] F03 Verify each R100 year, component totals, zero reserve, category colours and rounding against source cases. Explain pooled taxes and borrowing, and label personal shares as illustrative. Test tiny, zero and large amounts.
 - [ ] F04 Independently reconcile the original plan, reserve and outcome against both Table 8 editions. Verify comparable entities and category definitions. Show scope changes, estimates and publication dates. Test zero denominator, sign, rounding and missing values.
 - [ ] F05 Check newest available budget, adjustments and outcomes at release freeze. Keep revised estimates distinct from outcomes. Document which vintages can be compared and why others are unavailable.
@@ -301,3 +301,10 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 - Spending has a two-column desktop comparison, compact phone picker and four-year bars linked to Treasury. Shared stack uses eased scroll, capped release momentum and shortest-turn reset.
 - pnpm format, lint, test (15), build, node tests/api.mjs, node tests/sculpture.mjs, Chromium and WebKit tests/journey.mjs and pnpm e2e (14) passed. Phone and desktop previews use emulation and software WebGL. No physical device, screen reader or refresh-rate sign-off. Local API 4410 and preview 4173. No deployment.
 - Next F02. Start the metric inventory with the national plan using the two source digests in STATUS, then trace the other displayed values to their release inputs and transformations.
+
+### 2027-01-02 | F02 complete, F03 zero case, U02/U04/U05 pass
+
+- Traced the public views and Ask to [METRICS.md](METRICS.md) and [sources.json](sources.json). Matched national and municipal snapshots to the local API. Recorded source check times and digest scope. Independent financial review remains separate.
+- Corrected provincial units in Ask, audited local spending labels, annual totals previously described as revenue, and the zero-reserve tile. Grouped local series with exact query links. Improved fan input, layout, scroll rotation and separated stack angle.
+- Verification includes pnpm format, lint, test (18), build, node tests/api.mjs, tests/inventory-browser.mjs, tests/sculpture.mjs, Chromium and WebKit tests/journey.mjs and pnpm e2e (14). Inspected phone and desktop previews. No physical device, performance or accessibility sign-off. Local preview 4173 and API 4410, no deployment.
+- Next F03. tests/inventory.test.ts already checks tile count and zero amounts across four years. Start with independent source fixtures for all four columns and review the minimum one tile for positive amounts under R1. Complete the remaining F03 criteria before closing.

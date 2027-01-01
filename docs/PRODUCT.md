@@ -91,3 +91,7 @@ Spending and My Tax share a rotatable stack. Thickness represents budget share. 
 ### Spending layout
 
 Keep the selected amount and layer controls together. Phones use a horizontal category picker. Wide screens align the stack with all ten amounts and scale comparison bars to the largest share. Within a category, year bars share one scale from zero to that category's peak. Link rounded figures back to Budget Highlights. Keep revised estimates and future plans labelled separately.
+
+### Reading public figures
+
+Keep the [metric inventory](METRICS.md) and its source records current when figures change. Provincial residence assessments are amounts of personal income tax. Local spending totals for different years belong in a history, with costs and revenue grouped separately. Each local amount opens its Treasury query. A missing entry is distinct from a reported zero. Use zero tiles for a zero amount and keep the precise labelled share available.

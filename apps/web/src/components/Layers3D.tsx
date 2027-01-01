@@ -50,7 +50,7 @@ function Layers({ rows, active, choose, angle, progress, open }: Props) {
     const t = progress.get();
     const gap = open ? 0.18 : 0.026;
     const pitch = 0.29 + t * 0.13;
-    stack.rotation.set(pitch, angle.get() + 0.53 + t * 0.34, 0, "XYZ");
+
     let cursor = (2.35 + gap * (rows.filter((r) => r.fraction > 0).length - 1)) / 2;
     let moving = false;
     const ease = (from: number, to: number) => {
@@ -59,6 +59,13 @@ function Layers({ rows, active, choose, angle, progress, open }: Props) {
       moving = true;
       return value;
     };
+    // Flatten the viewing angle as the slices separate to expose the small shares.
+    stack.rotation.set(
+      ease(stack.rotation.x, open ? pitch * 0.55 : pitch),
+      angle.get() + 0.53 + t * 0.34,
+      0,
+      "XYZ",
+    );
     stack.scale.setScalar(
       ease(stack.scale.x, Math.min(size.width / 5.12, size.height / (open ? 5.5 : 4.15))),
     );
