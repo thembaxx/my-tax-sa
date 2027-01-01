@@ -1,0 +1,208 @@
+/* Editorial figures, lollipop revenue chart and shared viz surfaces. */
+
+.tax-card .money .currency,
+.tax-card .money .fraction {
+  font-family: var(--font-sans);
+}
+
+.figure-currency {
+  margin-right: 0.04em;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.34em;
+  font-weight: 560;
+  letter-spacing: 0;
+  vertical-align: 0.42em;
+}
+
+.figure-unit {
+  margin-left: 0.08em;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.26em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Revenue lollipops: thin stems, glowing heads, dimmed trailing digits. */
+
+.lollipops {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      120% 80% at 80% 0%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 60%
+    ),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.lollipop-plot {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  padding-top: 4px;
+}
+
+.lollipop-unit {
+  margin-left: 1px;
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+.lollipop-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 2px 6px;
+  border-radius: 18px;
+  color: var(--text-secondary);
+  transition:
+    background 0.22s var(--spring),
+    color 0.22s var(--spring);
+}
+
+.lollipop-col.is-selected {
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+  color: var(--text);
+}
+
+.lollipop-value {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lollipop-value .figure-dim {
+  font-size: 0.86em;
+}
+
+.lollipop-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 148px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lollipop-stem {
+  width: 3px;
+  min-height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 90%, #fff) 0%,
+    color-mix(in srgb, var(--c) 46%, transparent) 100%
+  );
+  transform-origin: bottom;
+}
+
+.lollipop-head {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid color-mix(in srgb, #fff 42%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #fff 0%,
+    color-mix(in srgb, var(--c) 88%, #fff) 32%,
+    var(--c) 72%
+  );
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--c) 14%, transparent),
+    0 0 24px color-mix(in srgb, var(--c) 52%, transparent);
+  transform: translate(-50%, 50%);
+  transition:
+    transform 0.28s var(--spring),
+    box-shadow 0.28s var(--spring);
+}
+
+.lollipop-col.is-selected .lollipop-head,
+.lollipop-col:hover .lollipop-head {
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent),
+    0 0 32px color-mix(in srgb, var(--c) 72%, transparent);
+  transform: translate(-50%, 50%) scale(1.12);
+}
+
+.lollipop-name {
+  max-width: 12ch;
+  font-size: 0.72rem;
+  font-weight: 580;
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lollipop-share {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+}
+
+.lollipop-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.lollipop-copy {
+  max-width: 44ch;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.lollipop-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lollipop-big {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-variant-numeric: lining-nums;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.9;
+}
+
+.lollipop-big small {
+  margin-left: 3px;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.4em;
+  font-weight: 520;
+  letter-spacing: 0;
+  vertical-align: 0.18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lollipop-head {
+    transition: none;
+  }
+}

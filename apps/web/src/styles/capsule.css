@@ -29,9 +29,9 @@
 
 .capsule-inside {
   color: #0a0a0a;
-  font-family: var(--font-mono);
-  font-size: 0.52rem;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
+  font-size: 0.54rem;
+  font-variant-numeric: tabular-nums lining-nums;
   font-weight: 750;
   letter-spacing: -0.04em;
   line-height: 1;

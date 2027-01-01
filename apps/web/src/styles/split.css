@@ -1,8 +1,10 @@
 .split {
+  --active: var(--accent);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -11,8 +13,9 @@
 /* The chip row scrolls inside the field instead of widening the hero grid. */
 .split > .scrubber {
   align-self: stretch;
+  width: auto;
   min-width: 0;
-  max-width: 100%;
+  max-width: none;
 }
 
 .split-stage {
@@ -21,11 +24,28 @@
   place-items: center;
   width: min(100%, 372px);
   aspect-ratio: 1;
-  border-radius: 28px;
+  border-radius: 30px;
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.split-stage::before {
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--active) 26%, transparent),
+    transparent 64%
+  );
+  content: "";
+  filter: blur(14px);
+  opacity: var(--glow-opacity);
+  pointer-events: none;
+  transition: background 0.4s;
 }
 
 .split-stage:active {
@@ -43,7 +63,7 @@
 }
 
 .split-2d-host .split-stage {
-  filter: drop-shadow(0 22px 40px rgb(0 0 0 / 22%));
+  filter: drop-shadow(0 26px 46px rgb(0 0 0 / 24%));
 }
 
 .split-grid {
@@ -52,9 +72,9 @@
   gap: 4px;
   width: 100%;
   aspect-ratio: 1;
-  padding: 8px;
+  padding: 9px;
   border: 1px solid var(--hairline);
-  border-radius: 28px;
+  border-radius: 30px;
   background: var(--surface);
   box-shadow: var(--shadow-soft);
 }
@@ -71,30 +91,36 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   text-align: center;
 }
 
 .split-readout {
   display: inline-flex;
   align-items: baseline;
-  font-size: clamp(2.8rem, 13vw, 4.2rem);
-  font-variant-numeric: tabular-nums lining-nums;
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 18vw, 6.2rem);
+  font-variant-numeric: lining-nums;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.82;
 }
 
 .split-currency {
-  margin-right: 2px;
+  align-self: flex-start;
+  margin-right: 0.04em;
+  padding-top: 0.24em;
   color: var(--text-secondary);
-  font-size: 0.55em;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.28em;
+  font-weight: 560;
+  letter-spacing: 0;
 }
 
 .split-frac {
   color: var(--text-secondary);
-  font-size: 0.72em;
+  font-size: 0.58em;
+  letter-spacing: -0.01em;
 }
 
 .split-caption {
@@ -107,7 +133,7 @@
 }
 
 .split-caption strong {
-  font-weight: 650;
+  font-weight: 620;
   letter-spacing: -0.02em;
 }
 
@@ -131,7 +157,9 @@
 .split-count {
   min-width: 64px;
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
   text-align: center;
 }
 

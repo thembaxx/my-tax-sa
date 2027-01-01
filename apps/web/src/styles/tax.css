@@ -8,12 +8,22 @@
 .tax-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 26px);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-soft);
+}
+
+.tax-card {
+  background:
+    radial-gradient(
+      100% 90% at 100% 0%,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 62%
+    ),
+    var(--surface);
 }
 
 .field {
@@ -66,18 +76,20 @@
 }
 
 .input-wrap input {
-  padding-left: 34px;
-  font-family: var(--font-mono);
+  padding-left: 32px;
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .input-prefix {
   position: absolute;
   top: 50%;
   left: 14px;
-  color: var(--text-tertiary);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -115,11 +127,11 @@
 .tax-row dd {
   margin: 0;
   color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
+  font-size: 1.04rem;
+  font-variant-numeric: tabular-nums lining-nums;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
 .tax-takehome {
@@ -128,8 +140,22 @@
 }
 
 .tax-takehome dd {
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 7vw, 2.9rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.9;
+}
+
+.tax-takehome dd .currency {
+  font-family: var(--font-sans);
+  font-size: 0.34em;
+  font-weight: 560;
+  vertical-align: 0.4em;
+}
+
+.tax-takehome dd .fraction {
+  font-size: 0.56em;
 }
 
 .tax-meta dd {

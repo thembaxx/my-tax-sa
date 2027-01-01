@@ -23,21 +23,21 @@ export function CapsuleCompare() {
           aria-hidden
         />
         <strong>{compared.name}</strong>
-        <span className="mono delta-values">
+        <span className="delta-values">
           <Money value={compared.actual} decimals={1} unit="m" /> actual
         </span>
-        <span className="delta-chip mono">{deltaCopy}</span>
+        <span className="delta-chip">{deltaCopy}</span>
       </div>
 
       <CapsuleColumns rows={COMPARISON} selected={compared.name} onSelect={setCompareName} />
       <p className="compare-note">
         Sleeves show the budget allocation; inner capsules show actual spend. Spending past the
         sleeve breaks its lip in amber. All spending:{" "}
-        <span className="mono">
+        <span className="compare-money">
           <Money value={ALL_SPENDING.actual} decimals={1} unit="m" />
         </span>{" "}
         actual against{" "}
-        <span className="mono">
+        <span className="compare-money">
           <Money value={ALL_SPENDING.plan} decimals={1} unit="m" />
         </span>{" "}
         budget.

@@ -61,10 +61,11 @@
 }
 
 .place-card-title {
-  font-size: 1.28rem;
-  font-weight: 720;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: 1.72rem;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 0.95;
 }
 
 .place-card-metric {
@@ -146,8 +147,17 @@
 }
 
 .place-row-money {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.place-detail-value {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
 }
 
 .category-row {

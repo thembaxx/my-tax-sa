@@ -47,6 +47,7 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
       className={cx("split", `split-${use3d ? "3d" : "2d"}-host`)}
       data-testid="r100-field"
       data-dial={use3d ? "3d" : "2d"}
+      style={{ ["--active" as string]: current.color }}
     >
       <div
         className="split-stage"
@@ -73,7 +74,7 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
 
       <div className="split-info" aria-live="polite">
         <p
-          className="split-readout mono"
+          className="split-readout"
           data-testid="split-total"
           aria-label={`${current.name}: R${formatted} of every R100`}
         >
@@ -92,7 +93,7 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
         <IconButton label="Previous category" onClick={() => step(-1)}>
           <CaretLeft size={18} weight="bold" />
         </IconButton>
-        <span className="split-count mono">
+        <span className="split-count">
           {String(active + 1).padStart(2, "0")} / {String(rows.length).padStart(2, "0")}
         </span>
         <IconButton label="Next category" onClick={() => step(1)}>
@@ -113,7 +114,7 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
             >
               <span className="scrub-dot" style={{ background: row.color }} aria-hidden />
               <span className="scrub-name">{row.name}</span>
-              <span className="scrub-value mono">{formatMoney(row.fraction * 100)}</span>
+              <span className="scrub-value">{formatMoney(row.fraction * 100)}</span>
             </button>
           ))}
         </div>

@@ -90,4 +90,71 @@ test.describe("landing and theme", () => {
       screen.getByRole("button", { name: "Economic development R10.63" }),
     ).toHaveAttribute("aria-pressed", "true");
   });
+
+  test("uses Geist with serif display figures and interactive revenue lollipops", async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await browser.emulateMedia({ reducedMotion: "reduce" });
+    await app.open("/");
+
+    const type = await browser.evaluate(() => {
+      const style = (selector: string) => getComputedStyle(document.querySelector(selector)!);
+      return {
+        body: style("body").fontFamily,
+        heading: style("h1").fontFamily,
+        readout: style(".split-readout").fontFamily,
+        readoutNumeric: style(".split-readout").fontVariantNumeric,
+        capsuleValue: style(".capsule-value").fontFamily,
+      };
+    });
+    assert.match(type.body, /Geist/);
+    assert.match(type.heading, /Instrument Serif/);
+    assert.match(type.readout, /Instrument Serif/);
+    assert.match(type.readoutNumeric, /lining-nums/);
+    assert.doesNotMatch(type.capsuleValue, /Mono/);
+
+    const vat = screen.getByRole("button", {
+      name: /^VAT: R500,587 million, 24\.9% of collections$/,
+    });
+    await expect(screen.getByTestId("revenue-lollipops")).toBeVisible();
+    await vat.click();
+    await expect(vat).toHaveAttribute("aria-pressed", "true");
+    assert.match(
+      await browser.evaluate(() => document.querySelector(".lollipop-copy")?.textContent ?? ""),
+      /VAT contributes 24\.9% of every R100/,
+    );
+
+    const width = await browser.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+      heroDisplay: getComputedStyle(document.querySelector(".hero-r")!).display,
+    }));
+    assert.ok(width.scroll <= width.client, "landing has no horizontal overflow at 390 px");
+    assert.equal(width.heroDisplay, "inline");
+  });
+
+  test("advances the three-stage scroll story as the page scrolls", async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await app.open("/");
+    const story = screen.getByTestId("story");
+    await expect(story).toHaveAttribute("data-phase", "capsule");
+
+    const scrollToStory = (fraction: number) =>
+      browser.evaluate((value) => {
+        const el = document.querySelector('[data-testid="story"]') as HTMLElement;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo(0, top + (el.offsetHeight - window.innerHeight) * value);
+      }, fraction);
+
+    await scrollToStory(0.52);
+    await expect(story).toHaveAttribute("data-phase", "pulse");
+    await scrollToStory(0.84);
+    await expect(story).toHaveAttribute("data-phase", "revenue");
+    await expect(screen.getByTestId("story-revenue")).toBeVisible();
+  });
 });

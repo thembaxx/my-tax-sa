@@ -35,7 +35,7 @@ export function PlaceDetail({ place, onBack }: { place: Place; onBack: () => voi
             return (
               <li key={key} className="category-row">
                 <span>{DETAIL_LABELS[key] ?? key}</span>
-                <span className={value === undefined ? "muted" : "mono"}>
+                <span className={value === undefined ? "muted" : "place-detail-value"}>
                   {value === undefined ? "Not reported" : formatCompact(value)}
                 </span>
               </li>

@@ -30,6 +30,7 @@ export function ScanOrbs({ province }: { province: number }) {
               left: `${x}%`,
               top: `${y}%`,
               background: `radial-gradient(circle at 32% 26%, #fff 0%, ${color} 38%, ${color} 66%, color-mix(in srgb, ${color} 52%, #000) 100%)`,
+              ["--orb-delay" as string]: `${index * -1.1}s`,
             }}
           />
         );

@@ -1,12 +1,13 @@
-import { motion } from "motion/react";
-import { DATA_COLORS, PROVENANCE, revenue } from "../data";
+import { PROVENANCE, revenue } from "../data";
 import { TAX_HISTORY } from "../lib/series";
 import { PulseTimeline } from "../components/PulseTimeline";
-import { Money } from "../ui/Money";
-import { percent } from "../lib/format";
-import { SPRING } from "../lib/motion";
+import { RevenueLollipops } from "../components/RevenueLollipops";
 
 const total = revenue.reduce((sum, [, value]) => sum + value, 0);
+const formattedTotal = total.toLocaleString("en-US");
+const cut = Math.max(0, formattedTotal.length - 3);
+const leadTotal = formattedTotal.slice(0, cut);
+const tailTotal = formattedTotal.slice(cut);
 
 export function Collected() {
   return (
@@ -25,47 +26,30 @@ export function Collected() {
           Total tax collected
         </span>
         <p className="collected-total">
-          <Money value={total} decimals={0} unit="m" />
+          <span className="figure-currency">R</span>
+          <span>{leadTotal}</span>
+          <span className="figure-dim">{tailTotal}</span>
+          <span className="figure-unit">m</span>
         </p>
         <p className="muted">R million collected by SARS in 2025/26.</p>
+        <div className="collected-meta" aria-hidden>
+          <span>{revenue.length} tax heads</span>
+          <span>Nominal receipts</span>
+          <span>National</span>
+        </div>
       </section>
 
       <section aria-labelledby="revenue-title">
         <div className="section-head">
+          <p className="eyebrow">Receipts by source</p>
           <h3 id="revenue-title">Where it comes from</h3>
         </div>
-        <ul className="revenue-list">
-          {revenue.map(([name, value], index) => {
-            const share = (value / total) * 100;
-            const color = DATA_COLORS[index % DATA_COLORS.length];
-            return (
-              <li key={name} className="revenue-row">
-                <div className="revenue-head">
-                  <span>{name}</span>
-                  <span className="mono">
-                    <Money value={value} decimals={0} unit="m" />
-                  </span>
-                </div>
-                <div className="revenue-bar" aria-hidden>
-                  <motion.span
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${share}%` }}
-                    viewport={{ once: true }}
-                    transition={SPRING}
-                    style={{ background: color }}
-                  />
-                </div>
-                <span className="revenue-share mono">
-                  {percent(value / total, 1)} of every R100 collected
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <RevenueLollipops />
       </section>
 
       <section aria-labelledby="history-title">
         <div className="section-head">
+          <p className="eyebrow">Five tax years</p>
           <h3 id="history-title">Tax collections over time</h3>
         </div>
         <PulseTimeline points={TAX_HISTORY} title="Tax collections over time" />

@@ -38,6 +38,7 @@ export function CapsuleColumns({
         const isSelected = row.name === selected;
         const planPct = (row.plan / scale) * 100;
         const actualPct = (row.actual / scale) * 100;
+        const [valueLead, valueTail] = millions(row.actual).split(".");
         const deltaCopy =
           Math.abs(delta) < 0.05
             ? "on plan"
@@ -53,7 +54,10 @@ export function CapsuleColumns({
             aria-label={`${row.name}: ${millions(row.actual)} actual against ${millions(row.plan)} budget, ${deltaCopy}`}
             onClick={() => onSelect(row.name)}
           >
-            <span className="capsule-value mono">{millions(row.actual)}</span>
+            <span className="capsule-value">
+              <span>{valueLead}</span>
+              {valueTail !== undefined && <span className="figure-dim">.{valueTail}</span>}
+            </span>
             <span className="capsule-track" aria-hidden>
               <motion.span
                 className="capsule-sleeve"
@@ -68,7 +72,7 @@ export function CapsuleColumns({
                 transition={transition}
               >
                 {actualPct >= 40 && (
-                  <span className="capsule-inside mono">
+                  <span className="capsule-inside">
                     {Math.round(row.actual).toLocaleString("en-US")}
                   </span>
                 )}

@@ -1,6 +1,13 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
-import { ArrowRight, Calculator, ChartPieSlice, Coins, MapPin } from "@phosphor-icons/react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Calculator,
+  ChartPieSlice,
+  Coins,
+  MapPin,
+} from "@phosphor-icons/react";
 import { budgetRows } from "../data";
 import { R100SplitHost } from "../components/R100SplitHost";
 import { StoryScroll } from "../components/StoryScroll";
@@ -8,13 +15,13 @@ import { SPRING } from "../lib/motion";
 import { usePrefs } from "../lib/prefs";
 import { Button } from "../ui/Button";
 
-const staggger: Variants = {
+const stagger: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } },
 };
 
 const rise: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 22 },
   show: { opacity: 1, y: 0, transition: SPRING },
 };
 
@@ -55,17 +62,32 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
     target: heroRef,
     offset: ["start start", "end start"],
   });
-  const tilt = useTransform(scrollYProgress, [0, 0.25], [0, 13]);
-  const fieldScale = useTransform(scrollYProgress, [0, 0.25], [1, 0.92]);
-  const titleScale = useTransform(scrollYProgress, [0, 0.25], [1, 0.9]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0.55]);
+  const tilt = useTransform(scrollYProgress, [0, 0.3], [0, 14]);
+  const fieldScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.9]);
+  const fieldY = useTransform(scrollYProgress, [0, 0.3], [0, -26]);
+  const copyY = useTransform(scrollYProgress, [0, 0.3], [0, 34]);
+  const titleScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.93]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0.5]);
+
+  function followTheRand() {
+    document
+      .querySelector('[data-testid="story"], [data-testid="story-static"]')
+      ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
 
   return (
     <div className="landing">
       <div className="wrap">
         <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
-          <motion.div variants={staggger} initial="hidden" animate="show" className="hero-copy">
-            <motion.p variants={rise} className="eyebrow">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            animate="show"
+            className="hero-copy"
+            style={reduce ? undefined : { y: copyY }}
+          >
+            <motion.p variants={rise} className="eyebrow hero-kicker">
+              <span className="hero-kicker-dot" aria-hidden />
               South Africa · {shortYear()} budget
             </motion.p>
             <motion.h1
@@ -73,7 +95,7 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
               variants={rise}
               style={reduce ? undefined : { scale: titleScale, opacity: titleOpacity }}
             >
-              Where does your <span className="hero-r">R100</span> go?
+              Where does your <em className="hero-r">R100</em> go?
             </motion.h1>
             <motion.p variants={rise} className="hero-lede">
               Every rand of national spending, split into one hundred tiles. Scrub the field, then
@@ -86,7 +108,28 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
               >
                 Open app
               </Button>
+              <Button
+                variant="outline"
+                trailing={<ArrowDown size={16} weight="bold" aria-hidden />}
+                onClick={followTheRand}
+              >
+                Follow the rand
+              </Button>
             </motion.div>
+            <motion.dl variants={rise} className="hero-facts">
+              <div>
+                <dt>One rand</dt>
+                <dd>100 tiles</dd>
+              </div>
+              <div>
+                <dt>Functions</dt>
+                <dd>{rows.length}</dd>
+              </div>
+              <div>
+                <dt>Period</dt>
+                <dd>{shortYear()}</dd>
+              </div>
+            </motion.dl>
           </motion.div>
 
           <motion.div
@@ -100,7 +143,7 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
               style={
                 reduce
                   ? undefined
-                  : { rotateX: tilt, scale: fieldScale, transformPerspective: 1000 }
+                  : { rotateX: tilt, scale: fieldScale, y: fieldY, transformPerspective: 1100 }
               }
             >
               <R100SplitHost
@@ -118,34 +161,49 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
       <StoryScroll />
 
       <div className="wrap">
-        <section className="landing-links" aria-label="Explore the app">
-          {features.map(({ route, title, copy, Icon }) => (
-            <motion.button
-              key={route}
-              type="button"
-              className="feature-card"
-              onClick={() => go(route)}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={SPRING}
-              whileTap={{ scale: 0.98 }}
-            >
-              <span className="feature-icon" aria-hidden>
-                <Icon size={22} weight="duotone" />
-              </span>
-              <span className="feature-copy">
-                <strong>{title}</strong>
-                <span>{copy}</span>
-              </span>
-              <ArrowRight size={18} weight="bold" className="feature-arrow" aria-hidden />
-            </motion.button>
-          ))}
+        <section className="landing-explore" aria-label="Explore the app">
+          <div className="explore-head">
+            <p className="eyebrow">Four ways in</p>
+            <h2>Follow the rand your way.</h2>
+          </div>
+          <div className="landing-links">
+            {features.map(({ route, title, copy, Icon }, index) => (
+              <motion.button
+                key={route}
+                type="button"
+                className="feature-card"
+                onClick={() => go(route)}
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ ...SPRING, delay: index * 0.05 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <span className="feature-top">
+                  <span className="feature-index" aria-hidden>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="feature-icon" aria-hidden>
+                    <Icon size={21} weight="duotone" />
+                  </span>
+                </span>
+                <span className="feature-copy">
+                  <strong>{title}</strong>
+                  <span>{copy}</span>
+                </span>
+                <span className="feature-foot" aria-hidden>
+                  Open
+                  <ArrowRight size={17} weight="bold" className="feature-arrow" />
+                </span>
+              </motion.button>
+            ))}
+          </div>
         </section>
 
-        <p className="landing-foot">
-          Sources: National Treasury · vulekamali · eTenders OCDS · SARS · Stats SA
-        </p>
+        <footer className="landing-foot">
+          <span>My Tax SA · Independent public guide</span>
+          <span>Sources: National Treasury · vulekamali · eTenders OCDS · SARS · Stats SA</span>
+        </footer>
       </div>
     </div>
   );

@@ -16,9 +16,10 @@ body {
   min-height: 100dvh;
   background: var(--canvas);
   color: var(--text);
-  font: 15px/1.55 var(--font-sans);
-  letter-spacing: -0.011em;
+  font: 15.5px/1.6 var(--font-sans);
+  letter-spacing: -0.008em;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
@@ -76,64 +77,102 @@ p {
 }
 
 h1,
-h2,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 0.97;
+}
+
 h3,
 h4 {
-  letter-spacing: -0.045em;
-  line-height: 1.04;
-  font-weight: 720;
+  font-family: var(--font-sans);
+  font-weight: 660;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
 }
 
 h1 {
-  font-size: clamp(2.55rem, 9.4vw, 5.6rem);
+  font-size: clamp(3.15rem, 13vw, 6.6rem);
 }
 
 h2 {
-  font-size: clamp(1.85rem, 5vw, 3.2rem);
+  font-size: clamp(2.35rem, 7.2vw, 4rem);
 }
 
 h3 {
-  font-size: clamp(1.12rem, 2.6vw, 1.42rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(1.16rem, 2.6vw, 1.48rem);
 }
 
 small,
 .eyebrow {
   color: var(--text-secondary);
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.11em;
+  font-family: var(--font-sans);
+  font-size: 0.69rem;
+  font-weight: 580;
+  letter-spacing: 0.13em;
+  line-height: 1.35;
   text-transform: uppercase;
 }
 
-.mono,
-.num,
-.money {
+/* Figures use Geist with tabular lining numerals; dimmed trailing digits and
+   units carry the precision, not a monospace face. Mono stays for tiny metadata. */
+.mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums lining-nums;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
+}
+
+.num,
+.money {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1;
+  letter-spacing: -0.04em;
 }
 
 .money .currency,
 .money .fraction,
 .money .suffix,
-.money .dim {
-  color: var(--text-tertiary);
-  font-size: 0.7em;
-  font-weight: 500;
+.money .dim,
+.money .unit {
+  color: var(--text-secondary);
+  font-size: 0.64em;
+  font-weight: 430;
+  letter-spacing: -0.02em;
+}
+
+.money .currency {
+  margin-right: 0.03em;
+  font-weight: 520;
 }
 
 .muted {
   color: var(--text-secondary);
 }
 
+.figure-dim {
+  color: var(--text-secondary);
+  font-weight: 430;
+}
+
+.figure-serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.015em;
+}
+
 .wrap {
-  width: min(1120px, 100%);
+  width: min(1160px, 100%);
   margin: 0 auto;
-  padding-inline: 20px;
+  padding-inline: var(--gutter);
 }
 
 .page {
+  padding-top: 10px;
   padding-bottom: calc(206px + var(--safe-bottom));
 }
 
@@ -149,6 +188,12 @@ small,
   border: 0;
 }
 
+@media (min-width: 720px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -156,5 +201,6 @@ small,
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

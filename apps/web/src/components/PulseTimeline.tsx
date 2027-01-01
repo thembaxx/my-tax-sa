@@ -20,18 +20,24 @@ export function PulseTimeline({
   const range = usePulseRange(points);
   const { n, last, a, b, left, right, from, to, deltaCopy, Trend, plotRef, peak, max, pct } = range;
   const { begin, move, end, key } = range;
+  const [deltaLead, deltaTail] = deltaCopy.split(".");
 
   return (
     <div className="pulse-timeline" data-testid={testId} role="group" aria-label={title}>
       <div className="pulse-head">
         <div className="pulse-delta" data-testid="pulse-delta" aria-live="polite">
-          <Trend size={16} weight="bold" aria-hidden />
-          <strong className="mono">{deltaCopy}</strong>
-          <span className="muted">
+          <span className="pulse-delta-icon" aria-hidden>
+            <Trend size={15} weight="bold" />
+          </span>
+          <strong className="pulse-delta-value">
+            {deltaLead}
+            {deltaTail !== undefined && <span className="figure-dim">.{deltaTail}</span>}
+          </strong>
+          <span className="pulse-delta-period">
             {from.label} → {to.label}
           </span>
         </div>
-        <span className="pulse-scale muted mono">Peak {formatPulseValue(max)}</span>
+        <span className="pulse-scale">Peak {formatPulseValue(max)}</span>
       </div>
 
       <div className="pulse-plot" ref={plotRef}>

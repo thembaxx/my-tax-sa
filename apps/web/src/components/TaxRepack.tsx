@@ -47,7 +47,7 @@ export function TaxRepack() {
                   <span className="repack-dot" style={{ background: bucket.color }} aria-hidden />
                   {bucket.name}
                 </span>
-                <span className="repack-value mono" data-testid={`repack-value-${bucket.key}`}>
+                <span className="repack-value" data-testid={`repack-value-${bucket.key}`}>
                   R{count}
                 </span>
               </div>
@@ -62,7 +62,7 @@ export function TaxRepack() {
                 testId={`repack-slider-${bucket.key}`}
                 onValueChange={(value) => adjust(bucket.key, value)}
               />
-              <span className="repack-sub muted mono">
+              <span className="repack-sub muted">
                 {share}% share · weight {weights[bucket.key]}
               </span>
             </div>
@@ -72,7 +72,7 @@ export function TaxRepack() {
 
       <div className="repack-foot">
         <span className="muted">Every tile is one rand</span>
-        <span className="mono" data-testid="repack-total">
+        <span className="repack-total" data-testid="repack-total">
           {shares.tiles.length} × R1 = R100
         </span>
       </div>

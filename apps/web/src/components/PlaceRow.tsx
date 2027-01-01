@@ -15,7 +15,7 @@ export function PlaceRow({ row, onOpen }: { row: Place; onOpen: (row: Place) => 
           <strong>{row.name}</strong>
           <span className="mono muted">{row.id}</span>
         </span>
-        <span className="place-row-money mono">{compact.format(row.total)} rand</span>
+        <span className="place-row-money">{compact.format(row.total)} rand</span>
         <CoverageBadge level={coverageOf(row.id).label} />
       </button>
     </li>

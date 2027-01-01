@@ -124,6 +124,24 @@
   font-size: 0.95rem;
   font-weight: 650;
   letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .brand {
+    gap: 7px;
+    padding-right: 2px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+  }
+
+  .brand-name {
+    font-size: 0.86rem;
+  }
 }
 
 .topbar-actions {
@@ -144,28 +162,32 @@
 .view {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(32px, 5vw, 48px);
 }
 
 .view-head {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 14px;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.view-head h2 {
+  max-width: 12ch;
 }
 
 .view-lede {
-  max-width: 56ch;
+  max-width: 54ch;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .section-head {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 12px;
+  gap: 5px;
+  margin-bottom: 14px;
 }
 
 .icon-button {
@@ -254,8 +276,8 @@
 }
 
 .money .unit {
-  color: var(--text-tertiary);
-  font-size: 0.62em;
-  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.64em;
+  font-weight: 430;
   letter-spacing: -0.02em;
 }

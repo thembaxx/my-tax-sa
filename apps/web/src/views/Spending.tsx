@@ -30,6 +30,7 @@ export function Spending() {
 
       <section aria-labelledby="scrubber-title">
         <div className="section-head">
+          <p className="eyebrow">{rows.length} functions · one rand each</p>
           <h3 id="scrubber-title">Choose a category</h3>
         </div>
         <div className="scrubber" role="group" aria-label="Choose a spending category">
@@ -44,7 +45,7 @@ export function Spending() {
             >
               <span className="scrub-dot" style={{ background: row.color }} aria-hidden />
               <span className="scrub-name">{row.name}</span>
-              <span className="scrub-value mono">{formatMoney(row.fraction * 100)}</span>
+              <span className="scrub-value">{formatMoney(row.fraction * 100)}</span>
             </button>
           ))}
         </div>
@@ -52,6 +53,7 @@ export function Spending() {
         <motion.article
           key={selected.name}
           className="category-card"
+          style={{ ["--active" as string]: selected.color }}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={SPRING}
@@ -93,7 +95,7 @@ export function Spending() {
           {years.map((year, index) => (
             <div className="year-row" key={year}>
               <span>{year}</span>
-              <span className="mono">
+              <span>
                 <Money value={selected.values[index] ?? 0} decimals={1} unit="bn" />
               </span>
             </div>

@@ -1,5 +1,6 @@
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", monospace;
 }
 
@@ -10,6 +11,7 @@
   --surface-raised: #f6f4ef;
   --surface-soft: #e6e2d9;
   --hairline: #cfcac0;
+  --line-strong: #b8b2a6;
   --text: #0d0d0d;
   --text-secondary: #66625b;
   --text-tertiary: #66625b;
@@ -25,6 +27,7 @@
   --lime: #a3e635;
   --amber: #f59e0b;
   --accent: #c2410c;
+  --accent-bright: #ff5a2c;
 
   --btn-bg: #0d0d0d;
   --btn-fg: #f6f4ef;
@@ -33,19 +36,22 @@
   --dock-indicator-bg: #141416;
   --dock-indicator-border: #2c2c30;
   --shadow-soft: 0 18px 48px rgb(13 13 13 / 8%);
+  --shadow-lift: 0 28px 70px rgb(13 13 13 / 13%);
   --shadow-dock: 0 14px 40px rgb(13 13 13 / 16%);
-  --glow-opacity: 0.32;
+  --glow-opacity: 0.42;
 
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", monospace;
   --radius-sm: 12px;
   --radius-md: 18px;
-  --radius-lg: 26px;
-  --radius-xl: 34px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
   --radius-pill: 999px;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --topbar: calc(56px + env(safe-area-inset-top, 0px));
+  --gutter: 22px;
   color-scheme: light;
 }
 
@@ -56,6 +62,7 @@
   --surface-raised: #141416;
   --surface-soft: #0a0a0a;
   --hairline: #262629;
+  --line-strong: #3a3a41;
   --text: #f3efe6;
   --text-secondary: #a1a1aa;
   --text-tertiary: #a1a1aa;
@@ -67,8 +74,10 @@
   --dock-indicator-bg: #242429;
   --dock-indicator-border: #3a3a41;
   --accent: #ff7a4d;
+  --accent-bright: #ff5a2c;
   --shadow-soft: 0 22px 60px rgb(0 0 0 / 55%);
+  --shadow-lift: 0 34px 90px rgb(0 0 0 / 75%);
   --shadow-dock: 0 18px 46px rgb(0 0 0 / 72%);
-  --glow-opacity: 0.5;
+  --glow-opacity: 0.58;
   color-scheme: dark;
 }
