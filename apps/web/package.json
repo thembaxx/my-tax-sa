@@ -36,7 +36,7 @@
     "@types/three": "^0.181.0",
     "@vitejs/plugin-react": "^5",
     "tailwindcss": "^4",
-    "typescript": "^5.9.0",
+    "typescript": "^7.1.2",
     "vite": "^7",
     "vite-plugin-pwa": "^1.2.0"
   }
