@@ -1,0 +1,156 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
+import { coverageOfProvince, municipalitiesInProvince, provinces } from "../data";
+import { CoverageBadge, ProvenanceLinks } from "../ui/Badges";
+import { IconButton } from "../ui/Button";
+import { Sheet } from "../ui/Sheet";
+import { PlaceDetail, type Place } from "../components/PlaceDetail";
+import { PlaceRow } from "../components/PlaceRow";
+import { ProvinceDeck } from "../components/ProvinceDeck";
+import { ProvinceRail } from "../components/ProvinceRail";
+
+export function PlacesView() {
+  const deckRef = useRef<HTMLDivElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [railVisible, setRailVisible] = useState(false);
+  const [province, setProvince] = useState<number | null>(null);
+  const [place, setPlace] = useState<Place | null>(null);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setRailVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const activeName = provinces[active]?.[0] ?? "";
+  const rows = useMemo(() => municipalitiesInProvince(active), [active]);
+  const topRows = useMemo(() => [...rows].sort((a, b) => b.total - a.total).slice(0, 10), [rows]);
+  const provinceRows = useMemo(
+    () => (province === null ? [] : municipalitiesInProvince(province)),
+    [province],
+  );
+  const provinceName = province === null ? "" : (provinces[province]?.[0] ?? "");
+  const provinceCoverage = useMemo(
+    () => (province === null ? null : coverageOfProvince(province)),
+    [province],
+  );
+
+  function nudge(direction: number) {
+    deckRef.current?.scrollBy({ left: direction * 300, behavior: "smooth" });
+  }
+  function jump(index: number) {
+    setActive(index);
+    const deck = deckRef.current;
+    const card = deck?.querySelector<HTMLElement>(`[data-province="${index}"]`);
+    if (deck && card) {
+      deck.scrollTo({
+        left: card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function openProvince(index: number) {
+    setPlace(null);
+    setProvince(index);
+  }
+  function openPlace(index: number, row: Place) {
+    setProvince(index);
+    setPlace(row);
+  }
+  function closeSheet(open: boolean) {
+    if (!open) {
+      setProvince(null);
+      setPlace(null);
+    }
+  }
+
+  return (
+    <div className="view wrap page">
+      <header className="view-head">
+        <p className="eyebrow">Province & metro deck</p>
+        <h2>Places</h2>
+        <p className="view-lede">
+          Swipe through the nine provinces. Tap a card to open its metros, municipalities,
+          categories and recent tenders.
+        </p>
+      </header>
+
+      <ProvinceRail active={active} visible={railVisible} onJump={jump} />
+
+      <ProvinceDeck
+        active={active}
+        railVisible={railVisible}
+        onActive={setActive}
+        onOpen={openProvince}
+        deckRef={deckRef}
+      />
+      <div ref={sentinelRef} className="rail-sentinel" aria-hidden />
+
+      <div className="deck-controls">
+        <IconButton label="Previous province" onClick={() => nudge(-1)}>
+          <CaretLeft size={18} weight="bold" />
+        </IconButton>
+        <span className="deck-caption muted">Swipe or scroll</span>
+        <IconButton label="Next province" onClick={() => nudge(1)}>
+          <CaretRight size={18} weight="bold" />
+        </IconButton>
+      </div>
+
+      <section className="province-overview" aria-labelledby="overview-title">
+        <div className="section-head">
+          <p className="eyebrow">Showing {String(active + 1).padStart(2, "0")} / 09</p>
+          <h3 id="overview-title">{activeName} at a glance</h3>
+        </div>
+        <p className="compare-note">
+          Ten largest municipal allocations in the audited baseline. Tap one for categories,
+          projects and recent tenders.
+        </p>
+        <ul className="place-list">
+          {topRows.map((row) => (
+            <PlaceRow
+              key={row.id}
+              row={{ id: row.id, name: row.name, total: row.total }}
+              onOpen={(place) => openPlace(active, place)}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <Sheet
+        open={province !== null}
+        onOpenChange={closeSheet}
+        title={place ? place.name : provinceName}
+        eyebrow={place ? "Municipality" : "Province"}
+      >
+        {place ? (
+          <PlaceDetail place={place} onBack={() => setPlace(null)} />
+        ) : (
+          <div className="province-body">
+            <div className="sheet-summary">
+              {provinceCoverage && <CoverageBadge level={provinceCoverage.label} />}
+              <ProvenanceLinks />
+            </div>
+            <p className="sheet-note">
+              {provinceRows.length} municipalities. Solid coverage comes from the audited municipal
+              baseline; places without enough fields are marked baseline only.
+            </p>
+            <ul className="place-list">
+              {[...provinceRows]
+                .sort((a, b) => b.total - a.total)
+                .map((row) => (
+                  <PlaceRow key={row.id} row={row} onOpen={setPlace} />
+                ))}
+            </ul>
+          </div>
+        )}
+      </Sheet>
+    </div>
+  );
+}

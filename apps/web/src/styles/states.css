@@ -1,0 +1,93 @@
+.field-skeleton {
+  position: relative;
+  width: min(92vw, 372px);
+  aspect-ratio: 1;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.field-skeleton-grid {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-color: var(--surface-soft);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--text) 7%, transparent) 0 24px,
+      transparent 24px 31px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--text) 7%, transparent) 0 24px,
+      transparent 24px 31px
+    );
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.field-skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    100deg,
+    transparent 28%,
+    color-mix(in srgb, var(--text) 9%, transparent) 50%,
+    transparent 72%
+  );
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.view-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.skeleton-line {
+  width: 38%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-line.is-title {
+  width: 64%;
+  height: 38px;
+  border-radius: 14px;
+}
+
+.skeleton-block {
+  width: 100%;
+  height: 88px;
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  background: var(--surface);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-block.is-tall {
+  height: 240px;
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-skeleton::after {
+    animation: none;
+    display: none;
+  }
+}
