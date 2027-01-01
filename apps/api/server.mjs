@@ -4,6 +4,9 @@ import { connect } from "../workers/store.mjs";
 import { readFile } from "node:fs/promises";
 import { timingSafeEqual, createHash } from "node:crypto";
 import { budget, years, treasury } from "../../packages/finance/index.ts";
+const vercel = process.env.VERCEL === "1";
+if (vercel && !process.env.DATABASE_URL)
+  console.error("Vercel API: DATABASE_URL is not set; embedded PGlite data is ephemeral.");
 const db = await connect();
 const app = Fastify({ logger: false });
 app.get("/api/v1/municipalities", async () => (await db.current()).payload.municipal);
@@ -11,7 +14,9 @@ app.get("/api/v1/release", async () => {
   const { id, payload, approved } = await db.current();
   return { id, approved, ...payload, ...(await db.feeds.read()), check: await db.latest() };
 });
-if (process.env.AUTO_IMPORT !== "off") {
+if (vercel && process.env.AUTO_IMPORT !== "off")
+  console.error("Vercel API: in-process scheduled imports are disabled; use an external scheduler.");
+if (process.env.AUTO_IMPORT !== "off" && !vercel) {
   let busy = false;
   const tick = async () => {
     if (busy) return;
@@ -92,6 +97,6 @@ app.get("/admin", async (req, res) => {
   );
 });
 await app.listen({
-  port: Number(process.env.PORT || 4410),
-  host: process.env.HOST || "127.0.0.1",
+  port: Number(process.env.PORT || (vercel ? 80 : 4410)),
+  host: process.env.HOST || (vercel ? "0.0.0.0" : "127.0.0.1"),
 });

@@ -67,7 +67,7 @@ export async function connect() {
     query = (s, p = []) => sql.unsafe(s, p);
     close = () => sql.end();
   } else {
-    const dir = process.env.PG_DIR || ".staging/pgdata";
+    const dir = process.env.PG_DIR || (process.env.VERCEL ? "memory://" : ".staging/pgdata");
     if (dir !== "memory://") await mkdir(dir, { recursive: true });
     const db = new (await import("@electric-sql/pglite")).PGlite(dir);
     query = async (s, p) => (await db.query(s, p)).rows;

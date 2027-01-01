@@ -134,6 +134,7 @@ Review against PRODUCT before promoting any item into the launch gates. These ar
 - [ ] R03 Full multilingual content, SASL, classroom materials, simulations, research exports and moderated public contributions.
 - [ ] R04 Optional encrypted profiles and history, advanced free on-device generation, additional voices and hands-free modes.
 - [ ] R05 Native store distribution, public developer API and further distribution channels.
+- [ ] R06 Decide and validate the rendering approach for indexable public pages before building them. Initial research favours staying on Vite now and an incremental TanStack path later over Next.js. See [framework assessment](framework-migration.md).
 
 ## Verification matrix
 
@@ -163,3 +164,24 @@ Copy this block. Keep the header current so another agent can resume without cha
 ### Initial handoff
 
 Roadmap created after B04. Documentation only. No new runtime verification. Last known preview used embedded PostgreSQL on API port 4410 and web preview 4173. Check before restarting. Next F01. Read the discrepancy in STATUS and compare the two cited Treasury publications before modifying any figures.
+
+### Framework migration research — 1 January 2027
+
+OpenCode research agent / documents work supporting R06 / local workspace, branch unchanged.
+
+- Completed: reviewed the current frontend, PWA, API and test architecture against official TanStack Start/Router and Next.js documentation, npm/GitHub metadata, open PWA integration issues and security advisories. Wrote [framework assessment](framework-migration.md). Recommendation: no migration now; prefer an incremental TanStack path (Router in Vite, then Start with selective SSR/prerender) if indexable public pages become a committed near-term deliverable; choose Next only for RSC, ecosystem or hosting reasons after a spike.
+- Changed paths: docs/framework-migration.md, docs/README.md, docs/ROADMAP.md. No runtime, dependency or configuration changes. Versions checked: `@tanstack/react-start` 1.170.3, `@tanstack/react-router` 1.172.1, `next` 16.5.3, `vite` 8.4.6 (lockfile 7.3.8), `vite-plugin-pwa` 1.3.0 in lockfile, Serwist 9.6.0.
+- Verification: documentation only. Checked referenced paths, links and consistency with PRODUCT and STATUS. No app build, lint or browser tests run because no code, dependency or configuration changed.
+- Open decision: whether indexable public pages are required for first public release and which routes; hosting/CDN versus Node choice; acceptance of moving from vite-plugin-pwa to Serwist for Start. See open questions in the research note. R06 remains in later scope, unprioritised.
+- Services: none started. Previous preview state not checked.
+- Next ID remains F01. First action: continue F01 discrepancy reconciliation unless the owner promotes R06 or decides which public content routes need clean URLs and HTML.
+
+### Vercel Services configuration - 1 January 2027
+
+OpenCode / configuration supporting Q04 / local workspace, no deployment.
+
+- Completed: added `vercel.json` defining two services: `web` (root `apps/web`, Vite) publicly routed by catch-all `/(.*)`, and `app` (root `.`, container via `Dockerfile`) publicly routed at `/api/(.*)` and `/health`. `/admin` stays unrouted. No service bindings added because there are no internal service calls; the browser calls `/api` same-origin and the API calls external sources. Owner confirmed names, routing, no bindings, ephemeral PGlite by default, and disabling the in-process import scheduler on Vercel.
+- Changed paths: `vercel.json`, `apps/api/server.mjs` (Vercel defaults to `0.0.0.0:80`, warns on missing `DATABASE_URL`, disables in-process auto-import), `apps/workers/store.mjs` (Vercel defaults to `memory://` PGlite without `DATABASE_URL`/`PG_DIR`), `.gitignore` (`.vercel/`), `docs/ROADMAP.md`.
+- Verification: `pnpm test` (11/11), `node tests/api.mjs` (passed), `pnpm build` (web build passed), and API `/health` returned 200 with `VERCEL=1`, `PORT=4417`, `AUTO_IMPORT=off`. `vercel dev`/`vercel build` not run because Docker daemon was unavailable and the repo was not linked. No deployment, no Vercel environment settings changed.
+- Open issues: production needs an external `DATABASE_URL` for shared persistence rather than per-instance in-memory PGlite; scheduled imports need an external scheduler; Vercel preview/production verification still required before deployment. Running local preview (pid 16800 on 4173) and API (pid 20012 on 4410) were left untouched.
+- Next ID remains F01. First action: continue F01 discrepancy reconciliation unless the owner prioritises Vercel environment setup or deployment approval.

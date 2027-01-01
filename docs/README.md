@@ -35,3 +35,4 @@ The same table set projects R2,345.4 billion in revenue and a R324.3 billion def
 - [Spending and places](spending.md) covers national and provincial files, annual municipal queries and boundary limitations.
 - [Revenue and payroll](revenue.md) covers tax types, provincial assessments and a worked employee and employer example.
 - [Projects and procurement](projects.md) covers reported milestones, archive testing, conflicts and attribution.
+- [Framework migration assessment](framework-migration.md) compares the current Vite PWA with TanStack Router/Start and Next.js. It recommends no migration now and an incremental TanStack path if indexable public pages become a committed near-term deliverable.
