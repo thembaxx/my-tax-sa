@@ -6,7 +6,7 @@
 - Settings lives in a grouped bottom sheet: Preferences (Appearance System / Ink Dark / Paper Light, Default Fiscal Year, Number Format Compact / Exact persisted as non-PII local preferences), Data & Sources (Coverage & Freshness, vulekamali, eTenders OCDS (ocds-9t57fa), Stats SA, Offline Cache check) and Privacy & About (Local-Only Tax Calculator with Zero PII switch, About My Tax SA, App Version 2026.27, feedback). Shared controls use Radix-backed shadcn-style Select, Tabs, Switch, Slider, Popover, Dialog, Sheet and Drawer primitives with squircle/hairline tokens and fixed 44 px primary/secondary, 40 px icon and 40 px chip heights.
 - Ask My Tax SA is available on app routes as a single-line translucent composer above the dock. Submitting or tapping + opens a bottom drawer with suggestion chips, deterministic on-device answers drawn only from reviewed app data, streamed text with a reduced-motion fallback and provenance links. Questions stay in component memory: they are not sent over the network or written to URLs, logs, cookies or storage.
 - Dark Ink contrast uses #000000 canvas, #141416 surfaces, #f3efe6 primary text and #a1a1aa secondary text (never dark icons on dark surfaces); Paper uses #eeebe4 / #f6f4ef with #0d0d0d and #66625b. Low-opacity muted text was removed in favour of AA secondary tokens.
-- National plans and estimates for 2025/26–2028/29, original 2026/27 by default. Selected programme values in the [2026 Budget Review](https://archive.treasury.gov.za/documents/national%20budget/2026/review/FullBR.pdf#page=73), tables 5.4 and 5.6. These are estimates, not audited national actuals. The R100 table uses the published rounded Budget Highlights. In particular the 2026/27 financial assets line differs in the archived review text extraction. Keep these presentations separate until reconciled.
+- National plans and estimates for 2025/26–2028/29, original 2026/27 by default. Selected programme values in the [2026 Budget Review](https://archive.treasury.gov.za/documents/national%20budget/2026/review/FullBR.pdf#page=73), tables 5.4 and 5.6. These are estimates, not audited national actuals. The R100 table uses the published rounded Budget Highlights. The [F01 check](#f01-financial-asset-payments) reconciles the 2026/27 financial assets line.
 - Nine provincial equitable share transfers from [table 6.2](https://archive.treasury.gov.za/documents/national%20budget/2026/review/FullBR.pdf#page=88), distinct from provincial assessed personal tax. National tax collections cover 2025/26. SARS cash collections and assessments have separate denominators.
 - [geoBoundaries](https://www.geoboundaries.org/api/current/gbOpen/ZAF/ADM1/) ZAF-ADM1-76434192. Mainland SVG simplified, rounded and projected for this app, Northern Cape spelling corrected. OCHA ROSEA and South African Municipal Demarcation Board, 2020, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/). No endorsement implied.
 - 246 National Treasury audited municipal totals for July 2023 to June 2024. Selected 2023/24 line items and matching expenditure records for years ending 2023 and 2025 carry their own query URLs. No missing values imputed. The set is anchored to the 2024 authorities. Town aliases are examples, not a complete settlement index.
@@ -42,3 +42,19 @@ Before public release, verify all tax rules and dataset licences independently, 
 ## Cross-app motion and charts
 
 Spending and My Tax share a rotatable stack. Thickness represents budget share. Drag to rotate, separate layers for inspection or use the labelled controls. The personal view applies the same proportions to estimated PAYE as an illustration. Reduced motion or unavailable WebGL gives a flat view. Places uses illustrative scenery, with assessed tax amounts labelled separately. Collected uses a selectable fan. Project histories show dated observations without inferring progress between reports.
+
+## F01 financial asset payments
+
+National Treasury, South Africa, 25 February 2026 budget. Checked by Codex on 2027-01-02 against the rendered PDF pages and the PDF.js text layer. Both publications cover consolidated government spending. These are estimates.
+
+| Document | Payments for financial assets | 2025/26 revised | 2026/27 plan | 2027/28 | 2028/29 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [2026/27 Highlights](https://archive.treasury.gov.za/documents/National%20Budget/2026/2026%20Budget%20Highlights.pdf#page=1), p. 1, expenditure by function | R billion | 21.6 | 10.8 | 9.2 | 11.5 |
+| [2026 Budget Review](https://archive.treasury.gov.za/documents/national%20budget/2026/review/FullBR.pdf#page=73), table 5.4, p. 48 (PDF 73), cross-checked with table 5.3, p. 47 (PDF 72) | R million | 21,576 | 10,779 | 9,171 | 11,462 |
+
+Flattening table 5.4 can put 10,779 before 21,576. Column positions on both rendered Review pages and local PDF.js extraction agree. R10,779 million is R10.779 billion, rounded to R10.8 billion at Highlights precision. The R100 illustration remains R0.40 using the published R2,669.7 billion total. No adjustment to the reserve or other categories. The independent reference row in tests/national.test.ts checks the fallback and bundled snapshot.
+
+SHA-256 on retrieval
+
+- Highlights 79D6CE446CED3EDAFA8010E93E873EFE67037F79B954704FD467493DCB0AB2F8
+- Review 3EAFDCFC79F386B5E01E46F54BB239037465393F1AB09948391FE4149DDF06B3

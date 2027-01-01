@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { plan, collections, projects } from "../apps/workers/national.mjs";
 import national from "../packages/finance/national.json" with { type: "json" };
-import { provinces } from "../packages/finance/index.ts";
+import { budget, years, provinces } from "../packages/finance/index.ts";
 test("Budget parser checks units, duplicates, four periods and cross-footing", () => {
   const table =
     "CONSOLIDATED GOVERNMENT EXPENDITURE BY FUNCTION R billion 2025/26 2026/27 2027/28 2028/29 Revised estimate " +
@@ -70,4 +70,20 @@ test("Infrastructure requires full rows, known stages and cost units", () => {
   assert.throws(() => projects(page));
   page.items.pop();
   assert.throws(() => projects(page));
+});
+
+test("F01: Highlights matches the year columns printed in Review tables 5.3 and 5.4", () => {
+  // PDF pages 72-73. Flattened extraction can swap the first two columns.
+  const millions = [21576, 10779, 9171, 11462];
+  assert.equal(years[1], "2026/27 original plan");
+  for (const source of [undefined, national.budget]) {
+    const row = budget(1, source).find(({ name }) => name === "Financial asset payments");
+    assert.ok(row);
+    assert.deepEqual(
+      row.values,
+      millions.map((m) => Math.round(m / 100) / 10),
+    );
+    assert.equal(row.value, 10.8);
+    assert.equal((100 * row.fraction).toFixed(2), "0.40");
+  }
 });

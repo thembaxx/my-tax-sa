@@ -136,7 +136,7 @@
   box-shadow: var(--shadow-soft);
 }
 .milestones {
-  margin-top: 36px;
+  margin-top: 0;
 }
 .milestones .scrubber {
   margin-top: 16px;

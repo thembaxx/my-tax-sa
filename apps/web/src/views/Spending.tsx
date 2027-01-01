@@ -3,12 +3,12 @@ import { motion } from "motion/react";
 import { Sculpture } from "../components/Sculpture";
 import { Projects } from "../components/Projects";
 import { Receipt } from "@phosphor-icons/react";
-import { budgetRows, years } from "../data";
+import { budgetRows, years, PROVENANCE } from "../data";
 import { CapsuleCompare } from "../components/CapsuleCompare";
 import { Button } from "../ui/Button";
 import { Money } from "../ui/Money";
 import { Sheet } from "../ui/Sheet";
-import { ProvenanceLinks } from "../ui/Badges";
+
 import { SPRING } from "../lib/motion";
 import { cx, formatMoney } from "../lib/format";
 import { usePrefs } from "../lib/prefs";
@@ -31,19 +31,18 @@ export function Spending() {
       });
   }, [active]);
   const [detailOpen, setDetailOpen] = useState(false);
+  const peak = Math.max(...rows.map((r) => r.fraction));
   const selected = rows[active] ?? rows[0];
 
   return (
-    <div className="view wrap page">
+    <div className="view wrap page spending-page">
       <header className="view-head">
-        <p className="eyebrow">National budget · R100 view</p>
+        <p className="eyebrow">{years[fiscalYear]} · R100 view</p>
         <h2>Spending</h2>
-        <p className="view-lede">
-          Thicker layers take a bigger share of the budget. Choose a layer to see what it funds.
-        </p>
+        <p className="view-lede">Thicker layers get more of each R100.</p>
       </header>
 
-      <section aria-labelledby="scrubber-title">
+      <section className="budget-stage" aria-labelledby="scrubber-title">
         <Sculpture rows={rows} active={active} choose={setActive} />
 
         <div className="section-head">
@@ -62,6 +61,14 @@ export function Spending() {
             >
               <span className="scrub-dot" style={{ background: row.color }} aria-hidden />
               <span className="scrub-name">{row.name}</span>
+              <span className="share-track" aria-hidden>
+                <motion.span
+                  initial={false}
+                  animate={{ scaleX: row.fraction / peak }}
+                  transition={SPRING}
+                  style={{ background: row.color }}
+                />
+              </span>
               <span className="scrub-value">{formatMoney(row.fraction * 100)}</span>
             </button>
           ))}
@@ -111,8 +118,20 @@ export function Spending() {
       >
         <div className="year-list">
           {years.map((year, index) => (
-            <div className="year-row" key={year}>
+            <div
+              className="year-row"
+              key={year}
+              aria-current={index === fiscalYear ? "true" : undefined}
+            >
               <span>{year}</span>
+              <span className="year-track" aria-hidden>
+                <motion.span
+                  style={{ background: selected.color }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: selected.values[index] / Math.max(...selected.values) }}
+                  transition={{ duration: 0.38, delay: index * 0.045 }}
+                />
+              </span>
               <span>
                 <Money value={selected.values[index] ?? 0} decimals={1} unit="bn" />
               </span>
@@ -120,10 +139,23 @@ export function Spending() {
           ))}
         </div>
         <p className="sheet-note">
-          Values come from the 2026 Budget Review. They describe planned national spending, not
-          money already spent.
+          The{" "}
+          <a href={PROVENANCE.treasury} target="_blank" rel="noreferrer">
+            2026 Budget Highlights
+          </a>{" "}
+          show a revised estimate for 2025/26 and plans for the next three years. Figures are
+          rounded to the nearest R100 million.
+          {selected.name === "Financial asset payments" && (
+            <>
+              {" "}
+              For 2026/27,{" "}
+              <a href={PROVENANCE.review + "#page=73"} target="_blank" rel="noreferrer">
+                Table 5.4
+              </a>{" "}
+              shows R10,779 million, rounded here to R10.8 billion.
+            </>
+          )}
         </p>
-        <ProvenanceLinks onETenders={false} />
       </Sheet>
     </div>
   );

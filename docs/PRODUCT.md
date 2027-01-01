@@ -87,3 +87,7 @@ Compare the same reporting year and scope across Treasury editions. Show the bud
 ## Cross-app motion and charts
 
 Spending and My Tax share a rotatable stack. Thickness represents budget share. Drag to rotate, separate layers for inspection or use the labelled controls. The personal view applies the same proportions to estimated PAYE as an illustration. Reduced motion or unavailable WebGL gives a flat view. Places uses illustrative scenery, with assessed tax amounts labelled separately. Collected uses a selectable fan. Project histories show dated observations without inferring progress between reports.
+
+### Spending layout
+
+Keep the selected amount and layer controls together. Phones use a horizontal category picker. Wide screens align the stack with all ten amounts and scale comparison bars to the largest share. Within a category, year bars share one scale from zero to that category's peak. Link rounded figures back to Budget Highlights. Keep revised estimates and future plans labelled separately.

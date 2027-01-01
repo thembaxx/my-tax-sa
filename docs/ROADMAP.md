@@ -1,6 +1,6 @@
 # My Tax SA · Production checklist and agent handoff
 
-**State** Local preview. No public release. **Next** F01. **Active** None. **Blocked** None recorded for F01. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
+**State** Local preview. No public release. **Next** F02. **Active** None. **Blocked** None recorded for F02. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
 
 This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status](STATUS.md) records shipped behaviour and limitations, and [README](../README.md) covers local setup. Read [AGENTS.md](../AGENTS.md) first. The latest user instruction takes precedence. Keep these files consistent.
 
@@ -29,7 +29,7 @@ F through L are proposed production gates for the independent English-first publ
 
 Start in packages/finance, apps/workers/national.mjs, comparison.mjs and docs/spending.md.
 
-- [ ] F01 Reconcile the 2026/27 financial assets discrepancy noted in STATUS. Compare Budget Highlights with the archived Budget Review visually and via extraction. Record edition, page, row, units, rounding and the two values. Add a regression case. If unresolved, retain separate series, explain the difference in-app and obtain review before closing. Never force a balancing value.
+- [x] F01 Reconcile the 2026/27 financial assets discrepancy noted in STATUS. Compare Budget Highlights with the archived Budget Review visually and via extraction. Record edition, page, row, units, rounding and the two values. Add a regression case. If unresolved, retain separate series, explain the difference in-app and obtain review before closing. Never force a balancing value.
 - [ ] F02 Inventory every displayed metric and derived figure. Record publisher, source URL, document table or API query, period, geographic scope, units, stage, retrieval date, digest, transformation and reviewer. Flag manually maintained data.
 - [ ] F03 Verify each R100 year, component totals, zero reserve, category colours and rounding against source cases. Explain pooled taxes and borrowing, and label personal shares as illustrative. Test tiny, zero and large amounts.
 - [ ] F04 Independently reconcile the original plan, reserve and outcome against both Table 8 editions. Verify comparable entities and category definitions. Show scope changes, estimates and publication dates. Test zero denominator, sign, rounding and missing values.
@@ -294,3 +294,10 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 - Added shared R100 and PAYE layers, illustrated province deck, Geist Serif, revenue fan, scroll transitions and dated project histories. Fixed stale routes, controls behind the dock and inconsistent chip heights.
 - Passed pnpm format, lint, build, test (14), node tests/api.mjs, node tests/sculpture.mjs, node tests/journey.mjs (Chromium and WebKit) and pnpm e2e (14). Inspected 390x844 and 1440x900 previews. Software WebGL only. Hardware refresh rate, assistive technology and full viewport matrix still open.
 - Preview 4173 and API 4410 running locally with automatic imports off. No deployment. Next F01, reconcile the two 2026/27 financial asset lines before changing figures.
+
+### 2027-01-02 | F01 complete, U02/U04/U05 layout and motion pass
+
+- Compared rendered pages and PDF.js text from the 2026 Highlights and Review tables 5.3 and 5.4. [Evidence and file digests](STATUS.md#f01-financial-asset-payments). R10,779 million rounds to R10.8 billion. No series changed. Regression in tests/national.test.ts covers the snapshot and fallback.
+- Spending has a two-column desktop comparison, compact phone picker and four-year bars linked to Treasury. Shared stack uses eased scroll, capped release momentum and shortest-turn reset.
+- pnpm format, lint, test (15), build, node tests/api.mjs, node tests/sculpture.mjs, Chromium and WebKit tests/journey.mjs and pnpm e2e (14) passed. Phone and desktop previews use emulation and software WebGL. No physical device, screen reader or refresh-rate sign-off. Local API 4410 and preview 4173. No deployment.
+- Next F02. Start the metric inventory with the national plan using the two source digests in STATUS, then trace the other displayed values to their release inputs and transformations.

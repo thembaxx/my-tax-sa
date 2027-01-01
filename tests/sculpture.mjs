@@ -18,6 +18,32 @@ try {
   await go("spending");
   await p.locator(".layer-scene canvas").waitFor();
   await shot("layers");
+  const chips = p.locator(".budget-stage .scrub-chip");
+  assert(
+    (await chips.first().boundingBox()).y + 40 < (await p.locator(".dock").boundingBox()).y - 56,
+  );
+
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await shot("wideBudget");
+  const chart = await p.locator(".budget-stage .sculpture").boundingBox();
+  const picker = await p.locator(".budget-stage .scrubber").boundingBox();
+  assert(
+    chart.x + chart.width < picker.x &&
+      Math.abs(chart.y + chart.height - picker.y - picker.height) < 2,
+  );
+  await chips.filter({ hasText: "Financial asset payments" }).click();
+  await p.getByRole("button", { name: "Explore details" }).click();
+  await p.getByText(/shows R10,779 million/).waitFor();
+  await shot("sourceCheck");
+  await p.setViewportSize({ width: 320, height: 690 });
+  await shot("phoneSource");
+  assert(await p.locator(".year-list").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await p.getByRole("dialog").waitFor({ state: "hidden" });
+  await chips.first().click();
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await p.setViewportSize({ width: 390, height: 844 });
   await p.getByLabel("Separate layers").click();
   await p.getByLabel("Next layer").click();
   await p.locator(".layer-step").getByText("Social development").waitFor();

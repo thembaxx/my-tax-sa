@@ -1,5 +1,5 @@
 import { lazy, Suspense, useSyncExternalStore, useMemo, useRef, useState } from "react";
-import { useMotionValue, useScroll } from "motion/react";
+import { animate, motion, useSpring, useMotionValue, useScroll } from "motion/react";
 import { CaretLeft, CaretRight, Stack, ArrowCounterClockwise } from "@phosphor-icons/react";
 import { supportsWebGL, wantsFallback } from "../lib/webgl";
 import { formatMoney } from "../lib/format";
@@ -28,9 +28,10 @@ export function Sculpture({
   const [open, toggle] = useState(false);
   const angle = useMotionValue(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 240, damping: 30, restDelta: 0.001 });
   const item = rows[active];
   const step = (n: number) => choose((active + n + rows.length) % rows.length);
-  const drag = useRef<{ id: number; x: number; start: number } | null>(null);
+  const drag = useRef<{ id: number; x: number; start: number; moved: boolean } | null>(null);
   const flat = (
     <div className="layer-flat">
       {rows.map((r, i) => (
@@ -58,21 +59,32 @@ export function Sculpture({
         aria-hidden
         onPointerDown={(e) => {
           if (!e.isPrimary || e.button !== 0) return;
-          drag.current = { id: e.pointerId, x: e.clientX, start: angle.get() };
+          angle.stop();
+          drag.current = { id: e.pointerId, x: e.clientX, start: angle.get(), moved: false };
         }}
         onPointerMove={(e) => {
           const d = drag.current;
           if (!d || d.id !== e.pointerId) return;
           const dx = e.clientX - d.x;
-          if (Math.abs(dx) > 6) {
+          if (d.moved || Math.abs(dx) > 6) {
+            d.moved = true;
             e.currentTarget.setPointerCapture(e.pointerId);
             angle.set(d.start + dx * 0.012);
           }
         }}
         onPointerUp={(e) => {
           const d = drag.current;
-          if (d && d.id === e.pointerId && !enabled && Math.abs(e.clientX - d.x) > 35)
-            step(e.clientX > d.x ? -1 : 1);
+          if (!d || d.id !== e.pointerId) return;
+          if (enabled && d.moved) {
+            const speed = Math.max(-6, Math.min(6, angle.getVelocity()));
+            animate(angle, angle.get() + speed * 0.09, {
+              type: "spring",
+              stiffness: 170,
+              damping: 26,
+              velocity: speed,
+            });
+          }
+          if (!enabled && Math.abs(e.clientX - d.x) > 35) step(e.clientX > d.x ? -1 : 1);
           drag.current = null;
         }}
         onPointerCancel={() => {
@@ -90,7 +102,7 @@ export function Sculpture({
                 active={active}
                 choose={choose}
                 angle={angle}
-                progress={scrollYProgress}
+                progress={progress}
                 open={open}
               />
             </Suspense>
@@ -115,7 +127,12 @@ export function Sculpture({
             aria-label="Reset view"
             title="Reset view"
             onClick={() => {
-              angle.set(0);
+              const turn = 2 * Math.PI;
+              animate(angle, Math.round(angle.get() / turn) * turn, {
+                type: "spring",
+                stiffness: 185,
+                damping: 25,
+              });
               toggle(false);
             }}
           >
@@ -129,7 +146,14 @@ export function Sculpture({
         </button>
         <div aria-live="polite">
           <span>{item.name}</span>
-          <strong>{formatMoney(item.fraction * base)}</strong>
+          <motion.strong
+            key={item.name}
+            initial={reduce ? false : { opacity: 0.6, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.18 }}
+          >
+            {formatMoney(item.fraction * base)}
+          </motion.strong>
         </div>
         <button type="button" aria-label="Next layer" onClick={() => step(1)}>
           <CaretRight size={20} />
