@@ -1,10 +1,12 @@
 import { motion } from "motion/react";
-import { DATA_COLORS, PROVENANCE, release, revenue } from "../data";
+import { DATA_COLORS, PROVENANCE, revenue } from "../data";
+import { TAX_HISTORY } from "../lib/series";
+import { PulseTimeline } from "../components/PulseTimeline";
 import { Money } from "../ui/Money";
 import { percent } from "../lib/format";
+import { SPRING } from "../lib/motion";
 
 const total = revenue.reduce((sum, [, value]) => sum + value, 0);
-const history = release.national.tax.history;
 
 export function Collected() {
   return (
@@ -49,12 +51,12 @@ export function Collected() {
                     initial={{ width: 0 }}
                     whileInView={{ width: `${share}%` }}
                     viewport={{ once: true }}
-                    transition={{ type: "spring", stiffness: 160, damping: 26 }}
+                    transition={SPRING}
                     style={{ background: color }}
                   />
                 </div>
                 <span className="revenue-share mono">
-                  {percent(share, 1)} of every R100 collected
+                  {percent(value / total, 1)} of every R100 collected
                 </span>
               </li>
             );
@@ -66,16 +68,7 @@ export function Collected() {
         <div className="section-head">
           <h3 id="history-title">Tax collections over time</h3>
         </div>
-        <div className="year-list">
-          {history.map(({ year, total: yearTotal }) => (
-            <div className="year-row" key={year}>
-              <span>{year}</span>
-              <span className="mono">
-                <Money value={yearTotal} decimals={0} unit="m" />
-              </span>
-            </div>
-          ))}
-        </div>
+        <PulseTimeline points={TAX_HISTORY} title="Tax collections over time" />
       </section>
 
       <p className="source-note">

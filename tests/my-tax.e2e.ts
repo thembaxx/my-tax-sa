@@ -3,7 +3,7 @@ import { expect } from "e2e";
 import { test } from "@e2e-dev/web";
 
 test.describe("my tax", () => {
-  test("estimates take-home accurately without sending salary data", async ({
+  test("estimates take-home and repacks the R100 without sending data", async ({
     app,
     browser,
     screen,
@@ -19,8 +19,9 @@ test.describe("my tax", () => {
     });
 
     await app.open("/#my-tax");
+
     await expect(screen.getByRole("heading", { name: "My Tax", level: 2 })).toBeVisible();
-    await expect(screen.getByText("Private estimate · 2026/27 tax year")).toBeVisible();
+    await expect(screen.getByText(/Private estimate/)).toBeVisible();
 
     await screen.getByLabel("Monthly salary").fill("25000");
 
@@ -29,10 +30,41 @@ test.describe("my tax", () => {
     await expect(screen.getByTestId("takehome")).toContainText("21,441.88");
     await expect(screen.getByText(/Private by default/)).toBeVisible();
 
+    await expect(screen.getByTestId("my-tax-repack")).toBeVisible();
+    await expect(screen.getByTestId("repack-value-income")).toContainText("R39");
+    await expect(screen.getByTestId("repack-value-vat")).toContainText("R25");
+    await expect(screen.getByTestId("repack-value-other")).toContainText("R36");
+    await expect(screen.getByTestId("repack-total")).toContainText("100 × R1 = R100");
+
+    const before = await browser.evaluate(() => ({
+      tiles: document.querySelectorAll(".repack-tile").length,
+      income: document.querySelectorAll('.repack-tile[data-bucket="income"]').length,
+    }));
+    assert.equal(before.tiles, 100);
+    assert.equal(before.income, 39);
+
+    const income = screen.getByTestId("repack-slider-income");
+    await income.focus();
+    await income.press("End");
+
+    await expect(screen.getByTestId("repack-value-income")).toContainText("R57");
+    await expect(screen.getByTestId("repack-value-vat")).toContainText("R18");
+    await expect(screen.getByTestId("repack-value-other")).toContainText("R25");
+    await expect(screen.getByTestId("repack-total")).toContainText("100 × R1 = R100");
+    await expect(income).toHaveAttribute("aria-valuetext", "57 rand of every R100, 57 percent");
+
+    const after = await browser.evaluate(() => ({
+      tiles: document.querySelectorAll(".repack-tile").length,
+      income: document.querySelectorAll('.repack-tile[data-bucket="income"]').length,
+      vat: document.querySelectorAll('.repack-tile[data-bucket="vat"]').length,
+      other: document.querySelectorAll('.repack-tile[data-bucket="other"]').length,
+    }));
+    assert.deepEqual(after, { tiles: 100, income: 57, vat: 18, other: 25 });
+
     const leaked = requests.filter(
       (request) =>
         request.method !== "GET" ||
-        /25000|25,000|salary/i.test(request.url + " " + (request.body ?? "")),
+        /25000|25,000|salary|repack/i.test(request.url + " " + (request.body ?? "")),
     );
     assert.deepEqual(leaked, []);
     const stored = await browser.evaluate(() =>

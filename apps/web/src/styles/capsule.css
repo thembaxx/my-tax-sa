@@ -1,0 +1,76 @@
+/* Capsule-Sleeve: outer translucent Budget sleeve, inner luminous Actual capsule. */
+.capsule-track {
+  overflow: visible;
+  border-radius: var(--radius-pill);
+}
+
+.capsule-sleeve {
+  z-index: 0;
+  overflow: hidden;
+}
+
+.capsule-sleeve::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 58%, transparent);
+  content: "";
+}
+
+.capsule-fill {
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 26px;
+  padding-bottom: 8px;
+}
+
+.capsule-inside {
+  color: #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.capsule-col.is-over .capsule-fill {
+  background: linear-gradient(180deg, #fff 0%, var(--amber) 30%, var(--accent) 100%);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--amber) 68%, transparent),
+    0 0 8px color-mix(in srgb, var(--accent) 78%, transparent);
+}
+
+.capsule-col.is-over .capsule-sleeve {
+  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+}
+
+.capsule-col.is-over .capsule-sleeve::before {
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--amber) 80%, transparent);
+}
+
+.capsule-col.is-over .capsule-track {
+  border-color: color-mix(in srgb, var(--amber) 46%, var(--hairline));
+}
+
+.capsule-col.is-over.is-selected .capsule-track {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 20%, transparent);
+}
+
+.capsule-col.is-selected .capsule-value {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capsule-sleeve,
+  .capsule-fill {
+    transition: none;
+  }
+}

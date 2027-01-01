@@ -7,14 +7,14 @@
   /* Paper (light) */
   --canvas: #eeebe4;
   --surface: #f6f4ef;
-  --surface-raised: #fbfaf7;
+  --surface-raised: #f6f4ef;
   --surface-soft: #e6e2d9;
   --hairline: #cfcac0;
   --text: #0d0d0d;
   --text-secondary: #66625b;
   --text-tertiary: #8c8880;
 
-  /* Data colours — only on data, never chrome */
+  /* Data colours only: never chrome */
   --mint: #7dffb3;
   --peach: #ffad87;
   --blue: #2e7bff;
@@ -22,6 +22,7 @@
   --pink: #ff5ca8;
   --cyan: #5ce1ff;
   --yellow: #ffee66;
+  --lime: #a3e635;
   --amber: #f59e0b;
   --accent: #ff5a2c;
 
@@ -40,24 +41,20 @@
   --radius-pill: 999px;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --topbar: calc(56px + env(safe-area-inset-top, 0px));
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  /* Ink — true neutral black, no blue tint */
+  /* Ink: true neutral canvas and surfaces, no blue tint */
   --canvas: #000000;
-  --surface: #151514;
-  --surface-raised: #18181b;
+  --surface: #141416;
+  --surface-raised: #141416;
   --surface-soft: #0a0a0a;
-  --hairline: #2b2b2b;
+  --hairline: #262629;
   --text: #f3efe6;
   --text-secondary: #8c8880;
-  --text-tertiary: #a1a1aa;
-
-  --blue: #2e7bff;
-  --violet: #a78bfa;
-  --amber: #f59e0b;
-  --accent: #ff5a2c;
+  --text-tertiary: #8c8880;
 
   --btn-bg: #f3efe6;
   --btn-fg: #0a0a0a;

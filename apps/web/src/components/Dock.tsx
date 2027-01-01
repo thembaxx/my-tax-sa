@@ -1,6 +1,7 @@
 import { Calculator, ChartPieSlice, Coins, MapPin } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { cx } from "../lib/format";
+import { SPRING } from "../lib/motion";
 
 const DESTINATIONS = [
   { route: "spending", label: "Spending", Icon: ChartPieSlice },
@@ -33,7 +34,7 @@ export function Dock({ route, go }: { route: string; go: (to: string) => void })
               <motion.span
                 layoutId="dock-indicator"
                 className="dock-indicator"
-                transition={{ type: "spring", stiffness: 520, damping: 38 }}
+                transition={SPRING}
               />
             )}
             <Icon

@@ -22,7 +22,6 @@
   mask-image: radial-gradient(ellipse 76% 52% at 50% 18%, #000 8%, transparent 74%);
   -webkit-mask-image: radial-gradient(ellipse 76% 52% at 50% 18%, #000 8%, transparent 74%);
   opacity: 0.75;
-  animation: grid-drift 26s linear infinite;
   pointer-events: none;
 }
 
@@ -63,11 +62,22 @@
   line-height: 1.6;
 }
 
-.hero-dial {
+.hero-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   width: 100%;
   padding: 6px 0;
+}
+
+.hero-field-tilt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .landing-links {
@@ -148,12 +158,6 @@
   text-align: center;
 }
 
-@keyframes grid-drift {
-  to {
-    background-position: 22px 22px;
-  }
-}
-
 @media (min-width: 640px) {
   .landing-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -177,7 +181,7 @@
     flex: 1.05;
   }
 
-  .hero-dial {
+  .hero-field {
     flex: 0.95;
   }
 }

@@ -57,7 +57,7 @@ export function App() {
               {onLanding && (
                 <Button
                   size="sm"
-                  trailing={<ArrowRight size={15} weight="bold" />}
+                  icon={<ArrowRight size={15} weight="bold" aria-hidden />}
                   onClick={() => go("spending")}
                 >
                   Open app

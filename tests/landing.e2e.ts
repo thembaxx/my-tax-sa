@@ -3,14 +3,23 @@ import { expect } from "e2e";
 import { test } from "@e2e-dev/web";
 
 test.describe("landing and theme", () => {
-  test("opens in Ink with the R100 hero and toggles to Paper", async ({ app, browser, screen }) => {
+  test("opens in Ink with the R100 Split Field and toggles to Paper", async ({
+    app,
+    browser,
+    screen,
+  }) => {
     await app.open("/");
 
     await expect(
       screen.getByRole("heading", { name: "Where does your R100 go?", level: 1 }),
     ).toBeVisible();
     await expect(screen.getByRole("button", { name: "Open app" })).toBeVisible();
-    await expect(screen.getByTestId("r100-dial")).toBeVisible();
+    await expect(screen.getByTestId("r100-field")).toBeVisible();
+    await expect(screen.getByTestId("split-total")).toHaveAttribute(
+      "aria-label",
+      "Learning and culture: R19.75 of every R100",
+    );
+    await expect(screen.getByRole("button", { name: "Learning and culture R19.75" })).toBeVisible();
     await expect(screen.getByTestId("app")).toHaveAttribute("data-theme", "dark");
 
     assert.equal(
@@ -30,5 +39,42 @@ test.describe("landing and theme", () => {
       "rgb(238, 235, 228)",
     );
     await expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeVisible();
+  });
+
+  test("scrubs the 2D field across tiles and updates the tabular readout", async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await browser.emulateMedia({ reducedMotion: "reduce" });
+    await app.open("/");
+
+    const field = screen.getByTestId("r100-field");
+    await expect(field).toHaveAttribute("data-dial", "2d");
+    const total = screen.getByTestId("split-total");
+    await expect(total).toHaveAttribute("aria-label", "Learning and culture: R19.75 of every R100");
+
+    const points = await browser.evaluate(() => {
+      document
+        .querySelector(".split-stage")!
+        .scrollIntoView({ block: "center", behavior: "instant" });
+      const tile = (cat: number) => {
+        const rect = document
+          .querySelector(`.split-tile[data-cat="${cat}"]`)!
+          .getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      };
+      return { from: tile(3), to: tile(5) };
+    });
+
+    await browser.mouse.move(points.from.x, points.from.y);
+    await browser.mouse.down();
+    await browser.mouse.move(points.to.x, points.to.y);
+    await browser.mouse.up();
+
+    await expect(total).toHaveAttribute("aria-label", "Economic development: R10.63 of every R100");
+    await expect(
+      screen.getByRole("button", { name: "Economic development R10.63" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });

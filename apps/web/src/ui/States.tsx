@@ -2,17 +2,29 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { ArrowClockwise, WarningCircle } from "@phosphor-icons/react";
 import { Button } from "./Button";
 
-export function ChartSkeleton({ label = "Loading chart" }: { label?: string }) {
+export function FieldSkeleton({ label = "Preparing the R100 Split Field" }: { label?: string }) {
   return (
-    <div className="chart-skeleton" role="status" aria-label={label}>
-      <span className="skeleton-ring" aria-hidden />
-      <div className="skeleton-bars" aria-hidden>
-        <i />
-        <i />
-        <i />
-      </div>
+    <div className="field-skeleton" role="status" aria-label={label}>
+      <span className="field-skeleton-grid" aria-hidden />
+      <span className="sr-only">{label}</span>
     </div>
   );
+}
+
+export function ViewSkeleton({ label = "Opening view" }: { label?: string }) {
+  return (
+    <div className="view-skeleton" role="status" aria-label={label}>
+      <span className="skeleton-line is-short" aria-hidden />
+      <span className="skeleton-line is-title" aria-hidden />
+      <span className="skeleton-block" aria-hidden />
+      <span className="skeleton-block is-tall" aria-hidden />
+      <span className="sr-only">{label}</span>
+    </div>
+  );
+}
+
+export function ChartSkeleton({ label = "Loading view" }: { label?: string }) {
+  return <ViewSkeleton label={label} />;
 }
 
 export function InlineError({
@@ -32,7 +44,12 @@ export function InlineError({
         <p>{detail}</p>
       </div>
       {onRetry && (
-        <Button variant="outline" size="sm" icon={<ArrowClockwise size={15} />} onClick={onRetry}>
+        <Button
+          variant="outline"
+          size="sm"
+          icon={<ArrowClockwise size={15} weight="bold" />}
+          onClick={onRetry}
+        >
           Try again
         </Button>
       )}

@@ -58,7 +58,7 @@ for (const engine of [chromium, webkit]) {
     await p.getByRole("button", { name: /City of Johannesburg/ }).click();
     await p.getByRole("heading", { name: "City of Johannesburg" }).waitFor();
     assert.equal(
-      await p.getByRole("link", { name: "vulekamali" }).getAttribute("href"),
+      await p.getByRole("dialog").getByRole("link", { name: "vulekamali" }).getAttribute("href"),
       "https://vulekamali.gov.za/",
     );
     await button("Close").click();

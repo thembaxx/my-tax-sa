@@ -1,0 +1,221 @@
+/* Province deck, orb clusters and the sticky compact rail. */
+
+.place-deck {
+  padding-bottom: 24px;
+}
+
+.place-card {
+  border-radius: 28px;
+  transform: translateZ(0) rotateY(-5deg) rotateX(2deg);
+  transition:
+    transform 0.42s var(--spring),
+    border-color 0.25s,
+    box-shadow 0.3s;
+}
+
+.place-card:nth-child(even) {
+  transform: translateZ(0) rotateY(5deg) rotateX(2deg);
+}
+
+.place-card.is-active {
+  border-color: color-mix(in srgb, var(--text) 26%, var(--hairline));
+  transform: translateZ(0) rotateY(0deg) rotateX(0deg) translateY(-4px);
+  box-shadow:
+    var(--shadow-soft),
+    0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.place-card.is-left {
+  transform: translateZ(0) rotateY(-7deg) rotateX(2deg) scale(0.97);
+}
+
+.province-head {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+
+.province-focus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.province-focus.is-placeholder {
+  visibility: hidden;
+}
+
+.orb-cluster {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 50% 120%,
+      color-mix(in srgb, var(--text) 10%, transparent),
+      transparent 62%
+    ),
+    var(--surface-soft);
+}
+
+.orb-halo {
+  position: absolute;
+  inset: 18% 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--text) 12%, transparent),
+    transparent 70%
+  );
+  filter: blur(14px);
+}
+
+.orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    inset 0 -3px 6px rgb(0 0 0 / 28%),
+    inset 0 2px 3px rgb(255 255 255 / 42%),
+    0 6px 14px rgb(0 0 0 / 24%);
+}
+
+/* Sticky compact rail morphs out of the active card's focus layoutId. */
+
+.place-rail {
+  position: sticky;
+  top: calc(var(--topbar) + 6px);
+  z-index: 40;
+  /* Keeps the sticky bar measurable and focusable while overlapping content. */
+  height: 1px;
+  margin-block: -14px;
+  pointer-events: none;
+}
+
+.place-rail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  box-shadow: var(--shadow-dock);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  pointer-events: auto;
+}
+
+.province-focus.is-rail {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rail-index {
+  color: var(--text-tertiary);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.rail-name {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-coverage {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+.rail-coverage.coverage-full {
+  background: var(--mint);
+}
+
+.rail-coverage.coverage-partial {
+  background: var(--amber);
+}
+
+.rail-coverage.coverage-baseline-only {
+  background: var(--text-tertiary);
+}
+
+.rail-dots {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0;
+}
+
+.rail-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+}
+
+.rail-dot-core {
+  position: relative;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  transition: background 0.2s;
+}
+
+.rail-dot.is-active .rail-dot-core {
+  background: var(--canvas);
+}
+
+.rail-dot-active {
+  position: absolute;
+  inset: 6px 2px;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+}
+
+.rail-sentinel {
+  height: 1px;
+}
+
+.province-overview {
+  margin-top: 22px;
+}
+
+.province-overview .compare-note {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 359px) {
+  .rail-dot {
+    width: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place-card,
+  .place-card:nth-child(even),
+  .place-card.is-active,
+  .place-card.is-left,
+  .place-card:hover,
+  .place-card:focus-within {
+    transform: none;
+  }
+}

@@ -1,20 +1,40 @@
-import { useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
-import { coverageOf, coverageOfProvince, municipalitiesInProvince, provinces } from "../data";
+import { coverageOfProvince, municipalitiesInProvince, provinces } from "../data";
 import { CoverageBadge, ProvenanceLinks } from "../ui/Badges";
 import { IconButton } from "../ui/Button";
 import { Sheet } from "../ui/Sheet";
 import { PlaceDetail, type Place } from "../components/PlaceDetail";
+import { PlaceRow } from "../components/PlaceRow";
+import { ProvinceDeck } from "../components/ProvinceDeck";
+import { ProvinceRail } from "../components/ProvinceRail";
 
 export function PlacesView() {
   const deckRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; left: number } | null>(null);
-  const moved = useRef(false);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [railVisible, setRailVisible] = useState(false);
   const [province, setProvince] = useState<number | null>(null);
   const [place, setPlace] = useState<Place | null>(null);
 
-  const rows = useMemo(() => municipalitiesInProvince(province ?? 0), [province]);
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setRailVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: "-72px 0px 0px 0px", threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const activeName = provinces[active]?.[0] ?? "";
+  const rows = useMemo(() => municipalitiesInProvince(active), [active]);
+  const topRows = useMemo(() => [...rows].sort((a, b) => b.total - a.total).slice(0, 10), [rows]);
+  const provinceRows = useMemo(
+    () => (province === null ? [] : municipalitiesInProvince(province)),
+    [province],
+  );
   const provinceName = province === null ? "" : (provinces[province]?.[0] ?? "");
   const provinceCoverage = useMemo(
     () => (province === null ? null : coverageOfProvince(province)),
@@ -22,29 +42,27 @@ export function PlacesView() {
   );
 
   function nudge(direction: number) {
-    deckRef.current?.scrollBy({ left: direction * 276, behavior: "smooth" });
+    deckRef.current?.scrollBy({ left: direction * 300, behavior: "smooth" });
   }
-  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== "mouse" || !deckRef.current) return;
-    drag.current = { x: event.clientX, left: deckRef.current.scrollLeft };
-    moved.current = false;
-  }
-  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
-    if (!drag.current || !deckRef.current) return;
-    const dx = event.clientX - drag.current.x;
-    if (Math.abs(dx) > 6) moved.current = true;
-    deckRef.current.scrollLeft = drag.current.left - dx;
-  }
-  function endDrag() {
-    drag.current = null;
-    window.setTimeout(() => {
-      moved.current = false;
-    }, 0);
+  function jump(index: number) {
+    setActive(index);
+    const deck = deckRef.current;
+    const card = deck?.querySelector<HTMLElement>(`[data-province="${index}"]`);
+    if (deck && card) {
+      deck.scrollTo({
+        left: card.offsetLeft - (deck.clientWidth - card.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   function openProvince(index: number) {
-    if (moved.current) return;
     setPlace(null);
     setProvince(index);
+  }
+  function openPlace(index: number, row: Place) {
+    setProvince(index);
+    setPlace(row);
   }
   function closeSheet(open: boolean) {
     if (!open) {
@@ -64,45 +82,16 @@ export function PlacesView() {
         </p>
       </header>
 
-      <div
-        className="place-deck"
-        ref={deckRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerLeave={endDrag}
-      >
-        {provinces.map(([name, assessed], index) => {
-          const coverage = coverageOfProvince(index);
-          return (
-            <motion.article
-              key={name}
-              className="place-card"
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ type: "spring", stiffness: 240, damping: 26, delay: index * 0.035 }}
-            >
-              <button
-                type="button"
-                className="place-card-main"
-                aria-label={`${name} — ${coverage.label} data coverage, ${assessed.toLocaleString("en-US")} assessed taxpayers`}
-                onClick={() => openProvince(index)}
-              >
-                <span className="place-card-index mono">
-                  {String(index + 1).padStart(2, "0")}
-                  <span> / 09</span>
-                </span>
-                <span className="place-card-title">{name}</span>
-                <span className="place-card-metric">
-                  {assessed.toLocaleString("en-US")} assessed taxpayers
-                </span>
-                <CoverageBadge level={coverage.label} />
-              </button>
-              <ProvenanceLinks />
-            </motion.article>
-          );
-        })}
-      </div>
+      <ProvinceRail active={active} visible={railVisible} onJump={jump} />
+
+      <ProvinceDeck
+        active={active}
+        railVisible={railVisible}
+        onActive={setActive}
+        onOpen={openProvince}
+        deckRef={deckRef}
+      />
+      <div ref={sentinelRef} className="rail-sentinel" aria-hidden />
 
       <div className="deck-controls">
         <IconButton label="Previous province" onClick={() => nudge(-1)}>
@@ -113,6 +102,26 @@ export function PlacesView() {
           <CaretRight size={18} weight="bold" />
         </IconButton>
       </div>
+
+      <section className="province-overview" aria-labelledby="overview-title">
+        <div className="section-head">
+          <p className="eyebrow">Showing {String(active + 1).padStart(2, "0")} / 09</p>
+          <h3 id="overview-title">{activeName} at a glance</h3>
+        </div>
+        <p className="compare-note">
+          Ten largest municipal allocations in the audited baseline. Tap one for categories,
+          projects and recent tenders.
+        </p>
+        <ul className="place-list">
+          {topRows.map((row) => (
+            <PlaceRow
+              key={row.id}
+              row={{ id: row.id, name: row.name, total: row.total }}
+              onOpen={(place) => openPlace(active, place)}
+            />
+          ))}
+        </ul>
+      </section>
 
       <Sheet
         open={province !== null}
@@ -129,29 +138,14 @@ export function PlacesView() {
               <ProvenanceLinks />
             </div>
             <p className="sheet-note">
-              {rows.length} municipalities. Solid coverage comes from the audited municipal
+              {provinceRows.length} municipalities. Solid coverage comes from the audited municipal
               baseline; places without enough fields are marked baseline only.
             </p>
             <ul className="place-list">
-              {[...rows]
+              {[...provinceRows]
                 .sort((a, b) => b.total - a.total)
                 .map((row) => (
-                  <li key={row.id}>
-                    <button type="button" className="place-row" onClick={() => setPlace(row)}>
-                      <span className="place-row-main">
-                        <strong>{row.name}</strong>
-                        <span className="mono muted">{row.id}</span>
-                      </span>
-                      <span className="place-row-money mono">
-                        {Intl.NumberFormat("en-ZA", {
-                          notation: "compact",
-                          maximumFractionDigits: 1,
-                        }).format(row.total)}{" "}
-                        rand
-                      </span>
-                      <CoverageBadge level={coverageOf(row.id).label} />
-                    </button>
-                  </li>
+                  <PlaceRow key={row.id} row={row} onOpen={setPlace} />
                 ))}
             </ul>
           </div>
