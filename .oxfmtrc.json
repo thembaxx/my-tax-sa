@@ -1,0 +1,1 @@
+{"ignorePatterns":["**/dist/**","**/public/**","**/.turbo/**","**/*.json","**/node_modules/**"]}

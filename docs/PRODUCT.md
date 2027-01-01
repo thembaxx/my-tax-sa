@@ -1,0 +1,85 @@
+# My Tax SA · Product and engineering charter
+
+This is the agreed design direction from rounds 1–11. See [status](STATUS.md) for what is implemented. The public benefit is a simple answer with an inspectable evidence trail, useful to a learner, taxpayer, pensioner or researcher. Success means a visitor can explain a figure, its period and what it represents without assistance.
+
+## Foundations · Q1–20
+
+- 1–6. Start with R100 in a neutral, independent, account-free guide. English first, ready for translation. Keep salary local. Adapt to low-data devices. Build the data pipeline alongside the installable app.
+- 7–13. Lead with the current plan, separate actuals and show data gaps. Give the landing page a tactile sculpture. Towns resolve to labelled municipal authorities with separately attributable projects. Cover all provinces and available municipalities. Support employees, employers, retirement and medical adjustments. Use portable PostgreSQL and scheduled imports, no external launch yet.
+- 14–20. Entry through a piece should keep the visitor's focus. Installed entry opens Spending and public links open the relevant record. Four stable tabs cover Spending, Places, Tax collected and My tax. Use a calm tactile palette, searchable map and list, comparable trends, and optional private personalisation. Personal allocations are proportional illustrations.
+
+## Questions people should be able to answer · Q21–34
+
+- 21–25. A tap gives a short answer, then a summary, then detail. Subdivide a stack only with verified components. Switch between R100, actual value, percentage, per capita and personal share. Explain pooled revenue, borrowing, outstanding debt and interest separately.
+- 26–30. Give projects dated profiles and timelines. Show evidence for changes, never infer guilt. Resolve supplier identities conservatively. Offer nearby projects with manual search or explicit location consent. Include a contextual plain-language glossary.
+- 31–34. Separate budget and marginal-tax experiments from official reports. Use curated insights and public-only share cards. Save favourite items locally and reveal new versions on return.
+
+## Visual language · Q35–50
+
+- 35–40. Rounded ceramic square layers, stable category colours and icons, realistic bevels and soft contact shadows. Rotate, separate, select and reset with button equivalents. Reserve elaborate motion for meaningful transformations. Use South African geography and currency naturally.
+- 41–45. Manrope headings, Inter text and Geist Mono figures, local assets and responsive type. Show compact amounts with precise source detail. Floating phone tabs, collapsible titles, remembered routes, accessible sheets, direct inputs and restrained confirmations.
+- 46–50. Motion for interface changes and Three.js for geometry. Keep interactions interruptible, honour reduced motion, opt in to haptics, default silent. Give larger displays a sidebar. Follow device theme or explicit choice. Brand direction is My Tax SA and a miniature stack, pending clearance.
+
+## Offline system · Q51–70
+
+- 51–55. Searchable Explore directory, optional pins and visibility, no card clutter, self-contained features with shared components, universal search across downloaded records.
+- 56–62. Offline core after setup. Optional region, history, documents, maps and comprehensive packages show sizes and support recovery. Prioritise saved items. Keep offline status quiet and dates visible. Data saver, Balanced default and Comprehensive modes. Selectable offline boundaries with optional detailed vector maps.
+- 63–66. No advertising, behavioural tracking, external salary processing or location history. Explicit encrypted profile saving and backup only. Manage personal storage independently from replaceable downloads.
+- 67–70. React, Vite, Three.js, Tailwind and shadcn/ui. Target typed routing, shared controls, local IndexedDB, service workers, searchable versioned packages, Fastify, PostgreSQL/PostGIS and scheduled workers. Validate replacements atomically. Aim for useful content within two seconds on a measured mid-range phone and smooth adaptive rendering. Optional installation with Chrome iOS and Android guidance.
+
+## Trust · Q71–95
+
+- 71–76. Every amount should disclose its calculation, units, publisher, coverage, stage and date. Proposed, authorised, adjusted, awarded, contracted, spent, paid, completed and audited are different states. Prioritise ten comparable years and explicit inflation and population denominators. Quarantine ambiguous discrepancies. Label preliminary, partial, calculated and unavailable figures.
+- 77–80. Teach public funding flows without inventing connections. Show responsibilities, municipal revenue and expenditure, financial condition and local activity. Compare similar authorities with contextual warnings.
+- 81–85. Preserve Auditor-General terminology, separate exceptions from fraud and offer an accountability directory. Keep anomaly detection internal until verified. Restrictions need legal review, identity, date and source checks. Outcomes need careful interpretation.
+- 86–90. Daily checks for budget releases, awards, amendments and restrictions. Weekly municipal, infrastructure and audit checks. Monthly macroeconomic and tax statistics checks, extra checks near tax changes. Separate protected administration, automatic routine validation, human approval of sensitive rules and discrepancies, immutable history and public source health.
+- 91–95. Moderated factual correction reports first. Defer public evidence until safeguards exist. Export cited CSV, JSON and printable summaries. Consider a licensed public API later. Publish independence, funding, correction and conflict policies.
+
+## Long-term direction · Q96–130
+
+- 96–100. Independent free public core with possible future institutional services. Launch without monetisation. Explore open core after rights review, keep trademarks separate, stay focused on South Africa.
+- 101–105. Optional contextual assistant calls only validated tools. Cite verified results and abstain when uncertain. Keep reviewed help available locally. No separate mascot.
+- 106–110. Translate progressively with human review including an eventual SASL programme. Plain, simplified and technical explanations share the same facts. Listen controls, WCAG 2.2 AA and optional Simple View.
+- 111–115. Account-free offline teaching packs, short guided stories, constrained budget experiments and optional learning challenges. Avoid engagement pressure.
+- 116–120. Validate a small-beta target under R1,000/month excluding labour and optional AI. Portable containers and public CDN with appropriate local hosting. Privacy-preserving operational metrics only. Retain cached records through outages.
+- 121–128. PWA first. Evaluate native shells and private widgets later. Updates inbox before optional push. Desktop research tools, stable public links, indexable pages, naming clearance and documented transparency.
+- 129–130. Deliver in working slices. Require real data, functioning controls, offline testing, security, accessibility, maintenance and real-user checks before public release.
+
+## Screen contracts · Q131–168
+
+- 131–134. A headline, sentence, interactive R100 object and entry action. Optional three-part scrolling story, inline salary and continuous entrance into Spending.
+- 135–140. Rounded square ceramic slabs, orthographic view, accurate thickness and accessible small targets. Stacked, exploded and list presentations. Contextual labels. Use only for parts of a real whole. Interpolate changes while numbers update immediately.
+- 141–145. Scrolling Spending layout with collapsing context, category peek, deeper summaries and dedicated profiles. Retain compatible selection, year, tab and scroll history.
+- 146–150. Selectable geographical relief, metric overlays with legends, search and labelled boundary hierarchy. Map and expandable list with subtle provincial artwork.
+- 151–156. Salary first, monthly or annual, age and optional adjustments. Separate gross, deductions, net and illustrative use. Private example and reset. Employer costs kept distinct.
+- 157–160. Select the chart by question. Use lines for trends, ranked bars, flows, timelines and maps. Provide scrub, tap, keyboard, expand, tables, export and meaningful transitions.
+- 161–165. Consistent icons and original illustrations, subtle feedback, real progress and recovery guidance. Maintain a development-only component reference.
+- 166–168. One purpose, one focal point, one obvious action. Advanced tools in Explore. Test education discovery, net pay, municipal projects, health spending and source export with representative people.
+
+## Ask and Listen · Q169–198
+
+- 169–172. One-tap contextual chat and search, expandable phone sheet or desktop side panel, removable context and relevant questions.
+- 173–177. Short answers with interactive components, structured follow-ups and controlled navigation. Confirm consequential actions. Decline unsupported claims.
+- 178–182. Reviewed local question engine, optional semantic matching and later experimental local generation. Free-only dependencies, validated retrieval, citations and least-privilege salary access.
+- 183–191. Manage local system voices and optional shared downloadable engines, preview clips, language-specific currency and pronunciation checks, transcript controls and an unobtrusive player. Silent by default. Later opt-in microphone and hands-free modes.
+- 192–198. Private session by default, optional encrypted history, dated research snapshots, one settings area and bounded memory. Use Ask My Tax SA, contextual assistance without unsolicited prompts. Initial guided answers, free matching and tested local speech before advanced voice or generation.
+
+## Delivery · Q199–225
+
+- 199–205. Production foundations in a pnpm/Turbo workspace. Maintain AGENTS.md and this record. Independent refinement of the Porcelain direction with optional Precision and Playful treatments. Review identity, core flows, exploration and final quality. Avoid generic dashboard decoration.
+- 206–209. Demonstrate a complete R100 journey with payroll, primary datasets, sources, chat, voice and offline reload. First milestone targets real regional records and monitoring. Defer broad procurement, supplier matching, advanced models, full curriculum, all languages and store distribution. No fictional production records.
+- 210–213. Credential-free lightweight development plus optional local full services. Keep raw, normalised, checked and published layers. Source adapters and change review before material publication.
+- 214–217. Finance tests at boundaries, visual regression from 320 to 1920 px, offline failure recovery and formal security review. Production administrators require hardened authentication and permissions.
+- 218–225. Owner-led administration with future separation of duties. Local development only until external approval. Document operations, challenge risky changes, fix defects, maintain an honest tracker, continue through authorised milestones and distinguish preview from public readiness.
+
+
+## Current design direction
+
+The latest visual brief supersedes the initial sidebar and miniature stack logo. Keep the four destinations in a floating dock. Open with an interactive radial breakdown and carry the same warm data colours into the personal stack. Launch in dark ink with light and device options. Use a linked province carousel with named alternatives. The national view and individual administrative outlines are navigational, never area-weighted financial comparisons. Prefer direct amounts, short labels, clear recovery, readable mono numbers with grouping commas, and a reduced-motion alternative to each interaction.
+
+## Report updates
+
+Each national report has its own review cycle. Keep the last approved data when one source changes or fails. In Tax collected, changing a collection year updates national figures only. Residence assessments keep their own period and denominator. In Infrastructure, compare estimated costs within a list and filter by reported stage. Never infer percentage completion or payments from project stage.
+## Spending comparisons, procurement and following
+
+Compare the same reporting year and scope across Treasury editions. Show the budget reserve in the explanation of the total. Keep the exact numbers available by tap and show the difference in rand and as a percentage of plan. Only use matched project identities for timelines. Keep follows on this device. Contract values must never be treated as payments or joined to projects by keyword.

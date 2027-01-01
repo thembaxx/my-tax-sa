@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a local alphanumeric DB password}
+    volumes:
+      - finance:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:4410:4410"]
+    environment:
+      HOST: 0.0.0.0
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD}@db/postgres
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  web:
+    environment:
+      API_ORIGIN: http://api:4410
+    build: .
+    command: ["sh","-c","pnpm build && pnpm --filter web exec vite preview --host 0.0.0.0"]
+    ports: ["127.0.0.1:4173:4173"]
+volumes:
+  finance:
+
+

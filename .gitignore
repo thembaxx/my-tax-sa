@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.turbo/
+.env*
+*.log
+.test/
+.staging/
+*.tmp
+
+apps/web/public/engine/
+
+.e2e/

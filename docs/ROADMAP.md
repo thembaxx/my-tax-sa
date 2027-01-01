@@ -1,0 +1,165 @@
+# My Tax SA · Production checklist and agent handoff
+
+**State** Local preview. No public release. **Next** F01. **Active** None. **Blocked** None recorded for F01.
+
+This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status](STATUS.md) records shipped behaviour and limitations, and [README](../README.md) covers local setup. Read [AGENTS.md](../AGENTS.md) first. The latest user instruction takes precedence. Keep these files consistent.
+
+## How to resume and finish work
+
+1. Read the header and last handoff below. Check git status including untracked files. Preserve existing edits and local databases. Check running services before starting another process. Never assume a previous session is alive.
+2. Choose the next unblocked ID. Write your agent name, date and ID under Active before editing. If busy, pick an independent task. If blocked, record the exact dependency, who can resolve it and the next independent ID. Do not silently skip a release gate.
+3. Keep each ID independently verifiable. Split large items into numbered children without renumbering other IDs. Add failing cases before fixes where possible. Use reviewed public fixtures, never private user data.
+4. Mark [x] only after the stated result is demonstrated. Append evidence below with paths, commands, outcomes and remaining limitations. For human, hardware or external approvals, record who verified what, when and for which version. A local pass cannot close those items.
+5. Update STATUS for shipped changes and PRODUCT for changed decisions. Clear Active, set Next and append a handoff even for partial work. Keep unresolved items open. Do not push, publish, spend money, contact others or change external infrastructure without explicit permission.
+
+## Verified starting point
+
+These checks describe the previous local milestone only. Revalidate the release candidate.
+
+- [x] B01 React PWA, landing, four tabs, dark/light themes, Three.js stack and ring, simpler views, device-local payroll, guided questions and optional local models.
+- [x] B02 Embedded PostgreSQL, Fastify, versioned report imports, manual review and offline baseline. Nine provinces and 246 municipal totals for the year ending June 2024.
+- [x] B03 2024/25 plan vs outcome across ten functions, 14 distinct June–July 2026 contract records, 14 followable infrastructure projects and seven earlier observations. Both new imports matched live downloads.
+- [x] B04 Last milestone passed 11 unit/integration tests, build, API, Chromium/WebKit journeys, reports and evidence checks. Emulation only. See [coverage](reports.md) and [limitations](STATUS.md).
+
+## Release policy
+
+F through L are proposed production gates for the independent English-first public web app. Work in dependency order within a feature. Design, offline, infrastructure and policy work can proceed while sources are under review. Conditional capabilities must either pass their gates or be explicitly removed from launch scope with owner agreement, hidden entry points and regression coverage. Record the decision here. No silent scope cuts.
+
+### F · Financial accuracy and evidence
+
+Start in packages/finance, apps/workers/national.mjs, comparison.mjs and docs/spending.md.
+
+- [ ] F01 Reconcile the 2026/27 financial assets discrepancy noted in STATUS. Compare Budget Highlights with the archived Budget Review visually and via extraction. Record edition, page, row, units, rounding and the two values. Add a regression case. If unresolved, retain separate series, explain the difference in-app and obtain review before closing. Never force a balancing value.
+- [ ] F02 Inventory every displayed metric and derived figure. Record publisher, source URL, document table or API query, period, geographic scope, units, stage, retrieval date, digest, transformation and reviewer. Flag manually maintained data.
+- [ ] F03 Verify each R100 year, component totals, zero reserve, category colours and rounding against source cases. Explain pooled taxes and borrowing, and label personal shares as illustrative. Test tiny, zero and large amounts.
+- [ ] F04 Independently reconcile the original plan, reserve and outcome against both Table 8 editions. Verify comparable entities and category definitions. Show scope changes, estimates and publication dates. Test zero denominator, sign, rounding and missing values.
+- [ ] F05 Check newest available budget, adjustments and outcomes at release freeze. Keep revised estimates distinct from outcomes. Document which vintages can be compared and why others are unavailable.
+- [ ] F06 Verify collection totals, residual categories and trends against SARS tables. Keep cash collection separate from assessed personal tax by residence. Show denominator, tax year, coverage and unknown locations.
+- [ ] F07 Verify provincial transfers and municipal queries, authority codes, reporting periods, audit status and missing places. Reconcile sample metro, local and district records. Prevent double counting across spheres.
+- [ ] F08 Review payroll against current SARS rules with a qualified reviewer. Test each bracket and rebate boundary, ages, UIF caps, retirement limits, medical members, employer costs, monthly/annual equivalence and invalid inputs. Show exclusions and effective dates.
+- [ ] F09 Add tax-year rollover handling and expiry warnings. Test an outdated offline package, unsupported tax situations and a changed rate table. Keep historic rules reproducible.
+- [ ] F10 Trace representative amounts end to end from source to database, API, offline bundle, chart, detail and Ask response. Require a second review of discrepancies and signed financial acceptance.
+
+### D · Ingestion, database and publication
+
+Start in apps/workers, apps/api/server.mjs, apps/web/src/release.ts and compose.yaml. Depends on F02 for the final schema.
+
+- [ ] D01 Run the full stack with hosted-style PostgreSQL and Docker locally. Test empty setup, upgrade from existing embedded data, restart persistence and migrations on a disposable copy. Document rollback.
+- [ ] D02 Separate downloaded originals, parsed records, validations and approved releases. Retain immutable source references and checksums under an agreed retention policy. Prove replay from an archived input.
+- [ ] D03 Replace fixed-edition assumptions with explicit discovery or reviewed configuration for budget years, SARS editions, projects, municipal years and eTenders months. Detect new releases without automatically approving changed schemas.
+- [ ] D04 Add per-source schedules, freshness targets, retry limits, timeouts, size limits, throttling and concurrency locks. Test simultaneous workers, interrupted imports, stale locks and safe reruns.
+- [ ] D05 Reject malformed, partial, duplicate, stale and incompatible replacements. Test changed PDF layouts, missing authorities, unit shifts, reordered rows, API pagination and placeholder values. Preserve the last approved release.
+- [ ] D06 Produce reviewable diffs with added, removed and changed records, provenance and reconciliation failures. Require attributable approval or rejection. Prevent self-approval of sensitive changes and stale candidate approval.
+- [ ] D07 Publish consistent version manifests atomically. Verify sequential and concurrent readers receive complete compatible data. Rehearse rollback to a previous approved release including client cache recovery.
+- [ ] D08 Test one full scheduled cycle including deliberate upstream failure and recovery. Record alert delivery, source status, row counts, run duration, rejected records and operator steps.
+- [ ] D09 Define API version compatibility, query bounds, caching, response size and latency budgets. Load-test representative traffic, slow clients and database interruptions. Keep admin and raw records out of public responses.
+
+### P · Procurement, projects and places
+
+Depends on D02–D05 for expanded coverage. See [projects](projects.md) and [reports](reports.md).
+
+- [ ] P01 Verify eTenders publication rights, completeness and attribution. Record missing months and agencies. Display the actual date window, last check and scope before search results.
+- [ ] P02 Support incremental imports and backfills across month boundaries. Deduplicate release revisions and preserve multiple contracts per process. Test amendments, cancellations, late releases and conflicting same-date records.
+- [ ] P03 Investigate award versus contract amount conflicts, missing values, nominal amounts, currency and dates against original documents. Quarantine unreliable figures and expose uncertainty. Never infer a decimal correction or aggregate these as payments.
+- [ ] P04 Verify buyer and supplier identities using official identifiers. Handle multiple suppliers, name changes and unknowns. Exclude private contacts. Provide traceable source links and a correction path.
+- [ ] P05 Introduce stable project IDs and dated observations. Verify the seven historic matches, record scope changes and repair or flag the unavailable Western Cape school source. Never imply completion from elapsed time.
+- [ ] P06 Test follow, unfollow, change detection, mark seen, renamed or removed projects, offline updates, storage exhaustion and clearing saved data. Preserve previous observations across upgrades.
+- [ ] P07 Link projects, tenders, awards, contracts and payments only with documented evidence. Test ambiguous matches and missing links. Keep records separate where identity cannot be established.
+- [ ] P08 Review province carousel, town aliases, municipal boundary labels and place search with representative rural and urban cases. Explain unsupported towns and offer another search. Publish geographic coverage gaps.
+
+### U · Mobile design, interaction and accessibility
+
+Use apps/web/src and the design reviews in docs. Preserve the R100-first entry and stable four-tab structure.
+
+- [ ] U01 Audit landing through spending, places, collection, payroll, comparison, projects, contracts, saved items, settings, sources and Ask. Check direct links, browser back, sheet dismissal, scroll restoration and per-tab state.
+- [ ] U02 Finalise neutral surfaces, vivid semantic colours, consistent spacing, rounded shapes, shadows, typography, Phosphor icons and grouped rand values. Capture light and dark baselines from 320 to 1920 px including landscape, zoom and long labels.
+- [ ] U03 Verify stack, ring, comparison heights and variance bars against exact numbers. Explain chart scale and units. Ensure tiny categories remain selectable and every value is available without WebGL or colour perception.
+- [ ] U04 Test drag thresholds, inertia, tap selection, swipe cancellation, vertical scrolling, pinch zoom, keyboard alternatives and focus restoration. Respect system reduced motion and optional haptics.
+- [ ] U05 Review transitions, spring interruption, stagger timing, loading placeholders and no-results, stale, unavailable and retry states. Preserve useful content while refreshing. No invented figures during loading.
+- [ ] U06 Complete WCAG 2.2 AA review including contrast, visible focus, touch targets, text enlargement, accessible names, announcements, modal focus and readable charts. Test VoiceOver, TalkBack and keyboard-only flows.
+- [ ] U07 Test plain-language comprehension with younger, older and low-data users through an approved research process. Verify they can explain R100, an outcome, a contract and a project stage. Log findings and retest fixes.
+- [ ] U08 Externalise user-facing strings and formatting. Check South African English, pluralisation, dates, currency, long translated text and fallback behaviour. Document launch language coverage.
+
+### O · Offline, installation and performance
+
+See [offline](offline.md), apps/web/vite.config.ts and release.ts. Depends on D07 for update tests.
+
+- [ ] O01 Define what works after first load, what needs optional downloads and what requires internet. Show last approved date, offline readiness, sizes and clear recovery guidance.
+- [ ] O02 Verify install, standalone launch, deep links, safe areas, keyboard and browser controls on physical iOS Safari, iOS Chrome and Android Chrome. Test installed and browser storage separately.
+- [ ] O03 Test airplane-mode cold start, refresh and navigation across every core route, calculations, project follows, citations and saved data. Handle unavailable external documents honestly.
+- [ ] O04 Exercise interrupted downloads, corrupt snapshots, incompatible versions, low storage, eviction, multiple tabs and service-worker upgrades. Preserve follows and preferences independently of replaceable data. Test reset and retry.
+- [ ] O05 Profile initial JS, fonts, GPU memory, WebGL context loss, CPU, battery and mobile data. Address large build chunks and defer optional model assets. Confirm low-data and reduced-motion fallbacks.
+- [ ] O06 Measure first useful content against the two-second product target on a named mid-range phone. Record frame times during scroll, chart manipulation and transitions at supported refresh rates. Test sustained use on a low-cost device.
+
+### A · Ask and Listen
+
+See [Ask and Listen](ask-and-listen.md) and [voices](voice-models.md).
+
+- [ ] A01 Validate answers against approved data and displayed periods, including new comparison and contract views. Test ambiguity, outdated data, unsupported allegations and missing citations. Keep arithmetic deterministic.
+- [ ] A02 Verify explicit context access and session reset. Confirm no payroll, questions or transcripts reach URLs, logs, analytics, external services or persistent caches.
+- [ ] A03 Record licence, distribution permission, size, integrity and free-use terms for each optional model, runtime and voice. Require informed download, cancellation, removal and offline fallback. Disable unapproved assets.
+- [ ] A04 Test speech pronunciation of rand, decimals, place names and abbreviated figures. Verify playback controls, silence by default, accessible transcript, failed downloads and low-memory recovery on supported browsers.
+
+### S · Security, privacy and public trust
+
+- [ ] S01 Map data flows and retention, including storage, backups, admin actions and third-party model downloads. Complete POPIA and child privacy review with qualified counsel. Publish clear privacy and deletion guidance.
+- [ ] S02 Keep local admin private. Implement production authentication, MFA, least privilege, session expiry, approval separation and audit logs. Test unauthorised access and revocation.
+- [ ] S03 Review secrets, database permissions, TLS, security headers, origin policy, input limits, source allowlists, file handling and rate limits. Redact sensitive errors. Verify key rotation and incident response.
+- [ ] S04 Audit dependencies, licences, fonts, maps, icons, model files and dataset reuse conditions. Record attribution, brand clearance, funding, independence, corrections and contact details. Resolve conflicting terms before release.
+- [ ] S05 Complete independent security and accessibility reviews. Record findings by severity, owner and retest evidence. Close release blockers and document residual risk acceptance.
+
+### Q · Release candidate and operations
+
+- [ ] Q01 Reproduce a clean frozen-lockfile build in CI. Verify required source snapshots and assets are tracked, and secrets, database files, logs and staging downloads are excluded. Record runtime versions and artifact digest.
+- [ ] Q02 Automate formatting, lint, type checking, unit, parser, API, browser, accessibility and visual regression checks. Fail on unexpected skips. Keep live source checks separate from deterministic fixtures.
+- [ ] Q03 Run the verification matrix below against one release candidate. Attach device, browser, viewport, data version, expected result and failure evidence. Retest every resolved blocker.
+- [ ] Q04 Prepare approved staging and production configurations, HTTPS, domain, database migrations, worker schedules, environment separation and secure secret injection. Obtain permission before provisioning or deploying.
+- [ ] Q05 Define availability, freshness, recovery time and data-loss targets. Test encrypted backup restore on a clean database. Rehearse app, database, data release and service-worker rollback together.
+- [ ] Q06 Prepare privacy-safe monitoring for API errors, slow responses, worker failures, stale reports and backup failures. Verify alerts and escalation procedures in an authorised environment. Assign an operator and a backup.
+- [ ] Q07 Run a controlled pilot after permission. Triage financial inaccuracies, data loss, privacy issues, accessibility barriers and broken core flows as blockers. Log lower-severity exceptions with owner and deadline.
+
+### L · Go/no-go and launch
+
+- [ ] L01 Audit every open gate against the frozen build and data manifest. Record approved exclusions, unresolved risks, sign-offs from finance, design, engineering, privacy and operations, and a rollback owner.
+- [ ] L02 Obtain explicit launch approval for the named environment, version and costs. Until then keep the preview local. Prepare release notes, coverage statement, support and correction process.
+- [ ] L03 After approval only, release in stages. Smoke-test public URLs, install, offline reload, payroll privacy, data health, contracts, project follows and monitoring. Pause or roll back on failed gates.
+- [ ] L04 Assign first-day and first-week checks for incident reports, import freshness, restore readiness, corrections and performance. Record results and open follow-up issues.
+
+## Later scope requiring prioritisation
+
+Review against PRODUCT before promoting any item into the launch gates. These are separate from the baseline English web release.
+
+- [ ] R01 Longer historical series, inflation and per-capita comparisons, regional download packs, expanded town coverage and detailed geographic layers.
+- [ ] R02 Broader procurement, verified payments, supplier profiles, audit findings and restrictions after evidence and legal review.
+- [ ] R03 Full multilingual content, SASL, classroom materials, simulations, research exports and moderated public contributions.
+- [ ] R04 Optional encrypted profiles and history, advanced free on-device generation, additional voices and hands-free modes.
+- [ ] R05 Native store distribution, public developer API and further distribution channels.
+
+## Verification matrix
+
+Run at repository root. Follow README for runtime, browser installation and environment variables. Use separate terminals for API and preview. Never open the same embedded database from the API and CLI concurrently. Use disposable data for destructive recovery tests.
+
+| Change | Checks and evidence |
+| --- | --- |
+| Code baseline | pnpm exec oxfmt --check apps packages tests tools e2e.config.ts · pnpm lint · pnpm test · pnpm build · node tests/api.mjs |
+| Production preview | pnpm api and pnpm preview on ports 4410 and 4173. Run node tests/journey.mjs in Chromium and WebKit |
+| Data and interactions | node tests/reports.mjs · node tests/evidence.mjs · node tests/interactions.mjs · pnpm e2e |
+| Layout | node tests/layout.mjs plus phone and desktop visual inspection. Record both themes and reduced motion |
+| Optional AI | Review tests/ai.mjs and download implications before running. Verify no private input leaves the device |
+| Documentation only | Check referenced paths, IDs, links and factual consistency. Record omitted runtime tests |
+
+## Handoff log · append after each session
+
+Copy this block. Keep the header current so another agent can resume without chat history.
+
+    Date / agent / task IDs / branch or workspace
+    Completed and acceptance evidence
+    Changed paths and relevant data or build versions
+    Tests run, results, skipped checks and reason
+    Open issues, decision needed, dependencies and owner
+    Running services, ports and local state worth preserving
+    Next ID and exact first action
+
+### Initial handoff
+
+Roadmap created after B04. Documentation only. No new runtime verification. Last known preview used embedded PostgreSQL on API port 4410 and web preview 4173. Check before restarting. Next F01. Read the discrepancy in STATUS and compare the two cited Treasury publications before modifying any figures.

@@ -1,0 +1,451 @@
+{
+  "budget": {
+    "values": [
+      [
+        514.3,
+        527.2,
+        552.2,
+        568.7
+      ],
+      [
+        412.2,
+        446.6,
+        452.9,
+        466.4
+      ],
+      [
+        420.6,
+        432.4,
+        451.4,
+        469.3
+      ],
+      [
+        295.4,
+        310.4,
+        323.9,
+        334.3
+      ],
+      [
+        291,
+        294.3,
+        308.9,
+        326.8
+      ],
+      [
+        269.1,
+        283.9,
+        290.6,
+        319.1
+      ],
+      [
+        268.2,
+        274.6,
+        282.3,
+        291.2
+      ],
+      [
+        86.5,
+        84.4,
+        86.2,
+        89.1
+      ],
+      [
+        21.6,
+        10.8,
+        9.2,
+        11.5
+      ],
+      [
+        0,
+        5,
+        10.6,
+        17
+      ]
+    ],
+    "totals": [
+      2578.9,
+      2669.7,
+      2768.1,
+      2893.4
+    ]
+  },
+  "tax": {
+    "history": [
+      {
+        "year": "2009/10",
+        "values": [
+          205145,
+          147941,
+          134883,
+          110736
+        ],
+        "total": 598705
+      },
+      {
+        "year": "2013/14",
+        "values": [
+          309931,
+          237667,
+          177460,
+          174957
+        ],
+        "total": 900015
+      },
+      {
+        "year": "2017/18",
+        "values": [
+          460953,
+          297998,
+          217412,
+          240101
+        ],
+        "total": 1216464
+      },
+      {
+        "year": "2021/22",
+        "values": [
+          553951,
+          390895,
+          320447,
+          298461
+        ],
+        "total": 1563754
+      },
+      {
+        "year": "2025/26",
+        "values": [
+          790619,
+          500587,
+          345432,
+          373702
+        ],
+        "total": 2010340
+      }
+    ],
+    "assessed": [
+      39592,
+      21367,
+      283327,
+      77821,
+      30096,
+      33730,
+      27629,
+      10885,
+      116984
+    ],
+    "assessmentTotal": 641431
+  },
+  "projects": [
+    {
+      "name": "Salvokop Precinct PPP Project",
+      "stage": "Various",
+      "millions": 18100
+    },
+    {
+      "name": "Siloam District Hospital Project",
+      "stage": "Implementation",
+      "millions": 1900
+    },
+    {
+      "name": "SA Connect Phase 2",
+      "stage": "Implementation",
+      "millions": 3000
+    },
+    {
+      "name": "Northern and KwaMashu WWTW and Reuse PPP",
+      "stage": "Feasibility",
+      "millions": 3500
+    },
+    {
+      "name": "City of Cape Town Water Desalination",
+      "stage": "Feasibility",
+      "millions": 2500
+    },
+    {
+      "name": "Limpopo Central Hospital Project",
+      "stage": "Implementation",
+      "millions": 4500
+    },
+    {
+      "name": "Post-2026 Gautrain Rapid Rail Link System Project",
+      "stage": "Procurement",
+      "millions": 18400
+    },
+    {
+      "name": "Midvaal Electricity Distribution Project",
+      "stage": "Procurement",
+      "millions": 1000
+    },
+    {
+      "name": "Square Kilometre Array (SKA) MID AA",
+      "stage": "Implementation",
+      "millions": 13300
+    },
+    {
+      "name": "Sol Plaatje Municipality Integrated Bulk Supply System Intervention",
+      "stage": "Implementation",
+      "millions": 3100
+    },
+    {
+      "name": "Belhar Regional Hospital",
+      "stage": "Concept design",
+      "millions": 4600
+    },
+    {
+      "name": "Klipfontein Hospital",
+      "stage": "Concept design",
+      "millions": 4300
+    },
+    {
+      "name": "Berg River-Voëlvlei Dam Pipeline",
+      "stage": "Construction",
+      "millions": 1100
+    },
+    {
+      "name": "Lower uMkhomazi Bulk Water Supply Scheme",
+      "stage": "Construction",
+      "millions": 6200
+    }
+  ],
+  "comparison": [
+    {
+      "name": "All spending",
+      "plan": 2368996.1,
+      "actual": 2389810.6
+    },
+    {
+      "name": "General public services",
+      "plan": 496051.6,
+      "actual": 517054.1
+    },
+    {
+      "name": "Education",
+      "plan": 474866.7,
+      "actual": 476906.9
+    },
+    {
+      "name": "Social protection",
+      "plan": 395462.1,
+      "actual": 389912.7
+    },
+    {
+      "name": "Health",
+      "plan": 267225.9,
+      "actual": 267109.8
+    },
+    {
+      "name": "Economic affairs",
+      "plan": 235614.9,
+      "actual": 238435.2
+    },
+    {
+      "name": "Housing and community amenities",
+      "plan": 228736.7,
+      "actual": 235377.6
+    },
+    {
+      "name": "Public order and safety",
+      "plan": 183230.2,
+      "actual": 182434.4
+    },
+    {
+      "name": "Defence",
+      "plan": 53086.2,
+      "actual": 52637.1
+    },
+    {
+      "name": "Environmental protection",
+      "plan": 15201.3,
+      "actual": 15056
+    },
+    {
+      "name": "Recreation and culture",
+      "plan": 14520.6,
+      "actual": 14886.8
+    }
+  ],
+  "contracts": [
+    {
+      "month": "2026-07",
+      "ocid": "ocds-9t57fa-166823",
+      "release": "ocds-9t57fa-166823-2026-07-30",
+      "date": "2026-07-30T00:00:00Z",
+      "id": "6827",
+      "buyer": "Construction Education and Training Authority",
+      "description": "PROVISION OF MAINTENANCE AND SUPPORT OF THE INDICIUM MANAGEMENT INFORMATION SYSTEM",
+      "supplier": "SOLUGROWTH",
+      "status": "active",
+      "amount": 4193505,
+      "conflict": true
+    },
+    {
+      "month": "2026-07",
+      "ocid": "ocds-9t57fa-166831",
+      "release": "ocds-9t57fa-166831-2026-07-30",
+      "date": "2026-07-30T00:00:00Z",
+      "id": "6829",
+      "buyer": "Construction Education and Training Authority",
+      "description": "Connectivity Services",
+      "supplier": "VODACOM",
+      "status": "active",
+      "amount": 508711,
+      "conflict": true
+    },
+    {
+      "month": "2026-07",
+      "ocid": "ocds-9t57fa-165472",
+      "release": "ocds-9t57fa-165472-2026-07-29",
+      "date": "2026-07-29T00:00:00Z",
+      "id": "6637",
+      "buyer": "South African Revenue Service",
+      "description": "Heavy Duty Industrial Jacket Rails",
+      "supplier": "MALWANDLA TRADING ENTERPRISES",
+      "status": "active",
+      "amount": 231710,
+      "conflict": true
+    },
+    {
+      "month": "2026-07",
+      "ocid": "ocds-9t57fa-165309",
+      "release": "ocds-9t57fa-165309-2026-07-28",
+      "date": "2026-07-28T00:00:00Z",
+      "id": "6618",
+      "buyer": "South African Revenue Service",
+      "description": "Painting and Carpeting of SARS Offices in Pietermaritzburg and King Shaka Airport Customs Area",
+      "supplier": "KALRIK CONTRACTING SERVICES",
+      "status": "active",
+      "amount": 139840,
+      "conflict": true
+    },
+    {
+      "month": "2026-07",
+      "ocid": "ocds-9t57fa-164051",
+      "release": "ocds-9t57fa-164051-2026-07-27",
+      "date": "2026-07-27T00:00:00Z",
+      "id": "6470",
+      "buyer": "South African National Roads Agency Soc Limited (SANRAL)",
+      "description": "SOUTH AFRICAN ROAD FEDERATION (SARF) WOMEN’S DAY SEMINAR",
+      "supplier": "SOUTH AFRICAN ROAD FEDERATION",
+      "status": "active",
+      "amount": 21600,
+      "conflict": true
+    },
+    {
+      "month": "2026-07",
+      "ocid": "ocds-9t57fa-165352",
+      "release": "ocds-9t57fa-165352-2026-07-27",
+      "date": "2026-07-27T00:00:00Z",
+      "id": "6626",
+      "buyer": "Council for Scientific and Industrial Research (CSIR)",
+      "description": "PU80111/002",
+      "supplier": "MANAGED INTEGRITY EVALUATION",
+      "status": "active",
+      "amount": 0,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160845",
+      "release": "ocds-9t57fa-160845-2026-06-30",
+      "date": "2026-06-30T00:00:00Z",
+      "id": "6030",
+      "buyer": "Justice & Constitutional Development",
+      "description": "PROVISION OF ICT SKILLS RESOURCING SERVICES IN SUPPORT OF THE INTEGRATED JUSTICE SYSTEM (IJS) PROGRAMME UNTIL JULY 31",
+      "supplier": "TIPP FOCUS HOLDINGS",
+      "status": "active",
+      "amount": 4691811,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160705",
+      "release": "ocds-9t57fa-160705-2026-06-29",
+      "date": "2026-06-29T00:00:00Z",
+      "id": "6013",
+      "buyer": "Eskom National Transmission Company of South Africa",
+      "description": "PROVISION OF OWNER’S ENGINEER (OE) SERVICES FOR THE DEVELOPMENT OF THE PINOTAGE 400/132KV 500 MVA TRFR 3 AND STIKLAND 400/132KV 500 MVA TRFR 3 PROJECTS.",
+      "supplier": "E-SQUARE BIGEN JOINT VENTURE",
+      "status": "active",
+      "amount": 0,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160197",
+      "release": "ocds-9t57fa-160197-2026-06-25",
+      "date": "2026-06-25T00:00:00Z",
+      "id": "5964",
+      "buyer": "Justice & Constitutional Development",
+      "description": "Procurement of cleaning and gardening services for various offices in Mpumalanga Provincial Offices for a period of thirty-six (36) months. (Dummy Tender)",
+      "supplier": "DELAKUFA SPIRIT SECURITY SERVICES",
+      "status": "active",
+      "amount": 8985197,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160198",
+      "release": "ocds-9t57fa-160198-2026-06-25",
+      "date": "2026-06-25T00:00:00Z",
+      "id": "5963",
+      "buyer": "Justice & Constitutional Development",
+      "description": "Procurement of cleaning and gardening services for various offices in Free State Provincial Offices for a period of thirty-six (36) months. (Dummy Tender)",
+      "supplier": "ILT GROUP",
+      "status": "active",
+      "amount": 6725537,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160320",
+      "release": "ocds-9t57fa-160320-2026-06-24",
+      "date": "2026-06-24T00:00:00Z",
+      "id": "6012",
+      "buyer": "South African Weather Service",
+      "description": "Procurement of SANReN services from the Tertiary Education and Research Network of South Africa (TENET) through a sole source procurement process for the period 1 July 2026 to 30 June 2029.",
+      "supplier": "TERTIARY EDUCATION AND RESEARCH NETWORK OF SOUTH AFRICA (RF)",
+      "status": "active",
+      "amount": 2228057,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160927",
+      "release": "ocds-9t57fa-160927-2026-06-24",
+      "date": "2026-06-24T00:00:00Z",
+      "id": "6028",
+      "buyer": "South African Revenue Service",
+      "description": "Lease between SARS and Blue Dot Properties Pty (Ltd) for Komongwe Mmabatho Branch Office for a period of five (5) years, effective from 1 October 2026 to 30 September 2031 with an early exit clause.",
+      "supplier": "BLUE DOT PROPERTIES 78",
+      "status": "active",
+      "amount": 30462014,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160949",
+      "release": "ocds-9t57fa-160949-2026-06-24",
+      "date": "2026-06-24T00:00:00Z",
+      "id": "6035",
+      "buyer": "South African Revenue Service",
+      "description": "Lease between SARS and Sodema CC for the Klerksdorp Branch Office, effective from 1 January 2027 to 31 December 2028, with an early exit clause.",
+      "supplier": "SODEMA",
+      "status": "active",
+      "amount": 9249553,
+      "conflict": true
+    },
+    {
+      "month": "2026-06",
+      "ocid": "ocds-9t57fa-160055",
+      "release": "ocds-9t57fa-160055-2026-06-23",
+      "date": "2026-06-23T00:00:00Z",
+      "id": "5914",
+      "buyer": "ESKOM",
+      "description": "Supply, delivery, design, installation, commissioning, support, and training on optical transport network equipment on an “as and when” required basis.",
+      "supplier": "ALTRON TMT",
+      "status": "active",
+      "amount": 241582605,
+      "conflict": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/.turbo
+**/dist
+.staging
+.test
+.env*
+*.tmp
+*.log
+apps/web/public/engine
