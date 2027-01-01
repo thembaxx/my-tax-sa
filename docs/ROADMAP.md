@@ -195,3 +195,12 @@ OpenCode / security maintenance / local workspace, pushed to `master`.
 - Verification: `pnpm install --frozen-lockfile`, `pnpm exec oxfmt --check apps packages tests tools e2e.config.ts`, `pnpm lint`, `pnpm test` (11/11), `pnpm build`, `node tests/api.mjs`, `pnpm audit --audit-level high` (no known vulnerabilities), `tests/journey.mjs` (Chromium passed; local WebKit binary unavailable), and Gitleaks 8.30.1 on existing history (no leaks). Pushed workflow runs on `fc39bda` passed for CI (Verify and browser journey with Chromium/WebKit), CodeQL and Gitleaks; Dependabot open alerts are now 0. Actions are pinned to commit SHAs.
 - Open issues: Dependabot opened 7 routine update PRs after configuration (including stale sharp 0.35.5 PR #1 in conflict); review or close them separately. Secret scanning validity checks and non-provider patterns still need the GitHub web UI if desired. Local WebKit browser not installed on this machine.
 - Next ID remains F01. First action: continue F01 discrepancy reconciliation.
+
+### Vercel production deployment - 1 January 2027
+
+OpenCode / deployment / owner-approved scope `thembaxxs-projects`.
+
+- Completed: created Vercel project `my-tax-sa` and deployed `master` (`166c40c`) to production with the Services configuration in `vercel.json`. Production URL: https://my-tax-sa.vercel.app. Deployment: https://vercel.com/thembaxxs-projects/my-tax-sa/8rgJcC37o6HQmy9zAjqVa5q1Tvch.
+- Verification: public requests returned 200 for `/` (web HTML), `/health` (ready, 246 municipalities), `/api/v1/release`, `/api/v1/municipalities`, `/api/v1/plan` and `/api/v1/reports`; `/admin` returns 404 as intended (unrouted). Headless Chromium loaded the deployed home page at phone viewport with no console or page errors. The deployed `/` rendered the expected title and R100 spending categories.
+- Open issues: production uses seeded ephemeral in-memory PGlite because `DATABASE_URL` is unset, so approvals/imports do not persist across instances or cold starts; scheduled imports remain off without an external scheduler; `/admin` is not publicly routed. Vercel Git integration is not connected yet, so future pushes do not auto-deploy. The CLI added an automation protection-bypass secret while verifying (`vercel curl`); production itself is publicly reachable, and the secret can be revoked in project settings if unwanted.
+- Changed paths: docs/ROADMAP.md only (Vercel project created remotely; `.vercel/` remains ignored/untracked).
