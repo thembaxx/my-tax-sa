@@ -15,7 +15,9 @@ app.get("/api/v1/release", async () => {
   return { id, approved, ...payload, ...(await db.feeds.read()), check: await db.latest() };
 });
 if (vercel && process.env.AUTO_IMPORT !== "off")
-  console.error("Vercel API: in-process scheduled imports are disabled; use an external scheduler.");
+  console.error(
+    "Vercel API: in-process scheduled imports are disabled; use an external scheduler.",
+  );
 if (process.env.AUTO_IMPORT !== "off" && !vercel) {
   let busy = false;
   const tick = async () => {

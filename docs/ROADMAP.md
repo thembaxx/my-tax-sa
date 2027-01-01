@@ -185,3 +185,13 @@ OpenCode / configuration supporting Q04 / local workspace, no deployment.
 - Verification: `pnpm test` (11/11), `node tests/api.mjs` (passed), `pnpm build` (web build passed), and API `/health` returned 200 with `VERCEL=1`, `PORT=4417`, `AUTO_IMPORT=off`. `vercel dev`/`vercel build` not run because Docker daemon was unavailable and the repo was not linked. No deployment, no Vercel environment settings changed.
 - Open issues: production needs an external `DATABASE_URL` for shared persistence rather than per-instance in-memory PGlite; scheduled imports need an external scheduler; Vercel preview/production verification still required before deployment. Running local preview (pid 16800 on 4173) and API (pid 20012 on 4410) were left untouched.
 - Next ID remains F01. First action: continue F01 discrepancy reconciliation unless the owner prioritises Vercel environment setup or deployment approval.
+
+### Dependency and CI security hardening - 1 January 2027
+
+OpenCode / security maintenance / local workspace, pushed to `master`.
+
+- Completed: cleared Dependabot dependency alerts with `sharp` 0.35.6 and pnpm overrides for `glob` 15.0.21, `minimatch` 11.0.33, `sharp` 0.35.6 and `tar` 8.2.4 (`pnpm audit` reports no known vulnerabilities). Added CI (`ci.yml`: formatting, lint, unit/contract tests, build, API tests, audit, Chromium/WebKit journey), CodeQL, Gitleaks, dependency review, Dependabot config and `SECURITY.md`. Enabled GitHub private vulnerability reporting, action SHA pinning requirement and a branch ruleset blocking deletion or force-push on `master`; existing secret scanning and push protection were already enabled. Secret scanning validity checks and non-provider patterns could not be enabled through the repository API and remain disabled.
+- Changed paths: `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `apps/api/server.mjs` (formatting), `.github/`, `SECURITY.md`, `docs/ROADMAP.md`.
+- Verification: `pnpm install --frozen-lockfile`, `pnpm exec oxfmt --check apps packages tests tools e2e.config.ts`, `pnpm lint`, `pnpm test` (11/11), `pnpm build`, `node tests/api.mjs`, `pnpm audit --audit-level high` (no known vulnerabilities), `tests/journey.mjs` (Chromium passed; local WebKit binary unavailable), and Gitleaks 8.30.1 on existing history (no leaks). Workflows are pinned to commit SHAs and will run on push.
+- Open issues: confirm remaining Dependabot alerts close after the lockfile push; review first CI/CodeQL/Gitleaks runs. Local WebKit browser not installed on this machine.
+- Next ID remains F01. First action: check the pushed workflow runs and Dependabot alert state, then continue F01 discrepancy reconciliation.
