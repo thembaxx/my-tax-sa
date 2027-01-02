@@ -13,6 +13,7 @@ test("Treasury 2024/25 comparison reconciles including reserve", () => {
     "Budget 2023/24 2024/25 2025/26 2026/27\n" +
     [
       ...rows,
+      { name: "Subtotal: functional classification", plan: 2363996.1 },
       { name: "Contingency reserve", plan: 5000 },
       { ...total, name: "Total consolidated expenditure" },
     ]
@@ -21,13 +22,23 @@ test("Treasury 2024/25 comparison reconciles including reserve", () => {
   const outcome =
     header +
     "Outcome 2022/23 2023/24 2024/25 2025/26\n" +
-    [...rows, { ...total, name: "Total consolidated expenditure" }]
+    "Contingency reserve – – – –\n" +
+    [
+      ...rows,
+      { ...total, name: "Subtotal: functional classification" },
+      { ...total, name: "Total consolidated expenditure" },
+    ]
       .map(
         (r) =>
           r.name + " 1.0 1.0 " + r.actual.toFixed(1).replace(/\B(?=(\d{3})+\.)/g, " ") + " 2.0",
       )
       .join("\n");
   assert.deepEqual(compareTables(plan, outcome), national.comparison);
+  assert.throws(() => compareTables(plan.replace("2 363 996.1", "2 363 995.1"), outcome));
+  assert.throws(() => compareTables(plan, outcome.replace("– – – –", "– – 0.1 –")));
+  assert.throws(() => compareTables(plan, outcome.replace("Contingency reserve", "Missing")));
+  assert.throws(() => compareTables(plan.replace("Defence", "Missing"), outcome));
+  assert.throws(() => compareTables(plan, outcome.replace("Education", "Missing")));
   assert.throws(() => compareTables(plan.replace("5 000.0", "4 000.0"), outcome));
   assert.throws(() => compareTables(plan, outcome.replace("2024/25", "2025/26")));
 });

@@ -6,9 +6,9 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { COMPARISON, TAX_HISTORY } from "../lib/series";
+import { TAX_HISTORY } from "../lib/series";
 import { cx } from "../lib/format";
-import { CapsuleColumns } from "./CapsuleColumns";
+import { CapsuleCompare } from "./CapsuleCompare";
 import { PulseTimeline } from "./PulseTimeline";
 import { RevenueFan } from "./RevenueFan";
 
@@ -28,7 +28,7 @@ function observeSize(update: () => void) {
 export function StoryScroll() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [selected, setSelected] = useState("Health");
+
   const [phase, setPhase] = useState<Phase>("capsule");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
@@ -53,7 +53,7 @@ export function StoryScroll() {
         <section className="story-block" aria-label="Budget against spend">
           <p className="eyebrow">2024/25 · R million</p>
           <h2 className="story-title">How close was spending to the plan?</h2>
-          <CapsuleColumns rows={COMPARISON} selected={selected} onSelect={setSelected} />
+          <CapsuleCompare compact />
         </section>
         <section className="story-block" aria-label="Tax collections over time">
           <p className="eyebrow">Tax collections over time</p>
@@ -104,7 +104,7 @@ export function StoryScroll() {
         >
           <p className="eyebrow">2024/25 · R million</p>
           <h2 className="story-title">How close was spending to the plan?</h2>
-          <CapsuleColumns rows={COMPARISON} selected={selected} onSelect={setSelected} />
+          <CapsuleCompare compact />
         </motion.div>
 
         <motion.div

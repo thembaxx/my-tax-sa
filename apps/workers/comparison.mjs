@@ -1,3 +1,4 @@
+import { table8 } from "../../packages/finance/comparison.ts";
 const functions = [
   "General public services",
   "Education",
@@ -39,8 +40,19 @@ export function compareTables(plan, actual) {
     }
     const values = functions.map((label) => read(label));
     const total = read("Total consolidated expenditure");
+    const subtotal = read("Subtotal: functional classification");
     const reserve = original ? read("Contingency reserve") : 0;
-    if (Math.abs(values.reduce((a, b) => a + b, reserve) - total) > 0.55)
+    if (original && (reserve !== table8.reserve || subtotal !== table8.planSubtotal))
+      throw Error("Unexpected 2024/25 plan or reserve");
+    if (!original) {
+      const lines = rows.filter((s) => s.startsWith("Contingency reserve"));
+      if (lines.length !== 1 || lines[0] !== "Contingency reserve – – – –")
+        throw Error("Unexpected outcome reserve");
+    }
+    if (
+      Math.round(subtotal * 10) + Math.round(reserve * 10) !== Math.round(total * 10) ||
+      Math.abs(values.reduce((a, b) => a + Math.round(b * 10), 0) - Math.round(subtotal * 10)) > 5
+    )
       throw Error("Table 8 total mismatch");
     return [total, ...values];
   }

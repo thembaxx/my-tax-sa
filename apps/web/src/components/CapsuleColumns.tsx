@@ -1,7 +1,7 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { variance } from "../../../../packages/finance/comparison";
 import { DATA_COLORS } from "../data";
 import { cx } from "../lib/format";
-import { SPRING } from "../lib/motion";
 
 export type ComparisonRow = {
   name: string;
@@ -17,6 +17,12 @@ export function millions(value: number) {
   );
 }
 
+export function differenceText(amount: number) {
+  return amount === 0
+    ? "on plan"
+    : millions(Math.abs(amount)) + (amount > 0 ? " over plan" : " under plan");
+}
+
 export function CapsuleColumns({
   rows,
   selected,
@@ -26,23 +32,52 @@ export function CapsuleColumns({
   selected: string;
   onSelect: (name: string) => void;
 }) {
-  const reduce = useReducedMotion();
-  const transition = reduce ? { duration: 0 } : SPRING;
+  const drag = useRef<{ x: number; left: number; active: boolean } | null>(null);
+  const suppress = useRef(false);
   const scale = Math.max(...rows.map((row) => Math.max(row.plan, row.actual)), 1);
   return (
-    <div className="capsule-scroll" data-testid="capsules">
+    <div
+      className="capsule-scroll"
+      data-testid="capsules"
+      onPointerDown={(e) => {
+        suppress.current = false;
+        if (e.pointerType === "mouse" && e.button === 0)
+          drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, active: false };
+      }}
+      onPointerMove={(e) => {
+        const start = drag.current,
+          strip = e.currentTarget;
+        if (!start || !e.buttons || strip.scrollWidth <= strip.clientWidth) return;
+        const dx = e.clientX - start.x;
+        if (!start.active && Math.abs(dx) > 5) {
+          strip.setPointerCapture(e.pointerId);
+          strip.dataset.dragging = "true";
+          start.active = true;
+          suppress.current = true;
+        }
+        if (start.active) strip.scrollLeft = start.left - dx;
+      }}
+      onPointerUp={(e) => {
+        drag.current = null;
+        delete e.currentTarget.dataset.dragging;
+      }}
+      onPointerCancel={(e) => {
+        drag.current = null;
+        delete e.currentTarget.dataset.dragging;
+      }}
+      onClickCapture={(e) => {
+        if (suppress.current && e.detail) e.stopPropagation();
+      }}
+    >
       {rows.map((row, index) => {
         const color = DATA_COLORS[index % DATA_COLORS.length];
-        const delta = row.actual - row.plan;
-        const over = delta > 0.05;
+        const delta = variance(row.plan, row.actual)!.amount;
+        const over = delta > 0;
         const isSelected = row.name === selected;
         const planPct = (row.plan / scale) * 100;
         const actualPct = (row.actual / scale) * 100;
         const [valueLead, valueTail] = millions(row.actual).split(".");
-        const deltaCopy =
-          Math.abs(delta) < 0.05
-            ? "on plan"
-            : `${millions(Math.abs(delta))} ${delta > 0 ? "over" : "under"} plan`;
+        const deltaCopy = differenceText(delta);
         return (
           <button
             key={row.name}
@@ -53,36 +88,38 @@ export function CapsuleColumns({
             aria-pressed={isSelected}
             aria-label={`${row.name}: ${millions(row.actual)} actual against ${millions(row.plan)} budget, ${deltaCopy}`}
             onClick={() => onSelect(row.name)}
+            onKeyDown={(e) => {
+              const next = (
+                {
+                  Home: 0,
+                  End: rows.length - 1,
+                  ArrowLeft: index - 1,
+                  ArrowRight: index + 1,
+                } as Record<string, number>
+              )[e.key];
+              if (next === undefined || !rows[next]) return;
+              e.preventDefault();
+              const target = e.currentTarget.parentElement!.children[next] as HTMLButtonElement;
+              target.focus({ preventScroll: true });
+              target.scrollIntoView({ block: "nearest", inline: "center" });
+              onSelect(rows[next].name);
+            }}
           >
             <span className="capsule-value">
               <span>{valueLead}</span>
               {valueTail !== undefined && <span className="figure-dim">.{valueTail}</span>}
             </span>
             <span className="capsule-track" aria-hidden>
-              <motion.span
-                className="capsule-sleeve"
-                initial={reduce ? false : { scaleY: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                whileInView={{ scaleY: 1 }}
-                style={{ transformOrigin: "bottom" }}
-                animate={{ height: `${planPct}%` }}
-                transition={transition}
-              />
-              <motion.span
+              <span className="capsule-sleeve" style={{ height: planPct + "%" }} />
+              <span
                 className="capsule-fill"
-                initial={reduce ? false : { scaleY: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                whileInView={{ scaleY: 1 }}
-                style={{ transformOrigin: "bottom" }}
-                animate={{ height: `${actualPct}%` }}
-                transition={transition}
-              >
-                {actualPct >= 40 && (
-                  <span className="capsule-inside">
-                    {Math.round(row.actual).toLocaleString("en-US")}
-                  </span>
-                )}
-              </motion.span>
+                style={
+                  {
+                    height: actualPct + "%",
+                    "--limit": (actualPct > 0 ? (100 * planPct) / actualPct : 100) + "%",
+                  } as React.CSSProperties
+                }
+              />
             </span>
             <span className="capsule-name">{row.name}</span>
           </button>

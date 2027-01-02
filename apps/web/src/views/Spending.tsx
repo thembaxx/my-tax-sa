@@ -105,7 +105,7 @@ export function Spending() {
       <section className="compare" aria-labelledby="compare-title">
         <div className="section-head">
           <p className="eyebrow">2024/25 · R million</p>
-          <h3 id="compare-title">Planned against what was spent</h3>
+          <h3 id="compare-title">Plan vs outcome</h3>
         </div>
         <CapsuleCompare />
       </section>

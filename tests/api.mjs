@@ -15,7 +15,10 @@ const s = spawn(process.execPath, ["apps/api/server.mjs"], {
 });
 try {
   const get = (path, opts) => fetch("http://127.0.0.1:4416" + path, opts);
-  for (let i = 0; i < 150; i++) {
+  const deadline = Date.now() + 180_000;
+  for (;;) {
+    if (s.exitCode !== null) throw Error("API stopped before startup");
+    if (Date.now() > deadline) throw Error("API did not start within three minutes");
     try {
       await get("/health");
       break;

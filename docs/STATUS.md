@@ -75,3 +75,7 @@ Rechecked the ten expenditure rows for every column of [2026 Budget Highlights, 
 | 2028/29 forecast | 2,893.4 | 2,893.4 |
 
 Display amounts use the published denominator. Only the tile geometry uses the component sum so the grid fills exactly, with no balancing entry. The 2025/26 dash means zero reserve. For 2026/27 the R5 billion reserve displays as R0.19 and shares the final tile. The colour key is an editorial choice. See tests/r100.test.ts for the independent source-order fixture, colours, zero and cent rounding cases.
+
+## F04 | 2024/25 comparison
+
+Spending and the landing story share one comparison. Use the line for the original plan, colour for spending and the readout for small differences. Arrow keys, Home and End move between categories. Both editions use the same ten purposes, with different lists of public bodies and some Treasury estimates. See [reconciliation](reports.md) and tests/comparison.test.ts. Run node tests/comparison-browser.mjs against the production preview.

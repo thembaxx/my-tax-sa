@@ -99,3 +99,7 @@ Keep the [metric inventory](METRICS.md) and its source records current when figu
 ### Fractional R100 tiles
 
 The landing grid always contains 100 tiles. A boundary can split a tile across several categories. Represent the smallest positive share proportionally, and keep the named controls and amounts accessible even when a fragment is too narrow to tap. The published total determines the readout. Use the same category colours in the grid, Spending and My Tax. Personal allocations illustrate pooled spending financed by taxes, other income and borrowing.
+
+## Plan vs spending
+
+Use the original plan and reported outcome for the same financial year. Keep the R100 categories separate. Place exact amounts and direction above the chart and explain who was counted, the reserve and publication dates in the report sheet. Never treat a variance alone as evidence of waste.

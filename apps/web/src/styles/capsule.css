@@ -1,76 +1,296 @@
-/* Capsule-Sleeve: outer translucent Budget sleeve, inner luminous Actual capsule. */
+.capsule-scroll {
+  display: flex;
+  gap: 4px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 10px var(--gutter) 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.capsule-col {
+  display: flex;
+  user-select: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 5.75rem;
+  flex: 1 0 5.75rem;
+  padding: 8px 0;
+  border-radius: 22px;
+  color: var(--text-secondary);
+  scroll-snap-align: center;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.capsule-col.is-selected {
+  color: var(--text);
+  background: color-mix(in srgb, var(--c) 6%, transparent);
+}
+
+.capsule-value {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.capsule-value .figure-dim {
+  font-size: 0.88em;
+}
+
 .capsule-track {
-  overflow: visible;
-  border-radius: var(--radius-pill);
-}
-
-.capsule-sleeve {
-  z-index: 0;
-  overflow: hidden;
-}
-
-.capsule-sleeve::before {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--c) 58%, transparent);
-  content: "";
-}
-
-.capsule-fill {
-  z-index: 1;
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 26px;
-  padding-bottom: 8px;
+  width: 46px;
+  height: 158px;
+  overflow: visible;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c) 7%, transparent);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 
-.capsule-inside {
-  color: #0a0a0a;
-  font-family: var(--font-sans);
-  font-size: 0.54rem;
-  font-variant-numeric: tabular-nums lining-nums;
-  font-weight: 750;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+.capsule-col.is-selected .capsule-track {
+  border-color: color-mix(in srgb, var(--c) 72%, var(--hairline));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
 }
 
-.capsule-col.is-over .capsule-fill {
-  background: linear-gradient(180deg, #fff 0%, var(--amber) 30%, var(--accent) 100%);
+.capsule-name {
+  max-width: 95%;
+  overflow-wrap: anywhere;
+  min-height: 2.5em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.capsule-scroll[data-dragging] {
+  scroll-snap-type: none;
+}
+.capsule-scroll[data-dragging] button {
+  cursor: grabbing;
+}
+.capsule-sleeve,
+.capsule-fill {
+  position: absolute;
+  bottom: 0;
+}
+.capsule-sleeve {
+  width: 100%;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-radius: 14px;
+}
+.capsule-sleeve::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3px auto;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  z-index: 2;
+  box-shadow: 0 1px 2px var(--surface);
+}
+.capsule-fill {
+  width: 72%;
+  border-radius: 50% / 5px;
+  background: var(--c);
   box-shadow:
-    0 0 20px color-mix(in srgb, var(--amber) 68%, transparent),
-    0 0 8px color-mix(in srgb, var(--accent) 78%, transparent);
+    inset 5px 0 7px #fff4,
+    inset -5px -2px 8px #0004,
+    0 4px 14px color-mix(in srgb, var(--c) 22%, transparent);
 }
-
-.capsule-col.is-over .capsule-sleeve {
-  border-color: color-mix(in srgb, var(--accent) 62%, transparent);
-  background: color-mix(in srgb, var(--amber) 16%, transparent);
+.is-over .capsule-fill {
+  background: linear-gradient(to top, var(--c) var(--limit), #f59e0b var(--limit));
 }
-
-.capsule-col.is-over .capsule-sleeve::before {
-  background: var(--accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--amber) 80%, transparent);
+.capsule-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(9px, 48%);
+  border-radius: 50%;
+  background: #fff5;
 }
-
-.capsule-col.is-over .capsule-track {
-  border-color: color-mix(in srgb, var(--amber) 46%, var(--hairline));
-}
-
-.capsule-col.is-over.is-selected .capsule-track {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 20%, transparent);
-}
-
-.capsule-col.is-selected .capsule-value {
+.comparison {
+  min-width: 0;
+  width: 100%;
+  text-align: left;
   color: var(--text);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .capsule-sleeve,
+.comparison-heading,
+.comparison-change,
+.scope-copy dl div,
+.edition a,
+.national-result button,
+.comparison-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.comparison-heading,
+.scope-copy dl div {
+  justify-content: space-between;
+}
+.comparison-heading strong {
+  font-size: 1.08rem;
+  flex: 1;
+}
+.comparison-heading button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.compare-focus {
+  padding: 4px 16px 14px;
+  background: var(--surface);
+  border-radius: 22px;
+  border: 1px solid var(--hairline);
+}
+.compare-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+.compare-figures b {
+  display: block;
+  color: var(--text);
+  margin-top: 3px;
+}
+.comparison .money,
+.scope-copy .money {
+  font-size: 0.96rem;
+  letter-spacing: -0.035em;
+}
+.comparison-change {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.comparison-change span {
+  background: var(--surface-soft);
+  padding: 3px 8px;
+  border-radius: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.comparison-key {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin: 16px 0 0;
+}
+.comparison-key span {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.national-result,
+.scope-copy {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.scope-copy h3,
+.national-result strong,
+.scope-copy strong,
+.scope-copy dd {
+  color: var(--text);
+}
+.scope-copy h3 {
+  margin: 20px 0 8px;
+}
+.scope-copy p {
+  margin: 10px 0;
+}
+.scope-copy dl div {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.scope-copy dd {
+  margin: 0;
+}
+.edition {
+  margin-top: 16px;
+}
+.edition a,
+.national-result button {
+  color: var(--text);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story-panel .capsule-track {
+  height: clamp(80px, 16svh, 140px);
+}
+.story-panel .comparison-key {
+  margin-top: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .spending-page .capsule-scroll {
+      animation: compare-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    @keyframes compare-enter {
+      from {
+        transform: translateY(16px);
+        opacity: 0.65;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+}
+@media (forced-colors: active) {
   .capsule-fill {
-    transition: none;
+    background: Highlight;
+  }
+  .capsule-sleeve::before {
+    background: CanvasText;
+  }
+  .is-selected {
+    outline: 2px solid Highlight;
+  }
+}
+
+.compare-figures .money :is(.fraction, .currency, .unit),
+.scope-copy .money :is(.fraction, .currency, .unit) {
+  font-size: 0.86em;
+}
+.compare-figures .money,
+.scope-copy .money {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 800px) {
+  .comparison-readout {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  .compare-figures {
+    flex: 1;
+    max-width: 36rem;
+  }
+  .comparison-change {
+    margin-top: 0;
+  }
+  .comparison .money {
+    font-size: 1.15rem;
   }
 }
