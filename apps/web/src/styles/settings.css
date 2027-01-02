@@ -7,7 +7,7 @@
 .settings-group-title {
   padding-left: 6px;
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 660;
   letter-spacing: 0.09em;
   line-height: 1.3;

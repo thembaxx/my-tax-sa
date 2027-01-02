@@ -116,7 +116,7 @@ test.describe("landing and theme", () => {
     assert.doesNotMatch(type.capsuleValue, /Mono/);
 
     const vat = screen.getByRole("button", {
-      name: /^VAT: R500,587 million, 24\.9% of collections$/,
+      name: /^VAT 24\.9% — R500,587 million of collections$/,
     });
     await expect(screen.getByTestId("revenue-fan")).toBeVisible();
     await vat.click();

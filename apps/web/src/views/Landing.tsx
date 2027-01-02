@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import {
   useSpring,
   motion,
@@ -14,6 +14,7 @@ import { StoryScroll } from "../components/StoryScroll";
 import { FeatureGlyph } from "../components/FeatureGlyph";
 import { SPRING } from "../lib/motion";
 import { usePrefs } from "../lib/prefs";
+import { useMemoryState } from "../lib/memory";
 import { Button } from "../ui/Button";
 
 const stagger: Variants = {
@@ -52,7 +53,7 @@ const features = [
 export function Landing({ go, dark }: { go: (route: string) => void; dark: boolean }) {
   const { fiscalYear, shortYear } = usePrefs();
   const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useMemoryState("r100-category", 0);
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress: scroll } = useScroll({

@@ -51,14 +51,14 @@ try {
     assert.equal(await bars.count(), width < 850 ? 1 : 0);
     if (width < 850) {
       await bars.click();
-      const health = p.getByRole("button", { name: "Health, R11.63" });
+      const health = p.locator("button.bar-row").filter({ hasText: "Health" });
       await health.click();
       assert.equal(await health.getAttribute("aria-pressed"), "true");
-      await p.getByRole("heading", { name: "Health", level: 3 }).waitFor();
+      await p.getByRole("heading", { name: "Health", level: 2 }).waitFor();
       await p.waitForTimeout(1300);
       const shares = await p.locator("button.bar-row").evaluateAll((rows) =>
         rows.map((row) => ({
-          value: Number(row.getAttribute("aria-label").split(", R")[1]),
+          value: Number(row.getAttribute("aria-label").split(" R")[1]),
           width: row.querySelector(".bar-fill").getBoundingClientRect().width,
         })),
       );

@@ -13,8 +13,9 @@
   --hairline: #cfcac0;
   --line-strong: #b8b2a6;
   --text: #0d0d0d;
-  --text-secondary: #66625b;
-  --text-tertiary: #66625b;
+  --text-secondary: #5a5650;
+  --text-tertiary: #5a5650;
+  --error: #9a3412;
 
   /* Data colours only: never chrome */
   --mint: #7dffb3;
@@ -31,7 +32,7 @@
 
   --btn-bg: #0d0d0d;
   --btn-fg: #f6f4ef;
-  --dock-inactive: #66625b;
+  --dock-inactive: #5a5650;
   --dock-active: #f3efe6;
   --dock-indicator-bg: #141416;
   --dock-indicator-border: #2c2c30;
@@ -54,6 +55,18 @@
   --radius-lg: 28px;
   --radius-xl: 36px;
   --radius-pill: 999px;
+  /* Type floor is 12px; spacing steps by 4px. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
   --spring: cubic-bezier(0.22, 1, 0.36, 1);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --topbar: calc(56px + env(safe-area-inset-top, 0px));
@@ -72,6 +85,7 @@
   --text: #f3efe6;
   --text-secondary: #a1a1aa;
   --text-tertiary: #a1a1aa;
+  --error: #ff8a66;
 
   --btn-bg: #f3efe6;
   --btn-fg: #0a0a0a;

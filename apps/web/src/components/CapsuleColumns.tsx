@@ -114,7 +114,7 @@ export function CapsuleColumns({
               style={{ ["--c" as string]: color }}
               data-over={over}
               aria-pressed={isSelected}
-              aria-label={`${row.name}: ${millions(row.actual)} actual against ${millions(row.plan)} budget, ${deltaCopy}`}
+              aria-label={`${shortMillions(row.actual)} ${row.name}: ${millions(row.actual)} actual against ${millions(row.plan)} budget, ${deltaCopy}`}
               onClick={() => onSelect(row.name)}
               onKeyDown={(e) => {
                 const next = (
@@ -161,7 +161,7 @@ export function CapsuleColumns({
                 >
                   {shortMillions(row.actual)}
                 </span>
-              </motion.span>
+              </motion.span>{" "}
               <span className="capsule-name">{row.name}</span>
             </button>
           );

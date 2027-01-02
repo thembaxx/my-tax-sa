@@ -9,7 +9,7 @@
   margin-right: 0.04em;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.34em;
+  font-size: max(var(--text-xs), 0.34em);
   font-weight: 560;
   letter-spacing: 0;
   vertical-align: 0.42em;
@@ -19,7 +19,7 @@
   margin-left: 0.08em;
   color: var(--text-secondary);
   font-family: var(--font-sans);
-  font-size: 0.26em;
+  font-size: max(var(--text-xs), 0.26em);
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -35,6 +35,8 @@
   position: relative;
   width: min(100%, 32svh, 340px);
   margin: auto;
+  /* Sizes the figure in the middle from the flower itself, so zoomed text cannot outgrow the ring. */
+  container-type: inline-size;
 }
 .fan-flower svg {
   display: block;
@@ -55,8 +57,11 @@
   font-size: 0.76rem;
 }
 .fan-centre span {
-  font: 400 clamp(1.15rem, 3.5svh, 2rem)/1.15 var(--font-display);
   color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: min(9.5cqw, 2rem);
+  line-height: 1.15;
   letter-spacing: -0.045em;
 }
 .fan-list button {
@@ -290,7 +295,7 @@
     width: min(100%, 24svh, 222px);
   }
   .receipts .fan-centre span {
-    font-size: clamp(1rem, 2.9svh, 1.6rem);
+    font-size: min(10cqw, 1.6rem);
   }
   .receipts .collection-years {
     margin-bottom: 4px;

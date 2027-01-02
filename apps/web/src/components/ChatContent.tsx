@@ -32,11 +32,13 @@ export function ChatMessages({
   streamingId,
   revealed,
   onPick,
+  onNavigate,
 }: {
   messages: ChatMessage[];
   streamingId: number | null;
   revealed: number;
   onPick: (question: string) => void;
+  onNavigate?: (href: string) => void;
 }) {
   if (messages.length === 0) return <ChatWelcome onPick={onPick} />;
   return (
@@ -57,19 +59,31 @@ export function ChatMessages({
             </p>
             {message.role === "assistant" && !streaming && message.sources.length > 0 && (
               <div className="chat-sources">
-                {message.sources.map((source) => (
-                  <a
-                    key={source.href}
-                    className="chat-source"
-                    href={source.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <LinkSimple size={13} weight="bold" aria-hidden />
-                    <span>{source.label}</span>
-                    <ArrowUpRight size={12} weight="bold" aria-hidden />
-                  </a>
-                ))}
+                {message.sources.map((source) =>
+                  source.href.startsWith("#") ? (
+                    <a
+                      key={source.href}
+                      className="chat-source"
+                      href={source.href}
+                      onClick={() => onNavigate?.(source.href)}
+                    >
+                      <LinkSimple size={13} weight="bold" aria-hidden />
+                      <span>{source.label}</span>
+                    </a>
+                  ) : (
+                    <a
+                      key={source.href}
+                      className="chat-source"
+                      href={source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <LinkSimple size={13} weight="bold" aria-hidden />
+                      <span>{source.label}</span>
+                      <ArrowUpRight size={12} weight="bold" aria-hidden />
+                    </a>
+                  ),
+                )}
               </div>
             )}
           </article>

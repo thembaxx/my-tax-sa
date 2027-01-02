@@ -102,11 +102,14 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
   padding: 4px 10px 4px 4px;
   border-radius: 999px;
 }
 
 .brand-mark {
+  flex: none;
   display: grid;
   place-items: center;
   width: 34px;
@@ -114,14 +117,17 @@
   border-radius: 12px;
   background: var(--text);
   color: var(--canvas);
-  font: 650 10px/1 var(--font-mono);
+  font: 650 12px/1 var(--font-mono);
   letter-spacing: -0.04em;
 }
 
 .brand-name {
+  min-width: 0;
+  overflow: hidden;
   font-size: 0.95rem;
   font-weight: 650;
   letter-spacing: -0.02em;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -170,8 +176,14 @@
   padding-top: clamp(12px, 2vw, 22px);
 }
 
-.view-head h2 {
+.view-head h1 {
   max-width: 12ch;
+  font-size: clamp(2.35rem, 7.2vw, 4rem);
+}
+
+/* Focus lands on the view title after navigation, so it needs no ring. */
+.view-head h1:focus {
+  outline: none;
 }
 
 .view-lede {

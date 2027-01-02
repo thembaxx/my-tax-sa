@@ -79,6 +79,10 @@ export function ChatSheet({
           streamingId={streamingId}
           revealed={revealed}
           onPick={onSend}
+          onNavigate={(href) => {
+            onOpenChange(false);
+            location.hash = href.slice(1);
+          }}
         />
       </div>
     </Drawer>

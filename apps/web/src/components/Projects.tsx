@@ -22,7 +22,7 @@ export function Projects() {
     <section className="milestones">
       <div className="section-head">
         <p className="eyebrow">Treasury · February 2026</p>
-        <h3>Infrastructure projects</h3>
+        <h2>Infrastructure projects</h2>
       </div>
       <p className="compare-note">
         Explore national reports by stage. Amounts are estimated costs for the whole project.

@@ -1,9 +1,44 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion, useDragControls, useReducedMotion } from "motion/react";
 import { X } from "@phosphor-icons/react";
 import { sx } from "../lib/format";
 import { IconButton } from "./Button";
+
+/**
+ * Gives every open sheet its own history entry, so the browser or phone Back
+ * gesture closes the sheet instead of leaving the page.
+ */
+function useSheetHistory(open: boolean, onOpenChange: (open: boolean) => void) {
+  const handler = useRef(onOpenChange);
+  handler.current = onOpenChange;
+  const pendingBack = useRef<number | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    // A StrictMode remount cancels the rollback scheduled by its first cleanup.
+    if (pendingBack.current !== null) {
+      window.clearTimeout(pendingBack.current);
+      pendingBack.current = null;
+    }
+    const token = "sheet-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    history.pushState({ ...history.state, sheet: token }, "");
+    let closedByBrowser = false;
+    const onPop = () => {
+      closedByBrowser = true;
+      handler.current(false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      if (closedByBrowser || history.state?.sheet !== token) return;
+      // Closed with the X, the overlay, Escape or a drag: step back over our entry.
+      pendingBack.current = window.setTimeout(() => {
+        pendingBack.current = null;
+        if (history.state?.sheet === token) history.back();
+      }, 0);
+    };
+  }, [open]);
+}
 
 export type SheetProps = {
   open: boolean;
@@ -26,6 +61,7 @@ function ModalSheet({
 }: SheetProps) {
   const controls = useDragControls();
   const reduce = useReducedMotion();
+  useSheetHistory(open, onOpenChange);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>

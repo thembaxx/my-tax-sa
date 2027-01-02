@@ -46,10 +46,11 @@
   background: var(--surface-raised);
   color: var(--text);
   font: 500 0.95rem var(--font-sans);
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   transition:
     border-color 0.2s,
-    box-shadow 0.2s;
+    outline-color 0.2s;
 }
 
 .field input::placeholder {
@@ -59,8 +60,8 @@
 .field input:focus-visible,
 .field select:focus-visible,
 .field .select-trigger:focus-visible {
+  outline-color: var(--text);
   border-color: var(--text-secondary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 10%, transparent);
 }
 
 .field .select-trigger {
@@ -95,12 +96,19 @@
 }
 
 .field-error {
-  color: var(--accent);
+  color: var(--error);
   font-size: 0.76rem;
   font-weight: 600;
 }
 
+.field-hint {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 .tax-card {
+  scroll-margin-block: 86px 210px;
   justify-content: center;
   min-height: 200px;
 }
@@ -181,7 +189,7 @@
 
 .tax-version {
   color: var(--text-tertiary);
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   line-height: 1.55;
 }
 

@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
-import { SPRING } from "../lib/motion";
-import { DATA_COLORS, coverageOfProvince, municipalitiesInProvince, provinces } from "../data";
-import { CoverageBadge, ProvenanceLinks } from "../ui/Badges";
+import { DATA_COLORS, municipalitiesInProvince, provinces } from "../data";
 import { IconButton } from "../ui/Button";
-import { Sheet } from "../ui/Sheet";
-import { PlaceDetail, type Place } from "../components/PlaceDetail";
+import { type Place } from "../components/PlaceDetail";
 import { PlaceRow } from "../components/PlaceRow";
 import { ProvinceDeck } from "../components/ProvinceDeck";
 import { ProvinceRail } from "../components/ProvinceRail";
+import { ProvinceSheet } from "../components/ProvinceSheet";
 
 type PlacesProps = {
   active: number;
@@ -84,15 +81,6 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
   const activeName = provinces[active]?.[0] ?? "";
   const rows = useMemo(() => municipalitiesInProvince(active), [active]);
   const topRows = useMemo(() => [...rows].sort((a, b) => b.total - a.total).slice(0, 10), [rows]);
-  const provinceRows = useMemo(
-    () => (province === null ? [] : municipalitiesInProvince(province)),
-    [province],
-  );
-  const provinceName = province === null ? "" : (provinces[province]?.[0] ?? "");
-  const provinceCoverage = useMemo(
-    () => (province === null ? null : coverageOfProvince(province)),
-    [province],
-  );
 
   function nudge(direction: number) {
     deckRef.current?.scrollBy({
@@ -127,7 +115,7 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
     <div className="view wrap page">
       <header className="view-head">
         <p className="eyebrow">South Africa · 9 provinces</p>
-        <h2>Places</h2>
+        <h1 tabIndex={-1}>Places</h1>
         <p className="view-lede">
           Swipe through the provinces. Tap a card to explore municipal spending.
         </p>
@@ -158,7 +146,7 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
       <section className="province-overview" aria-labelledby="overview-title">
         <div className="section-head">
           <p className="eyebrow">Showing {String(active + 1).padStart(2, "0")} / 09</p>
-          <h3 id="overview-title">{activeName} at a glance</h3>
+          <h2 id="overview-title">{activeName} at a glance</h2>
         </div>
         <p className="compare-note">
           Up to ten municipalities ranked by audited spending in 2023/24. Tap one for the breakdown.
@@ -176,53 +164,12 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
         </ul>
       </section>
 
-      <Sheet
-        open={province !== null}
+      <ProvinceSheet
+        province={province}
+        place={place}
+        onPlace={setPlace}
         onOpenChange={closeSheet}
-        title={place ? place.name : provinceName}
-        eyebrow={place ? "Municipality" : "Province"}
-      >
-        {place ? (
-          <motion.div
-            key={place.id}
-            initial={{ opacity: 0.3, x: 36 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={SPRING}
-          >
-            <PlaceDetail place={place} onBack={() => setPlace(null)} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="list"
-            className="province-body"
-            initial={{ opacity: 0.3, x: -36 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={SPRING}
-          >
-            <div className="sheet-summary">
-              {provinceCoverage && <CoverageBadge level={provinceCoverage.label} />}
-              <ProvenanceLinks />
-            </div>
-            <p className="sheet-note">
-              {provinceRows.length} municipalities. Solid coverage comes from the audited municipal
-              baseline; places without enough fields are marked baseline only.
-            </p>
-            <ul className="place-list">
-              {[...provinceRows]
-                .sort((a, b) => b.total - a.total)
-                .map((row) => (
-                  <PlaceRow
-                    key={row.id}
-                    row={row}
-                    peak={Math.max(...provinceRows.map((item) => item.total))}
-                    color={DATA_COLORS[province ?? 0]}
-                    onOpen={setPlace}
-                  />
-                ))}
-            </ul>
-          </motion.div>
-        )}
-      </Sheet>
+      />
     </div>
   );
 }

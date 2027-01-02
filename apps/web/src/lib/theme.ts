@@ -8,7 +8,7 @@ function readTheme(): Theme {
     const value = localStorage.getItem(KEY) ?? localStorage.getItem("theme");
     if (value === "light" || value === "dark" || value === "system") return value;
   } catch {}
-  return "dark";
+  return "system";
 }
 
 export function useTheme() {

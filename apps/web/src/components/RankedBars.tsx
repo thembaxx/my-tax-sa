@@ -66,7 +66,7 @@ export function RankedBars({
                   type="button"
                   className={cx("bar-row", row.name === selected && "is-selected")}
                   aria-pressed={row.name === selected}
-                  aria-label={`${row.name}, ${row.text}`}
+                  aria-label={`${row.name} ${row.text}`}
                   onClick={() => onSelect(row.name)}
                 >
                   {content}

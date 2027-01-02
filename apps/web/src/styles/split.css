@@ -162,7 +162,7 @@
   min-width: 64px;
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.02em;
   text-align: center;
 }

@@ -18,7 +18,7 @@ export function TaxRepack() {
     <section className="repack" data-testid="my-tax-repack" aria-labelledby="repack-title">
       <div className="repack-head">
         <p className="eyebrow">Try a different mix · simulation</p>
-        <h3 id="repack-title">Repack your R100</h3>
+        <h2 id="repack-title">Repack your R100</h2>
         <p className="repack-lede">
           Change the mix of taxes in an imaginary R100. Your pay estimate stays the same.
         </p>
