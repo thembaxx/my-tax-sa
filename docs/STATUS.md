@@ -79,3 +79,7 @@ Display amounts use the published denominator. Only the tile geometry uses the c
 ## F04 | 2024/25 comparison
 
 Spending and the landing story share one comparison. Use the line for the original plan, colour for spending and the readout for small differences. Arrow keys, Home and End move between categories. Both editions use the same ten purposes, with different lists of public bodies and some Treasury estimates. See [reconciliation](reports.md) and tests/comparison.test.ts. Run node tests/comparison-browser.mjs against the production preview.
+
+## F05 | Budget editions
+
+The local candidate was checked on 2 January 2027. Tap the year above Spending for scope, dates and source links. Select a year in Explore details to update the stack. The guide works offline. External reports require a connection. Ask distinguishes plan questions from requests for actuals or adjustments. See the [edition check](reports.md) for newer measures, limitations and the mandatory repeat at public freeze. No financial snapshot changed.

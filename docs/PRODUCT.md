@@ -103,3 +103,7 @@ The landing grid always contains 100 tiles. A boundary can split a tile across s
 ## Plan vs spending
 
 Use the original plan and reported outcome for the same financial year. Keep the R100 categories separate. Place exact amounts and direction above the chart and explain who was counted, the reserve and publication dates in the report sheet. Never treat a variance alone as evidence of waste.
+
+## Budget years
+
+Changing the year from a category keeps that category selected. An estimate stays an estimate after year-end. The R100 view uses one publication across its four years. A newer summary or departmental adjustment cannot replace one of its totals. Ask should explain unavailable stages and years instead of substituting the selected plan.

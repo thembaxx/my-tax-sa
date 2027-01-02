@@ -61,8 +61,8 @@ export function SettingsSources() {
         </button>
         {coverageOpen && (
           <p className="settings-note is-inset">
-            National plan estimates for 2025/26–2028/29, SARS collections for 2025/26, audited
-            municipal totals for the year ending June 2024, a 2024/25 plan-versus-outcome
+            February 2026 plans and estimates for 2025/26–2028/29, SARS collections for 2025/26,
+            audited municipal totals for the year ending June 2024, a 2024/25 plan-versus-outcome
             comparison, and 14 eTenders contract records for June–July 2026. Live imports are not
             published until reviewed.
           </p>

@@ -1,6 +1,6 @@
 # My Tax SA · Production checklist and agent handoff
 
-**State** Local preview. No public release. **Next** F05. **Active** None. **Blocked** None recorded for F05. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
+**State** Local preview. No public release. **Next** F06. **Active** None. **Blocked** None recorded for F06. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
 
 This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status](STATUS.md) records shipped behaviour and limitations, and [README](../README.md) covers local setup. Read [AGENTS.md](../AGENTS.md) first. The latest user instruction takes precedence. Keep these files consistent.
 
@@ -33,7 +33,7 @@ Start in packages/finance, apps/workers/national.mjs, comparison.mjs and docs/sp
 - [x] F02 Inventory every displayed metric and derived figure. Record publisher, source URL, document table or API query, period, geographic scope, units, stage, retrieval date, digest, transformation and reviewer. Flag manually maintained data.
 - [x] F03 Verify each R100 year, component totals, zero reserve, category colours and rounding against source cases. Explain pooled taxes and borrowing, and label personal shares as illustrative. Test tiny, zero and large amounts.
 - [x] F04 Independently reconcile the original plan, reserve and outcome against both Table 8 editions. Verify comparable entities and category definitions. Show scope changes, estimates and publication dates. Test zero denominator, sign, rounding and missing values.
-- [ ] F05 Check newest available budget, adjustments and outcomes at release freeze. Keep revised estimates distinct from outcomes. Document which vintages can be compared and why others are unavailable.
+- [x] F05 Check newest available budget, adjustments and outcomes at release freeze. Keep revised estimates distinct from outcomes. Document which vintages can be compared and why others are unavailable.
 - [ ] F06 Verify collection totals, residual categories and trends against SARS tables. Keep cash collection separate from assessed personal tax by residence. Show denominator, tax year, coverage and unknown locations.
 - [ ] F07 Verify provincial transfers and municipal queries, authority codes, reporting periods, audit status and missing places. Reconcile sample metro, local and district records. Prevent double counting across spheres.
 - [ ] F08 Review payroll against current SARS rules with a qualified reviewer. Test each bracket and rebate boundary, ages, UIF caps, retirement limits, medical members, employer costs, monthly/annual equivalence and invalid inputs. Show exclusions and effective dates.
@@ -321,3 +321,10 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 - Shared the comparison between Spending and the landing story. Added signed percentages, report links, depth shading, drag, keyboard navigation and a reduced-motion alternative to scroll entry. Inspected Chromium phone and desktop screenshots.
 - Verified 65b4b53 with 23 unit tests, production build and offline cache, API/admin checks, Chromium and WebKit journeys, comparison checks at 320, 390 and 1280 px and all 14 phone e2e tests. The API test now allows three minutes for startup under load and fails early on server exit. Physical gestures and screen readers remain open. Vite warns about large chunks.
 - Next F05. At release freeze check for new budgets, adjustments and outcomes. Keep the original 2024/25 comparison pinned until a new pair passes review. Local preview 4173, API 4410, automatic imports off.
+
+### 2027-01-02 | F05 local candidate edition review
+
+- Checked Treasury, vulekamali and Parliament. See reports.md for the February plan, March national statement, October adjustments, November fiscal framework and missing comparable outcome. The archived MTBPS URL returned HTML and the AENE CSV timed out. No replacement figures were imported. Repeat F05 at the public freeze.
+- The year caption opens an offline report guide. Category detail buttons change years without losing the selected layer. Ask guards unavailable financial years and stages.
+- Passed lint, 25 unit tests, production build with offline cache, API/admin, Chromium and WebKit journeys and 14 phone e2e tests. Ran node tests/editions-browser.mjs at 320, 390 and 1280 px and inspected phone and desktop previews. Hardware validation and large bundle warnings remain open.
+- Next F06. Reconcile SARS tables 1.5 and 2.10 independently and document denominators, residual taxes and unknown locations. Local preview 4173 and API 4410, scheduled imports off.

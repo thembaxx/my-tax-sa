@@ -1,15 +1,11 @@
+import { highlights } from "./editions.ts";
 export const treasury =
   "https://www.treasury.gov.za/documents/National%20Budget/2026/2026%20Budget%20Highlights.pdf";
 export const sars =
   "https://www.sars.gov.za/wp-content/uploads/Docs/TaxStats/2026TaxStats/2026-Tax-Statistics-Main-document.pdf";
 export const rates =
   "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/PAYE-GEN-01-G21-Guide-for-Employers-iro-Employees-Tax-for-2027-External-Guide.pdf";
-export const years = [
-  "2025/26 revised estimate",
-  "2026/27 original plan",
-  "2027/28 estimate",
-  "2028/29 estimate",
-];
+export const years = highlights.map((row) => row.label);
 export const totals = [2578.9, 2669.7, 2768.1, 2893.4];
 export const categories = [
   [

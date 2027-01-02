@@ -1,4 +1,10 @@
 import {
+  spendingQuestion,
+  adjustments,
+  march,
+  coverage as budgetCoverage,
+} from "../../../../packages/finance/editions";
+import {
   PROVENANCE,
   budgetRows,
   coverageOf,
@@ -78,14 +84,6 @@ const ALIASES: [RegExp, string][] = [
   [/contingency|reserve/, "Contingency reserve"],
 ];
 
-function pickYear(q: string, fallback: number) {
-  const found = q.match(/20\d{2}\s*\/\s*\d{2}/);
-  if (!found) return fallback;
-  const key = found[0].replace(/\s+/g, "");
-  const index = years.findIndex((label) => label.startsWith(key));
-  return index >= 0 ? index : fallback;
-}
-
 export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
   const q = input.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
   if (!q)
@@ -93,9 +91,6 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
       text: "Ask a question about the reviewed budget, places, tax or tenders.",
       sources: [],
     };
-
-  const yearIndex = pickYear(q, defaultYear);
-  const year = years[yearIndex];
 
   if (/^(hi|hello|hey|help|what can you answer)\b/.test(q)) {
     return {
@@ -134,10 +129,26 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
     };
   }
 
+  const query = spendingQuestion(q, defaultYear);
+  const yearIndex = query.index ?? defaultYear;
+  const year = years[yearIndex];
   const rows = budgetRows(yearIndex);
   const direct = rows.find((row) => q.includes(row.name.toLowerCase()));
   const alias = ALIASES.find(([pattern]) => pattern.test(q));
   const category = direct ?? rows.find((row) => alias?.[1] === row.name);
+  if (
+    query.message &&
+    (category ||
+      /r100|split|spending|budget|mtbps|adjustment|outcome|government spend|spent|outturn/.test(q))
+  )
+    return {
+      text: query.message,
+      sources: [
+        SRC.highlights,
+        { label: "October 2026 adjustments", href: adjustments },
+        { label: "March 2026 statement", href: march },
+      ],
+    };
   if (category) {
     return {
       text: `${category.name} takes ${formatMoney(category.fraction * 100)} of every R100 in the ${year}. ${category.detail} This is a planned national share, not money already spent.`,
@@ -171,7 +182,9 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
   }
   if (/coverage|fresh|source|updated|offline|cache/.test(q)) {
     return {
-      text: "Reviewed coverage: 2026/27 national plan estimates, 2025/26 SARS collections, the audited municipal baseline for the year ending June 2024, a 2024/25 plan-versus-outcome comparison, and June–July 2026 eTenders contracts. The app shell and dataset are precached for offline use.",
+      text:
+        budgetCoverage +
+        " Other reports include 2025/26 SARS collections, the audited municipal baseline for the year ending June 2024, a 2024/25 plan-versus-outcome comparison, and June–July 2026 eTenders contracts. The app shell and dataset are precached for offline use.",
       sources: [SRC.review, SRC.sars, SRC.municipal],
     };
   }
