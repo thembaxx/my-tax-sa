@@ -331,9 +331,19 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 
 ### 2027-01-02 | F06 complete, U02/U04/U05 UI polish pass
 
-- Verified the staged F06 collections work: SARS Table 1.5 totals, residual other taxes and endpoint trend stay separate from assessed personal tax by residence. Evidence, denominators and unknown-location limits are in [reports](reports.md).
+- Correction, same day: F06 was Codex's active claim. River Pilot ran its tests and browser check, committed the staged work and closed the ID without rechecking the figures against the SARS PDF. The source comparison in [reports](reports.md) is Codex's. Codex should confirm F06 is finished or reopen it.
 - UI polish: the pulse compare band reads as a cyan-edged capsule with 40 px drag handles, hover/active fill and focus rings; the peak pill is restyled; capsule columns lift 2 px when selected with hover feedback; the Revenue Fan list becomes a two-column grid with a full-width caption on phone story widths; Collected year thumbs share the app spring; place rows use a two-column grid with aligned amount and coverage badge. No financial data changed.
 - Verified: pnpm exec oxfmt --check clean, oxlint clean, pnpm test 27/27, node tests/api.mjs passed, pnpm build exit 0 (36 PWA precache entries, 1954.08 KiB; index 662,994 B, CSS 84,922 B), pnpm exec e2e run 14/14 across 6 files, node tests/collections-browser.mjs passed at 390, 1280 and 320 px, Chromium and WebKit journeys passed (TEST_WEBKIT pointed at installed webkit-2405). Phone 390x844 and desktop 1440x900 screenshot tour in Ink and Paper showed no console or page errors and scrollWidth equalled clientWidth on both. Emulation only; no physical device, screen-reader or real-GPU checks.
 - Changed paths: staged F06 imports (packages/finance/collections.ts, apps/workers/national.mjs, tests/collections.test.ts, tests/collections-browser.mjs, tests/national.test.ts, docs/METRICS.md, docs/PRODUCT.md, docs/reports.md), apps/web/src (RevenueFan, TopBar, PlaceRow, ask, Collected, viz/capsule/pulse/places styles), docs/ROADMAP.md, docs/STATUS.md. Committed and pushed to origin/master.
 - Running services: production preview on 127.0.0.1:4173 (dist index-BfA6pJ3C.js, index-B77fS6SB.css). The API ran only as the ephemeral test server. No deployment.
 - Next F07. First action: verify provincial equitable share transfers and municipal queries against Treasury tables, authority codes and reporting periods, and prevent double counting across spheres. U-gates still need 320-1920 px baselines, assistive technology and hardware validation.
+
+### 2027-01-02 | U02/U03/U04/U05 capsule interface pass (gates stay open)
+
+- River Pilot, branch PC/ui-taste-pass in My Tax SA-ui-taste-pass, from the owner's twelve reference images. Committed and pushed to master with the owner's approval. No financial data, rules or source text changed.
+- Rebuilt the plan comparison, collections trend and provincial ranking as solid capsule charts on zero-based axes. Added a Bars view to Spending on phones, a salary split bar, shared sliding highlights, drag-to-close sheets and new landing cards. Details in [STATUS](STATUS.md#capsule-interface-pass).
+- Fixed along the way: glass blur missing in Chrome and Firefox, lost taps on the tilted revenue fan, and mixed rand formats in the municipal list.
+- Checks: oxfmt, oxlint and types clean, 29 unit tests, build, API, 14 phone e2e tests, Chromium and WebKit journeys, and the charts, collections, comparison, sculpture, editions, inventory and r100 browser scripts. Screens reviewed at 320, 390 and 1440 px in Ink, and at 390 and 1440 px in Paper.
+- Scroll timing in headless software-rendered Chromium, three runs each: landing and Collected had no frame over 33 ms. Spending had 16 to 23 of 101, against 14 to 27 of 96 before this pass. Not a device measurement.
+- Open: physical phones, real GPU, VoiceOver and TalkBack. Spending's slow frames predate this pass and belong to O06.
+- Preview on 4173 serves this worktree. Next ID unchanged, F07, once Codex confirms F06.

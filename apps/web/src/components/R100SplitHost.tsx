@@ -1,13 +1,14 @@
-import { useCategoryStrip } from "../lib/useCategoryStrip";
 import { lazy, Suspense, useMemo } from "react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import type { SplitRow } from "./split-types";
 import { R100Split2D } from "./R100Split2D";
 import { ChartBoundary, FieldSkeleton } from "../ui/States";
 import { IconButton } from "../ui/Button";
 import { supportsWebGL, wantsFallback } from "../lib/webgl";
-import { cx, formatMoney } from "../lib/format";
+import { cx } from "../lib/format";
+import { SPRING } from "../lib/motion";
+import { CategoryStrip } from "./CategoryStrip";
 
 const R100Split = lazy(() => import("./R100Split"));
 
@@ -22,7 +23,6 @@ type SplitHostProps = {
 export function R100SplitHost({ rows, active, onChange, dark, showChips = false }: SplitHostProps) {
   const reduce = useReducedMotion();
   const use3d = useMemo(() => !reduce && !wantsFallback() && supportsWebGL(), [reduce]);
-  const strip = useCategoryStrip(active);
   const current = rows[active] ?? rows[0];
   const share = current.fraction * 100;
   const formatted = share.toLocaleString("en-US", {
@@ -81,8 +81,16 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
           aria-label={`${current.name}: R${formatted} of every R100`}
         >
           <span className="split-currency">R</span>
-          <span>{whole}</span>
-          <span className="split-frac">.{fraction}</span>
+          <motion.span
+            key={current.name}
+            className="split-digits"
+            initial={reduce ? false : { y: "0.18em", opacity: 0.35 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={SPRING}
+          >
+            {whole}
+            <span className="split-frac">.{fraction}</span>
+          </motion.span>
         </p>
         <p className="split-caption">
           <span className="split-swatch" style={{ background: current.color }} aria-hidden />
@@ -103,24 +111,7 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
         </IconButton>
       </div>
 
-      {showChips && (
-        <div ref={strip} className="scrubber" role="group" aria-label="Choose a spending category">
-          {rows.map((row, index) => (
-            <button
-              key={row.name}
-              type="button"
-              className={cx("scrub-chip", index === active && "is-active")}
-              aria-pressed={index === active}
-              aria-label={`${row.name} ${formatMoney(row.fraction * 100)}`}
-              onClick={() => onChange(index)}
-            >
-              <span className="scrub-dot" style={{ background: row.color }} aria-hidden />
-              <span className="scrub-name">{row.name}</span>
-              <span className="scrub-value">{formatMoney(row.fraction * 100)}</span>
-            </button>
-          ))}
-        </div>
-      )}
+      {showChips && <CategoryStrip rows={rows} active={active} onChange={onChange} />}
     </div>
   );
 }

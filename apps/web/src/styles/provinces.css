@@ -76,7 +76,6 @@
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   box-shadow: var(--shadow-dock);
   backdrop-filter: blur(22px) saturate(1.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
   pointer-events: auto;
 }
 

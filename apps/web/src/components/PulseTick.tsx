@@ -2,17 +2,17 @@ import { motion, useReducedMotion, useTransform, type MotionValue } from "motion
 import { SPRING } from "../lib/motion";
 import { cx } from "../lib/format";
 
-type TickStyle = { height: number; active: boolean; peak: boolean };
+type TickStyle = { height: number; active: boolean; end: boolean };
 
-function tickClass({ active, peak }: TickStyle) {
-  return cx("pulse-tick", active && "is-lit", peak && "is-peak");
+function tickClass({ active, end }: TickStyle) {
+  return cx("pulse-tick", active && "is-lit", end && "is-to");
 }
 
-export function PulseTick({ height, active, peak, delay = 0 }: TickStyle & { delay?: number }) {
+export function PulseTick({ height, active, end, delay = 0 }: TickStyle & { delay?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.span
-      className={tickClass({ height, active, peak })}
+      className={tickClass({ height, active, end })}
       style={{ height: `${height}%`, transformOrigin: "bottom" }}
       initial={reduce ? false : { scaleY: 0 }}
       whileInView={{ scaleY: 1 }}
@@ -25,15 +25,15 @@ export function PulseTick({ height, active, peak, delay = 0 }: TickStyle & { del
 export function ScrollPulseTick({
   height,
   active,
-  peak,
-  progress,
-  start,
   end,
-}: TickStyle & { progress: MotionValue<number>; start: number; end: number }) {
-  const scaleY = useTransform(progress, [start, end], [0.06, 1]);
+  progress,
+  from,
+  until,
+}: TickStyle & { progress: MotionValue<number>; from: number; until: number }) {
+  const scaleY = useTransform(progress, [from, until], [0.06, 1]);
   return (
     <motion.span
-      className={tickClass({ height, active, peak })}
+      className={tickClass({ height, active, end })}
       style={{ height: `${height}%`, scaleY, transformOrigin: "bottom" }}
     />
   );

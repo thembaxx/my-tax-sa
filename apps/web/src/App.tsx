@@ -19,6 +19,15 @@ const MyTax = lazy(() => import("./views/MyTax").then((m) => ({ default: m.MyTax
 const ALIASES: Record<string, string> = { tax: "my-tax", revenue: "collected" };
 const APP_ROUTES = ["spending", "places", "collected", "my-tax"];
 
+/** Which way the new view enters, following the order of the dock. */
+function useDirection(position: number) {
+  const [state, setState] = useState({ position, direction: 0 });
+  if (state.position === position) return state.direction;
+  const direction = Math.sign(position - state.position);
+  setState({ position, direction });
+  return direction;
+}
+
 function ResetScroll() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -34,6 +43,7 @@ export function App() {
   const route = ALIASES[raw] ?? raw;
   const onLanding = route === "home";
   const inApp = APP_ROUTES.includes(route);
+  const direction = useDirection(APP_ROUTES.indexOf(route));
 
   function pickProvince(index: number) {
     setPlacesActive(index);
@@ -77,10 +87,9 @@ export function App() {
             >
               <motion.div
                 key={route}
-                initial={{ opacity: 0.45, y: 9 }}
-                animate={{ opacity: 1, y: 0 }}
-
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0.35, x: direction * 28 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
                 <ResetScroll />
                 {onLanding && <Landing go={go} dark={dark} />}

@@ -121,8 +121,12 @@ export function ProvinceDeck({
               </span>
               <Landscape province={index} />
               <span className="place-card-metric">
-                R{assessed.toLocaleString("en-US")} million · personal income tax assessed in
-                2024/25
+                <b>
+                  <i>R</i>
+                  {assessed.toLocaleString("en-US")}
+                  <i>m</i>
+                </b>
+                personal income tax assessed in 2024/25
               </span>
               <CoverageBadge level={coverage.label} />
             </button>

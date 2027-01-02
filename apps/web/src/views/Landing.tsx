@@ -7,17 +7,11 @@ import {
   useTransform,
   type Variants,
 } from "motion/react";
-import {
-  ArrowDown,
-  ArrowRight,
-  Calculator,
-  ChartPieSlice,
-  Coins,
-  MapPin,
-} from "@phosphor-icons/react";
+import { ArrowDown, ArrowRight } from "@phosphor-icons/react";
 import { budgetRows } from "../data";
 import { R100SplitHost } from "../components/R100SplitHost";
 import { StoryScroll } from "../components/StoryScroll";
+import { FeatureGlyph } from "../components/FeatureGlyph";
 import { SPRING } from "../lib/motion";
 import { usePrefs } from "../lib/prefs";
 import { Button } from "../ui/Button";
@@ -37,25 +31,21 @@ const features = [
     route: "spending",
     title: "Spending",
     copy: "Follow every rand from the national plan to what was actually spent.",
-    Icon: ChartPieSlice,
   },
   {
     route: "places",
     title: "Places",
     copy: "Swipe through provinces, metros and municipalities near you.",
-    Icon: MapPin,
   },
   {
     route: "collected",
     title: "Collected",
     copy: "See where the money comes from and how much each tax adds.",
-    Icon: Coins,
   },
   {
     route: "my-tax",
     title: "My Tax",
     copy: "Estimate your PAYE and take-home pay. It stays on your device.",
-    Icon: Calculator,
   },
 ] as const;
 
@@ -174,7 +164,7 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
             <h2>Follow the rand your way.</h2>
           </div>
           <div className="landing-links">
-            {features.map(({ route, title, copy, Icon }, index) => (
+            {features.map(({ route, title, copy }, index) => (
               <motion.button
                 key={route}
                 type="button"
@@ -184,23 +174,18 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ ...SPRING, delay: index * 0.05 }}
+                whileHover="hover"
                 whileTap={{ scale: 0.98 }}
               >
-                <span className="feature-top">
-                  <span className="feature-index" aria-hidden>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="feature-icon" aria-hidden>
-                    <Icon size={21} weight="duotone" />
-                  </span>
+                <span className="feature-art" aria-hidden>
+                  <FeatureGlyph name={route} />
                 </span>
                 <span className="feature-copy">
                   <strong>{title}</strong>
                   <span>{copy}</span>
                 </span>
-                <span className="feature-foot" aria-hidden>
-                  Open
-                  <ArrowRight size={17} weight="bold" className="feature-arrow" />
+                <span className="feature-go" aria-hidden>
+                  <ArrowRight size={17} weight="bold" />
                 </span>
               </motion.button>
             ))}

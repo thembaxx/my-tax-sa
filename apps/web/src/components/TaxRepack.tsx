@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { REPACK_BUCKETS, REPACK_DEFAULT, repackShares, type RepackKey } from "../lib/repack";
 import { Slider } from "../ui/Slider";
 
@@ -52,6 +52,7 @@ export function TaxRepack() {
               </div>
               <Slider
                 className="repack-slider"
+                style={{ "--range": bucket.color } as CSSProperties}
                 label={`${bucket.name} weight`}
                 valueText={`${count} rand of every R100, ${share} percent`}
                 value={weights[bucket.key]}

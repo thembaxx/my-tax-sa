@@ -1,3 +1,4 @@
+import { CalendarBlank, CircleHalf, Hash } from "@phosphor-icons/react";
 import type { Theme } from "../lib/theme";
 import { usePrefs, type NumberFormat } from "../lib/prefs";
 import { years } from "../data";
@@ -43,11 +44,14 @@ export function SettingsSheet({
         </h3>
         <div className="settings-card">
           <div className="settings-row is-stacked">
-            <div className="settings-copy">
-              <span className="settings-label" id="appearance-label">
-                Appearance
-              </span>
-              <small>System follows your device theme</small>
+            <div className="settings-lead">
+              <CircleHalf className="settings-glyph" size={21} aria-hidden />
+              <div className="settings-copy">
+                <span className="settings-label" id="appearance-label">
+                  Appearance
+                </span>
+                <small>System follows your device theme</small>
+              </div>
             </div>
             <SegmentedTabs
               label="Appearance"
@@ -57,6 +61,7 @@ export function SettingsSheet({
             />
           </div>
           <div className="settings-row">
+            <CalendarBlank className="settings-glyph" size={21} aria-hidden />
             <span className="settings-copy">
               <span className="settings-label">Default Fiscal Year</span>
               <small>Used by the R100 split and Spending</small>
@@ -69,6 +74,7 @@ export function SettingsSheet({
             />
           </div>
           <div className="settings-row">
+            <Hash className="settings-glyph" size={21} aria-hidden />
             <span className="settings-copy">
               <span className="settings-label">Number Format</span>
               <small>Compact uses millions; Exact shows every rand</small>

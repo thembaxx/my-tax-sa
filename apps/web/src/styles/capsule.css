@@ -1,133 +1,8 @@
-.capsule-scroll {
-  display: flex;
-  gap: 4px;
-  margin-inline: calc(var(--gutter) * -1);
-  padding: 10px var(--gutter) 16px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.capsule-col {
-  display: flex;
-  user-select: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  min-width: 5.75rem;
-  flex: 1 0 5.75rem;
-  padding: 8px 0;
-  border-radius: 22px;
-  color: var(--text-secondary);
-  scroll-snap-align: center;
-  transition:
-    color 0.2s,
-    background 0.2s,
-    transform 0.24s var(--spring);
-}
-
-.capsule-col:hover {
-  color: var(--text);
-}
-
-.capsule-col.is-selected {
-  color: var(--text);
-  background: color-mix(in srgb, var(--c) 9%, transparent);
-  transform: translateY(-2px);
-}
-
-.capsule-value {
-  font-family: var(--font-sans);
-  font-size: 0.73rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-
-.capsule-value .figure-dim {
-  font-size: 0.88em;
-}
-
-.capsule-track {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 48px;
-  height: 160px;
-  overflow: visible;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--c) 7%, transparent);
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
-
-.capsule-col.is-selected .capsule-track {
-  border-color: color-mix(in srgb, var(--c) 72%, var(--hairline));
-  box-shadow:
-    inset 0 1px 2px rgb(0 0 0 / 8%),
-    0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
-}
-
-.capsule-name {
-  max-width: 95%;
-  overflow-wrap: anywhere;
-  min-height: 2.5em;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.22;
-  text-align: center;
-}
-
 .capsule-scroll[data-dragging] {
   scroll-snap-type: none;
 }
 .capsule-scroll[data-dragging] button {
   cursor: grabbing;
-}
-.capsule-sleeve,
-.capsule-fill {
-  position: absolute;
-  bottom: 0;
-}
-.capsule-sleeve {
-  width: 100%;
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  border-radius: 14px;
-}
-.capsule-sleeve::before {
-  content: "";
-  position: absolute;
-  inset: -1px -4px auto;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  z-index: 2;
-  box-shadow: 0 1px 2px var(--surface);
-}
-.capsule-fill {
-  width: 72%;
-  border-radius: 50% / 5px;
-  background: var(--c);
-  box-shadow:
-    inset 5px 0 7px #fff4,
-    inset -5px -2px 8px #0004,
-    0 4px 14px color-mix(in srgb, var(--c) 22%, transparent);
-}
-.is-over .capsule-fill {
-  background: linear-gradient(to top, var(--c) var(--limit), #f59e0b var(--limit));
-}
-.capsule-fill::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(9px, 48%);
-  border-radius: 50%;
-  background: #fff5;
 }
 .comparison {
   min-width: 0;
@@ -165,18 +40,6 @@
   background: var(--surface);
   border-radius: 22px;
   border: 1px solid var(--hairline);
-}
-.compare-figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: 8px;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-}
-.compare-figures b {
-  display: block;
-  color: var(--text);
-  margin-top: 3px;
 }
 .comparison .money,
 .scope-copy .money {
@@ -240,35 +103,8 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.story-panel .capsule-track {
-  height: clamp(80px, 16svh, 140px);
-}
 .story-panel .comparison-key {
   margin-top: 8px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .capsule-col.is-selected {
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .spending-page .capsule-scroll {
-      animation: compare-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-    @keyframes compare-enter {
-      from {
-        transform: translateY(16px);
-        opacity: 0.65;
-      }
-      to {
-        transform: none;
-        opacity: 1;
-      }
-    }
-  }
 }
 @media (forced-colors: active) {
   .capsule-fill {
@@ -290,21 +126,4 @@
 .scope-copy .money {
   white-space: normal;
   overflow-wrap: anywhere;
-}
-@media (min-width: 800px) {
-  .comparison-readout {
-    display: flex;
-    gap: 32px;
-    align-items: center;
-  }
-  .compare-figures {
-    flex: 1;
-    max-width: 36rem;
-  }
-  .comparison-change {
-    margin-top: 0;
-  }
-  .comparison .money {
-    font-size: 1.15rem;
-  }
 }

@@ -21,26 +21,20 @@ type PulseLabelsProps = {
   points: { label: string; value: number }[];
   a: number;
   b: number;
-  last: number;
   pct: (index: number) => number;
 };
 
-export function PulseLabels({ points, a, b, last, pct }: PulseLabelsProps) {
+export function PulseLabels({ points, a, b, pct }: PulseLabelsProps) {
   return (
     <div className="pulse-labels" aria-hidden>
       {points.map((point, index) => (
         <span
           key={point.label}
-          className={cx(
-            "pulse-label",
-            index === 0 && "is-first",
-            index === last && "is-last",
-            index >= a && index <= b && "is-lit",
-          )}
-          style={index === 0 || index === last ? undefined : { left: `${pct(index)}%` }}
+          className={cx("pulse-label", index >= a && index <= b && "is-lit")}
+          style={{ left: `${pct(index)}%` }}
         >
           <span>{point.label}</span>
-          <span className="mono">{formatPulseAxis(point.value)}</span>
+          <span className="pulse-amount">{formatPulseAxis(point.value)}</span>
         </span>
       ))}
     </div>

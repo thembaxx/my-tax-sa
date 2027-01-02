@@ -5,6 +5,7 @@ import { variance, table8 } from "../../../../packages/finance/comparison";
 import { ALL_SPENDING, COMPARISON } from "../lib/series";
 import { Sheet } from "../ui/Sheet";
 import { Money } from "../ui/Money";
+import { StatPair } from "./StatPair";
 import { CapsuleColumns, millions, differenceText } from "./CapsuleColumns";
 
 function Scope({ open, close }: { open: boolean; close: () => void }) {
@@ -110,20 +111,18 @@ export function CapsuleCompare({ compact = false }: { compact?: boolean }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18 }}
         >
-          <div className="compare-figures">
-            <div>
-              Original plan
-              <b>
-                <Money value={row.plan} decimals={1} unit="m" />
-              </b>
-            </div>
-            <div>
-              Reported spending
-              <b>
-                <Money value={row.actual} decimals={1} unit="m" />
-              </b>
-            </div>
-          </div>
+          <StatPair
+            first={{
+              label: "Reported spending",
+              figure: <Money value={row.actual} decimals={1} unit="m" />,
+            }}
+            second={{
+              label: "Original plan",
+              figure: <Money value={row.plan} decimals={1} unit="m" />,
+            }}
+            value={row.actual}
+            against={row.plan}
+          />
           <div className="comparison-change">
             {differenceText(diff.amount)}
             {diff.percent !== null && diff.amount !== 0 && (
@@ -136,7 +135,7 @@ export function CapsuleCompare({ compact = false }: { compact?: boolean }) {
         </motion.div>
       </div>
       <p className="comparison-key">
-        Line = original plan <span /> Colour = spending
+        Line = plan <span /> Colour = spending <span /> Amber = over plan
       </p>
       <CapsuleColumns
         rows={COMPARISON}

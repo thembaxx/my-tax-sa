@@ -39,6 +39,12 @@
   --shadow-lift: 0 28px 70px rgb(13 13 13 / 13%);
   --shadow-dock: 0 14px 40px rgb(13 13 13 / 16%);
   --glow-opacity: 0.42;
+  --glass: rgb(250 248 243 / 72%);
+  --glass-edge: inset 0 0 0 1px rgb(13 13 13 / 8%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  --glass-shadow: 0 8px 28px rgb(13 13 13 / 12%);
+  /* Pale data colours need an edge on paper. Text on them is always ink. */
+  --data-edge: inset 0 0 0 1px rgb(13 13 13 / 16%);
+  --on-data: #0a0a0a;
 
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Geist Serif Variable", "Iowan Old Style", Georgia, serif;
@@ -79,5 +85,11 @@
   --shadow-lift: 0 34px 90px rgb(0 0 0 / 75%);
   --shadow-dock: 0 18px 46px rgb(0 0 0 / 72%);
   --glow-opacity: 0.58;
+  --glass: rgb(34 34 37 / 72%);
+  --glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 16%), inset 0 -1px 0 rgb(255 255 255 / 10%),
+    inset 0 0 0 1px rgb(255 255 255 / 5%);
+  --glass-shadow: 0 10px 34px rgb(0 0 0 / 50%);
+  --data-edge: 0 0 0 0 transparent;
   color-scheme: dark;
 }

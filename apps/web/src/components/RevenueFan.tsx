@@ -43,19 +43,19 @@ function Petals({
     <g transform={"rotate(" + start * 360 + ")"}>
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-          <stop stopColor={color} stopOpacity=".44" />
+          <stop stopColor={color} stopOpacity=".72" />
           <stop offset=".62" stopColor={color} />
-          <stop offset="1" stopColor={color} stopOpacity=".84" />
+          <stop offset="1" stopColor={color} stopOpacity=".92" />
         </linearGradient>
       </defs>
       <motion.g
         className={selected ? "raised-petals" : undefined}
-        animate={{ opacity: selected ? 1 : 0.76 }}
+        animate={{ opacity: selected ? 1 : 0.82 }}
         initial={false}
         transition={reduce ? { duration: 0 } : SPRING}
       >
         {Array.from({ length: ribs }, (_, j) => {
-          const radius = (selected ? 124 : 119) + 14 * Math.sin((Math.PI * (j + 0.5)) / ribs);
+          const radius = (selected ? 127 : 117) + 14 * Math.sin((Math.PI * (j + 0.5)) / ribs);
           const x = radius * half;
           return (
             <path
@@ -89,7 +89,7 @@ export function RevenueFan({
   const [active, select] = useState(0);
   const drag = useRef<number | null>(null);
   const item = sectors[active];
-  function scrub(e: React.PointerEvent<SVGSVGElement>) {
+  function scrub(e: React.PointerEvent<HTMLDivElement>) {
     const r = flower.current!.getBoundingClientRect();
     const dx = e.clientX - r.left - r.width / 2,
       dy = e.clientY - r.top - r.height / 2;
@@ -108,7 +108,30 @@ export function RevenueFan({
       <motion.div
         ref={flower}
         className="fan-flower"
-        style={reduce || progress ? undefined : { rotateX: pitch, transformPerspective: 800 }}
+        // A tilted fan can hand touches to this wrapper instead of a rib, so listen here.
+        onPointerDown={(e) => {
+          if (e.isPrimary && e.button === 0) {
+            drag.current = e.pointerId;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            scrub(e);
+          }
+        }}
+        onPointerMove={(e) => {
+          if (drag.current === e.pointerId) scrub(e);
+        }}
+        onPointerUp={() => {
+          drag.current = null;
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+        }}
+        onLostPointerCapture={() => {
+          drag.current = null;
+        }}
+        style={{
+          touchAction: "pan-y pinch-zoom",
+          ...(reduce || progress ? {} : { rotateX: pitch, transformPerspective: 800 }),
+        }}
       >
         <motion.svg
           aria-hidden="true"
@@ -117,25 +140,6 @@ export function RevenueFan({
             touchAction: "pan-y pinch-zoom",
             rotate: reduce ? 0 : turn,
             transformOrigin: "50% 50%",
-          }}
-          onPointerDown={(e) => {
-            if (e.isPrimary && e.button === 0) {
-              drag.current = e.pointerId;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              scrub(e);
-            }
-          }}
-          onPointerMove={(e) => {
-            if (drag.current === e.pointerId) scrub(e);
-          }}
-          onPointerUp={() => {
-            drag.current = null;
-          }}
-          onPointerCancel={() => {
-            drag.current = null;
-          }}
-          onLostPointerCapture={() => {
-            drag.current = null;
           }}
         >
           <g transform="translate(150 150)">

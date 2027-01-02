@@ -3,7 +3,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { assessmentCoverage } from "../../../../packages/finance/collections";
 import { PROVENANCE, release, provinces, DATA_COLORS } from "../data";
 import { TAX_HISTORY } from "../lib/series";
-import { SPRING } from "../lib/motion";
+import { shortMillions } from "../lib/scale";
+import { RankedBars } from "../components/RankedBars";
+import { Segmented } from "../ui/Segmented";
 import { PulseTimeline } from "../components/PulseTimeline";
 import { RevenueFan } from "../components/RevenueFan";
 
@@ -24,31 +26,27 @@ function Residence() {
         SARS assessed {money(assessmentTotal)} in personal income tax. This shows what people owed
         based on where they lived. Cash payments can differ.
       </p>
-      <div className="tax-switch" role="group" aria-label="Show provincial assessments as">
-        <button type="button" aria-pressed={!amounts} onClick={() => showAmounts(false)}>
-          Share
-        </button>
-        <button type="button" aria-pressed={amounts} onClick={() => showAmounts(true)}>
-          Rand millions
-        </button>
-      </div>
-      <ol className="residence-list">
-        {ranked.map(({ name, amount, color }) => (
-          <li key={name}>
-            <span>{name}</span>
-            <strong>
-              {amounts
-                ? "R" + amount.toLocaleString("en-US") + "m"
-                : ((amount / assessmentTotal) * 100).toFixed(1) + "%"}
-            </strong>
-            <span className="assessment-track" aria-hidden>
-              <i
-                style={{ width: (amount / assessmentTotal) * 100 + "%", backgroundColor: color }}
-              />
-            </span>
-          </li>
-        ))}
-      </ol>
+      <Segmented
+        label="Show provincial assessments as"
+        value={amounts ? "rand" : "share"}
+        onChange={(next) => showAmounts(next === "rand")}
+        options={[
+          { value: "share", label: "Share" },
+          { value: "rand", label: "Rand millions" },
+        ]}
+      />
+      <RankedBars
+        label="Assessed personal tax by province"
+        tickText={(value) => (amounts ? shortMillions(value, 0) : value + "%")}
+        rows={ranked.map(({ name, amount, color }) => ({
+          name,
+          color,
+          value: amounts ? amount : (amount / assessmentTotal) * 100,
+          text: amounts
+            ? "R" + amount.toLocaleString("en-US") + "m"
+            : ((amount / assessmentTotal) * 100).toFixed(1) + "%",
+        }))}
+      />
       <p className="tax-caption">
         All nine provinces are shown. SARS gives no separate figure for unknown addresses.
       </p>
@@ -119,40 +117,13 @@ export function Collected() {
         <div className="section-head">
           <h3 id="revenue-title">Where it comes from</h3>
         </div>
-        <div className="tax-switch collection-years" role="group" aria-label="Collection year">
-          {history.map((point, i) => (
-            <button
-              key={point.year}
-              type="button"
-              aria-label={point.year}
-              aria-pressed={i === index}
-              onClick={() => choose(i)}
-              onKeyDown={(e) => {
-                const next = (
-                  {
-                    ArrowLeft: i - 1,
-                    ArrowRight: i + 1,
-                    Home: 0,
-                    End: history.length - 1,
-                  } as Record<string, number>
-                )[e.key];
-                if (!history[next]) return;
-                e.preventDefault();
-                choose(next);
-                (e.currentTarget.parentElement!.children[next] as HTMLButtonElement).focus();
-              }}
-            >
-              {i === index && (
-                <motion.span
-                  className="year-thumb"
-                  layoutId="cash-year"
-                  transition={reduce ? { duration: 0 } : SPRING}
-                />
-              )}
-              <span>{point.year}</span>
-            </button>
-          ))}
-        </div>
+        <Segmented
+          className="collection-years"
+          label="Collection year"
+          value={index}
+          onChange={choose}
+          options={history.map((point, i) => ({ value: i, label: point.year }))}
+        />
         <RevenueFan year={index} />
       </section>
 

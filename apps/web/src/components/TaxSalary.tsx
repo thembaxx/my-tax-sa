@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { payroll, salaryText } from "../../../../packages/finance";
 import { Sculpture } from "./Sculpture";
+import { PaySplit } from "./PaySplit";
+import { Segmented } from "../ui/Segmented";
 import { budgetRows, years } from "../data";
 import { usePrefs } from "../lib/prefs";
 import { Money } from "../ui/Money";
@@ -111,34 +113,45 @@ export function TaxSalary() {
 
         <section className="tax-card" aria-label="Estimated monthly tax">
           {result ? (
-            <dl className="tax-results" aria-live="polite">
-              <div className="tax-row">
-                <dt>PAYE</dt>
-                <dd data-testid="paye">
-                  <Money value={result.paye} decimals={2} />
-                </dd>
-              </div>
-              <div className="tax-row">
-                <dt>UIF</dt>
-                <dd data-testid="uif">
-                  <Money value={result.uif} decimals={2} />
-                </dd>
-              </div>
-              <div className="tax-row tax-takehome">
-                <dt>Take-home</dt>
-                <dd data-testid="takehome">
-                  <Money value={result.net} decimals={2} />
-                </dd>
-              </div>
-              <div className="tax-row tax-meta">
-                <dt>PAYE rate</dt>
-                <dd>{percent(result.paye / result.gross, 1)}</dd>
-              </div>
-              <p className="sr-only" aria-live="polite">
-                Estimated PAYE {formatMoney(result.paye)}, UIF {formatMoney(result.uif)}, take-home{" "}
-                {formatMoney(result.net)}.
-              </p>
-            </dl>
+            <>
+              <PaySplit
+                gross={result.gross}
+                parts={[
+                  { name: "Take-home", value: result.net, color: "var(--text)" },
+                  { name: "PAYE", value: result.paye, color: "var(--accent-bright)" },
+                  { name: "UIF", value: result.uif, color: "var(--violet)" },
+                  { name: "Retirement", value: retire, color: "var(--cyan)" },
+                ]}
+              />
+              <dl className="tax-results" aria-live="polite">
+                <div className="tax-row">
+                  <dt>PAYE</dt>
+                  <dd data-testid="paye">
+                    <Money value={result.paye} decimals={2} />
+                  </dd>
+                </div>
+                <div className="tax-row">
+                  <dt>UIF</dt>
+                  <dd data-testid="uif">
+                    <Money value={result.uif} decimals={2} />
+                  </dd>
+                </div>
+                <div className="tax-row tax-takehome">
+                  <dt>Take-home</dt>
+                  <dd data-testid="takehome">
+                    <Money value={result.net} decimals={2} />
+                  </dd>
+                </div>
+                <div className="tax-row tax-meta">
+                  <dt>PAYE rate</dt>
+                  <dd>{percent(result.paye / result.gross, 1)}</dd>
+                </div>
+                <p className="sr-only" aria-live="polite">
+                  Estimated PAYE {formatMoney(result.paye)}, UIF {formatMoney(result.uif)},
+                  take-home {formatMoney(result.net)}.
+                </p>
+              </dl>
+            </>
           ) : (
             <p className="tax-empty muted">
               Enter your monthly salary to see a private estimate. Try R25,000 a month.
@@ -150,18 +163,15 @@ export function TaxSalary() {
         <section className="personal-stack">
           <p className="eyebrow">Monthly income tax · illustration</p>
           <h3>Where could your tax go?</h3>
-          <div className="basis">
-            {["Every R100", "My PAYE"].map((label, i) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={personal === !!i}
-                onClick={() => setPersonal(!!i)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <Segmented
+            label="Show amounts for"
+            value={personal ? "paye" : "hundred"}
+            onChange={(next) => setPersonal(next === "paye")}
+            options={[
+              { value: "hundred", label: "Every R100" },
+              { value: "paye", label: "My PAYE" },
+            ]}
+          />
           <Sculpture
             rows={rows}
             active={layer}

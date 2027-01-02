@@ -1,21 +1,34 @@
 import { useState } from "react";
-import { ArrowClockwise, ArrowUpRight, CaretDown, CheckCircle } from "@phosphor-icons/react";
+import {
+  ArrowClockwise,
+  ArrowUpRight,
+  Bank,
+  CaretDown,
+  ChartBar,
+  CheckCircle,
+  CloudCheck,
+  Database,
+  FileText,
+} from "@phosphor-icons/react";
 import { PROVENANCE } from "../data";
 import { sx } from "../lib/format";
 
 const LINKS = [
   {
     title: "vulekamali",
+    Icon: Bank,
     copy: "Budgets and departmental spending",
     href: PROVENANCE.vulekamali,
   },
   {
     title: "eTenders OCDS (ocds-9t57fa)",
+    Icon: FileText,
     copy: "Contract releases, June–July 2026 snapshot",
     href: PROVENANCE.etenders,
   },
   {
     title: "Stats SA",
+    Icon: ChartBar,
     copy: "Quarterly population and economic benchmarks",
     href: PROVENANCE.statsSa,
   },
@@ -48,6 +61,7 @@ export function SettingsSources() {
           aria-expanded={coverageOpen}
           onClick={() => setCoverageOpen((open) => !open)}
         >
+          <Database className="settings-glyph" size={21} aria-hidden />
           <span className="settings-copy">
             <span className="settings-label">Coverage &amp; Freshness</span>
             <small>Which years and records are included</small>
@@ -75,6 +89,7 @@ export function SettingsSources() {
             target="_blank"
             rel="noreferrer"
           >
+            <link.Icon className="settings-glyph" size={21} aria-hidden />
             <span className="settings-copy">
               <span className="settings-label">{link.title}</span>
               <small>{link.copy}</small>
@@ -83,6 +98,7 @@ export function SettingsSources() {
           </a>
         ))}
         <button type="button" className="settings-row is-button" onClick={checkCache}>
+          <CloudCheck className="settings-glyph" size={21} aria-hidden />
           <span className="settings-copy">
             <span className="settings-label">Offline Cache</span>
             <small>App shell and reviewed dataset</small>

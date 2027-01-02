@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
-import { coverageOfProvince, municipalitiesInProvince, provinces } from "../data";
+import { SPRING } from "../lib/motion";
+import { DATA_COLORS, coverageOfProvince, municipalitiesInProvince, provinces } from "../data";
 import { CoverageBadge, ProvenanceLinks } from "../ui/Badges";
 import { IconButton } from "../ui/Button";
 import { Sheet } from "../ui/Sheet";
@@ -166,6 +168,8 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
             <PlaceRow
               key={row.id}
               row={{ id: row.id, name: row.name, total: row.total }}
+              peak={topRows[0].total}
+              color={DATA_COLORS[active]}
               onOpen={(next) => openPlace(active, next)}
             />
           ))}
@@ -179,9 +183,22 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
         eyebrow={place ? "Municipality" : "Province"}
       >
         {place ? (
-          <PlaceDetail place={place} onBack={() => setPlace(null)} />
+          <motion.div
+            key={place.id}
+            initial={{ opacity: 0.3, x: 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={SPRING}
+          >
+            <PlaceDetail place={place} onBack={() => setPlace(null)} />
+          </motion.div>
         ) : (
-          <div className="province-body">
+          <motion.div
+            key="list"
+            className="province-body"
+            initial={{ opacity: 0.3, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={SPRING}
+          >
             <div className="sheet-summary">
               {provinceCoverage && <CoverageBadge level={provinceCoverage.label} />}
               <ProvenanceLinks />
@@ -194,10 +211,16 @@ export function PlacesView({ active, onActive, jumpSignal }: PlacesProps) {
               {[...provinceRows]
                 .sort((a, b) => b.total - a.total)
                 .map((row) => (
-                  <PlaceRow key={row.id} row={row} onOpen={setPlace} />
+                  <PlaceRow
+                    key={row.id}
+                    row={row}
+                    peak={Math.max(...provinceRows.map((item) => item.total))}
+                    color={DATA_COLORS[province ?? 0]}
+                    onOpen={setPlace}
+                  />
                 ))}
             </ul>
-          </div>
+          </motion.div>
         )}
       </Sheet>
     </div>

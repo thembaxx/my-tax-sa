@@ -24,6 +24,9 @@ import "./styles/spending.css";
 import "./styles/places.css";
 import "./styles/tax.css";
 import "./styles/sculpture.css";
+import "./styles/glass.css";
+import "./styles/bars.css";
+import "./styles/polish.css";
 import { App } from "./App";
 import { PrefsProvider } from "./lib/prefs";
 

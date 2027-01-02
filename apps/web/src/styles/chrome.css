@@ -252,7 +252,6 @@
   z-index: 70;
   background: rgb(0 0 0 / 48%);
   backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
   animation: sheet-fade 0.2s var(--spring);
 }
 

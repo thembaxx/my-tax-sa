@@ -1,18 +1,21 @@
 import { highlights, adjustments, march } from "../../../../packages/finance/editions";
-import { useCategoryStrip } from "../lib/useCategoryStrip";
+import { useWide } from "../lib/useWide";
 import { useMemo, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Sculpture } from "../components/Sculpture";
 import { Projects } from "../components/Projects";
 import { Receipt, ArrowUpRight, Info } from "@phosphor-icons/react";
 import { budgetRows, years, PROVENANCE } from "../data";
 import { CapsuleCompare } from "../components/CapsuleCompare";
+import { CategoryStrip } from "../components/CategoryStrip";
+import { RankedBars } from "../components/RankedBars";
+import { Segmented } from "../ui/Segmented";
 import { Button } from "../ui/Button";
 import { Money } from "../ui/Money";
 import { Sheet } from "../ui/Sheet";
 
 import { SPRING } from "../lib/motion";
-import { cx, formatMoney } from "../lib/format";
+import { formatMoney } from "../lib/format";
 import { usePrefs } from "../lib/prefs";
 
 export function Spending() {
@@ -21,9 +24,11 @@ export function Spending() {
   const [editionOpen, showEdition] = useState(false);
   const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
   const [active, setActive] = useState(0);
-  const strip = useCategoryStrip(active);
+  const [view, setView] = useState<"layers" | "bars">("layers");
+  const wide = useWide();
+  // Wide screens already show a bar beside every category, so the switch would repeat it.
+  const shownView = wide ? "layers" : view;
   const [detailOpen, setDetailOpen] = useState(false);
-  const peak = Math.max(...rows.map((r) => r.fraction));
   const selected = rows[active] ?? rows[0];
 
   return (
@@ -38,40 +43,60 @@ export function Spending() {
           {years[fiscalYear]} · R100 view <Info aria-hidden size={18} />
         </button>
         <h2>Spending</h2>
-        <p className="view-lede">Thicker layers get more of each R100.</p>
+        <p className="view-lede">
+          {shownView === "bars" ? "Longer bars" : "Thicker layers"} get more of each R100.
+        </p>
       </header>
 
       <section className="budget-stage" aria-labelledby="scrubber-title">
-        <Sculpture rows={rows} active={active} choose={setActive} />
+        <div className="budget-visual">
+          {!wide && (
+            <Segmented
+              label="Show the R100 as"
+              value={view}
+              onChange={setView}
+              options={[
+                { value: "layers", label: "Layers" },
+                { value: "bars", label: "Bars" },
+              ]}
+            />
+          )}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={shownView}
+              className="budget-view"
+              initial={reduced ? false : { opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduced ? undefined : { opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.16 }}
+            >
+              {shownView === "layers" ? (
+                <Sculpture rows={rows} active={active} choose={setActive} />
+              ) : (
+                <div className="panel">
+                  <RankedBars
+                    label="Share of each R100 by category"
+                    tickText={(value) => "R" + value}
+                    selected={selected.name}
+                    onSelect={(name) => setActive(rows.findIndex((row) => row.name === name))}
+                    rows={rows.map((row) => ({
+                      name: row.name,
+                      color: row.color,
+                      value: row.fraction * 100,
+                      text: formatMoney(row.fraction * 100),
+                    }))}
+                  />
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
         <div className="section-head">
           <p className="eyebrow">{rows.length} categories · R100 in total</p>
           <h3 id="scrubber-title">Choose a category</h3>
         </div>
-        <div ref={strip} className="scrubber" role="group" aria-label="Choose a spending category">
-          {rows.map((row, index) => (
-            <button
-              key={row.name}
-              type="button"
-              className={cx("scrub-chip", index === active && "is-active")}
-              aria-pressed={index === active}
-              aria-label={`${row.name} ${formatMoney(row.fraction * 100)}`}
-              onClick={() => setActive(index)}
-            >
-              <span className="scrub-dot" style={{ background: row.color }} aria-hidden />
-              <span className="scrub-name">{row.name}</span>
-              <span className="share-track" aria-hidden>
-                <motion.span
-                  initial={false}
-                  animate={{ scaleX: row.fraction / peak }}
-                  transition={SPRING}
-                  style={{ background: row.color }}
-                />
-              </span>
-              <span className="scrub-value">{formatMoney(row.fraction * 100)}</span>
-            </button>
-          ))}
-        </div>
+        <CategoryStrip rows={rows} active={active} onChange={setActive} tracks />
 
         <motion.article
           key={selected.name}
