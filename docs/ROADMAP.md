@@ -14,6 +14,8 @@ This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status]
 
 ## Branding
 
+- [x] BR04 Two visual passes on the merged preview. [Paper](brand/paper.png) and [Ink](brand/ink.png).
+
 - [x] BR03 Apply owner-selected [ourRand](brand-guidelines.md) to local preview and install assets.
 
 - [x] BR02 Compare three additional [identity concepts](brand/compare.png) alongside one another.
@@ -387,3 +389,9 @@ Passed pnpm test (29), pnpm build (cached), node tests/api.mjs and node tests/jo
 ### 2027-01-02 · Codex · BR03
 
 Owner selected ourRand. Applied casing as typed, four-leaf icon, theme accents, PWA metadata and app labels. See docs/brand/ourrand.png. pnpm test (29), pnpm build, node tests/api.mjs and node tests/journey.mjs passed on the IPv4 preview at 127.0.0.1 port 4173 with Chromium and WebKit 2405. Checked 320, 390, 421 and 1440 px in both themes, no horizontal overflow or header collision. Inspected emulated phone and desktop screenshots in the 2D fallback. No hardware validation or publication. No technical blocker. S04 clearance remains open. Next F07.
+
+### 2027-01-02 · Codex · BR04
+
+Pushed the initial ourRand changes to origin/master at 5be575e after integrating 0a5287b. Kept subsequent passes local. First pass fixed the truncated wordmark at 421 px using available header width. Second pass applied Forest and Mint to primary actions, active navigation and Paper headings across the four destinations. Fixed faint hover on inactive dock icons. Finance rules and chart colours unchanged.
+
+Verified pnpm test (29), pnpm build, node tests/api.mjs and node tests/journey.mjs (Chromium and WebKit 2405, TEST_ORIGIN on IPv4 port 4173). Checked 320, 390, 421 and 1440 px in emulation, including both themes at 390 and 1440. Tested wordmark fit across 14 widths at 100%, 125% and 200% root text. Phone contact sheets show reduced-motion 2D sessions. No hardware validation. Formatting passed on the pushed LF archive and the four edited stylesheets were formatted locally. No technical blockers. Next F07. S04 clearance still pending.

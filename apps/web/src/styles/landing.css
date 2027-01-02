@@ -79,12 +79,8 @@
   letter-spacing: -0.01em;
 }
 
-[data-theme="light"] .hero h1 {
-  color: var(--accent);
-}
-
 [data-theme="light"] .hero-r {
-  background: #a5f6ac;
+  background: var(--brand-mint);
   border-radius: 50%;
 }
 

@@ -113,4 +113,4 @@ Collected supports five April–March years. Its fan uses the selected year's to
 
 ## BR03 | ourRand
 
-The owner selected [ourRand](brand-guidelines.md) from the BR02 comparison. The four-leaf tile and serif wordmark replace the BR01 preview. The header collapses to the tile below 390 px. Paper uses Forest text and a Mint R100 oval. Ink uses Mint lettering. The title, Settings, About, Ask, footer, PWA manifest and install icons reflect the selection. Category colours, routes, saved preferences and finance rules are unchanged. Clearance remains open.
+The owner selected [ourRand](brand-guidelines.md) from the BR02 comparison. The four-leaf tile and serif wordmark replace the BR01 preview. The header adapts to available space and text size, showing the full wordmark or just the tile. BR04 applies the palette to headings, controls and active navigation, and keeps inactive icons legible on hover. Paper uses Forest text and a Mint R100 oval. Ink uses Mint lettering. The title, Settings, About, Ask, footer, PWA manifest and install icons reflect the selection. Category colours, routes, saved preferences and finance rules are unchanged. Clearance remains open.

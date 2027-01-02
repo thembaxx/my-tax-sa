@@ -5,6 +5,8 @@
 }
 
 :root {
+  --brand-forest: #063f33;
+  --brand-mint: #a5f6ac;
   /* Paper (light) */
   --canvas: #faf5e6;
   --surface: #fffdf6;
@@ -27,15 +29,15 @@
   --yellow: #ffee66;
   --lime: #a3e635;
   --amber: #f59e0b;
-  --accent: #063f33;
+  --accent: var(--brand-forest);
   --accent-bright: var(--accent);
 
-  --btn-bg: #0d0d0d;
+  --btn-bg: var(--brand-forest);
   --btn-fg: #fffdf6;
   --dock-inactive: #5a5650;
   --dock-active: #f3efe6;
-  --dock-indicator-bg: #141416;
-  --dock-indicator-border: #2c2c30;
+  --dock-indicator-bg: var(--brand-forest);
+  --dock-indicator-border: var(--brand-forest);
   --shadow-soft: 0 18px 48px rgb(13 13 13 / 8%);
   --shadow-lift: 0 28px 70px rgb(13 13 13 / 13%);
   --shadow-dock: 0 14px 40px rgb(13 13 13 / 16%);
@@ -87,13 +89,13 @@
   --text-tertiary: #a1a1aa;
   --error: #ff8a66;
 
-  --btn-bg: #f3efe6;
-  --btn-fg: #0a0a0a;
+  --btn-bg: var(--brand-mint);
+  --btn-fg: var(--brand-forest);
   --dock-inactive: #a1a1aa;
-  --dock-active: #ffffff;
-  --dock-indicator-bg: #242429;
-  --dock-indicator-border: #3a3a41;
-  --accent: #a5f6ac;
+  --dock-active: var(--brand-mint);
+  --dock-indicator-bg: var(--brand-forest);
+  --dock-indicator-border: #287059;
+  --accent: var(--brand-mint);
   --accent-bright: var(--accent);
   --shadow-soft: 0 22px 60px rgb(0 0 0 / 55%);
   --shadow-lift: 0 34px 90px rgb(0 0 0 / 75%);

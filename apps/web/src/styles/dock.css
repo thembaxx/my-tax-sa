@@ -32,8 +32,9 @@
   color: var(--dock-active);
 }
 
-.dock-item:hover {
-  color: var(--dock-active);
+.dock-item:not(.is-active):hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 
 .dock-indicator {

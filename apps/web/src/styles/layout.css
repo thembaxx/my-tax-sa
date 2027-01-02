@@ -42,6 +42,7 @@
 }
 
 .topbar-side {
+  container: topbar-side / inline-size;
   display: flex;
   align-items: center;
   min-width: 0;
@@ -125,7 +126,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 420px) {
+@container topbar-side (width < calc(58px + 5.25rem)) {
   .brand {
     gap: 7px;
     padding-right: 2px;
@@ -168,6 +169,10 @@
   flex-direction: column;
   gap: 10px;
   padding-top: clamp(12px, 2vw, 22px);
+}
+
+[data-theme="light"] :is(.view-head, .hero) h1 {
+  color: var(--brand-forest);
 }
 
 .view-head h1 {
@@ -286,7 +291,7 @@
   letter-spacing: -0.02em;
 }
 
-@media (max-width: 389px) {
+@container topbar-side (width < calc(45px + 4.4rem)) {
   .brand-name {
     display: none;
   }
