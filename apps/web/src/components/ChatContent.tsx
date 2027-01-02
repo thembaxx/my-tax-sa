@@ -50,7 +50,7 @@ export function ChatMessages({
           <article
             key={message.id}
             className={sx("chat-msg", `is-${message.role}`)}
-            aria-label={message.role === "user" ? "You" : "My Tax SA"}
+            aria-label={message.role === "user" ? "You" : "ourRand"}
             data-testid={message.role === "assistant" ? "chat-answer" : "chat-question"}
           >
             <p className="chat-bubble">

@@ -111,12 +111,10 @@ export function TopBar({
               type="button"
               className="brand"
               onClick={() => go("home")}
-              aria-label="R100 My Tax SA home"
+              aria-label="ourRand home"
             >
-              <span className="brand-mark" aria-hidden>
-                R100
-              </span>{" "}
-              <span className="brand-name">My Tax SA</span>
+              <img className="brand-mark" src="/logo.svg" alt="" width="34" height="34" />
+              <span className="brand-name">ourRand</span>
             </button>
           )}
         </div>
@@ -126,7 +124,7 @@ export function TopBar({
           ) : route === "places" ? (
             <PlaceMenu active={placesActive} onPick={onPickProvince} />
           ) : (
-            <span className="topbar-context is-static">{TITLES[route] ?? "My Tax SA"}</span>
+            <span className="topbar-context is-static">{TITLES[route] ?? "ourRand"}</span>
           )}
         </div>
         <div className="topbar-side is-end">

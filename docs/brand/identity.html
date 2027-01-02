@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Randfold · Visual identity</title>
+<style>
+@font-face{font-family:Geist;src:url(../../apps/web/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Editorial;src:url(../../apps/web/node_modules/@fontsource-variable/geist-serif/files/geist-serif-latin-elsh-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#071137;background:#eeebe4;font:500 18px Geist,sans-serif}
+main{max-width:1200px;margin:auto;display:grid;grid-template-columns:3fr 2fr;container-type:inline-size}
+section{display:flex;position:relative;align-items:center;justify-content:center;height:35cqw}
+header,footer{position:absolute;display:flex;justify-content:space-between;inset:3cqw 3.4cqw auto;font-size:1.18cqw;letter-spacing:.035em}
+footer{inset:auto 3.4cqw 3cqw}
+h1{display:flex;align-items:center;gap:1.65cqw;font:640 9.5cqw/1 Geist;letter-spacing:-.065em;margin:0}
+h1 img{width:7.25cqw}
+.symbol{width:26cqw;background:#f4ff53;mask:url(mark.svg) center/contain no-repeat;aspect-ratio:1}
+p{font:normal 6.85cqw/.96 Editorial,serif;letter-spacing:-.038em;margin:0}
+span{color:#f4ff53}
+.icon{background:#f4ff53;padding:2.2cqw;width:12cqw;border-radius:27%;margin-bottom:2cqw;box-shadow:0 1cqw 2.2cqw #07113712}
+aside{display:flex;grid-column:1/-1}
+aside div{width:25%;height:10cqw;padding:2.4cqw 3.4cqw;display:grid;font-size:1.6cqw;letter-spacing:-.04em}
+small{font:1.15cqw monospace;letter-spacing:.025em}
+.lemon{background:#f4ff53}.navy{background:#071137;color:#eeebe4}.blue{background:#2338b5;color:#eeebe4}
+</style>
+<main>
+<section class="lemon">
+<header><b>South Africa</b>Independent public guide</header>
+<h1><img alt="" src="mark.svg">Randfold</h1>
+<footer>Follow the rand.</footer>
+</section>
+<section class="navy"><div class="symbol" role="img" aria-label="Three folded pieces form an R"></div></section>
+<section class="blue" style="justify-content:start;padding-left:3.4cqw">
+<header>National budget</header>
+<p>Where does<br>your <span>R100</span> go?</p>
+<footer>Geist Serif</footer>
+</section>
+<section>
+<header>App icon</header>
+<img class="icon" alt="Randfold app icon" src="mark.svg">
+<footer>Geist<span style="color:inherit">Aa  0123456789</span></footer>
+</section>
+<aside>
+<div class="navy">Midnight<small>#071137</small></div>
+<div class="lemon">Lemon<small>#F4FF53</small></div>
+<div>Paper<small>#EEEBE4</small></div>
+<div class="blue">Cobalt<small>#2338B5</small></div>
+</aside>
+</main>
+</html>

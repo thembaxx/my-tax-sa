@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>ourRand · Visual identity</title>
+<style>
+@font-face{font-family:Geist;src:url(../../apps/web/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Editorial;src:url(../../apps/web/node_modules/@fontsource-variable/geist-serif/files/geist-serif-latin-elsh-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#063f33;background:#faf5e6;font:500 18px Geist,sans-serif}
+main{max-width:1200px;margin:auto;display:grid;grid-template-columns:3fr 2fr;container-type:inline-size}
+section{display:flex;position:relative;align-items:center;justify-content:center;height:35cqw}
+header,footer{position:absolute;display:flex;justify-content:space-between;inset:3cqw 3.4cqw auto;font-size:1.18cqw;letter-spacing:.035em}
+footer{inset:auto 3.4cqw 3cqw}
+h1{display:flex;align-items:center;gap:1.65cqw;font:400 10.8cqw/1 Editorial;letter-spacing:-.052em;margin:0}
+h1 img{width:7.25cqw}
+.symbol{width:26cqw;background:#a5f6ac;mask:url(ourrand.svg) center/contain no-repeat;aspect-ratio:1}
+p{font:normal 6.85cqw/.96 Editorial,serif;letter-spacing:-.038em;margin:0}
+p span{background:#a5f6ac;border-radius:50%}
+.icon{width:12cqw;border-radius:27%;margin-bottom:2cqw;box-shadow:0 1cqw 2.2cqw #063f3312}
+aside{display:flex;grid-column:1/-1}
+aside div{width:25%;height:10cqw;padding:2.4cqw 3.4cqw;display:grid;font-size:1.6cqw;letter-spacing:-.04em}
+small{font:1.15cqw monospace;letter-spacing:.025em}
+.mint{background:#a5f6ac}.forest{background:#063f33;color:#faf5e6}.peach{background:#ffae89;color:#063f33}
+</style>
+<main>
+<section class="mint">
+<header><b>South Africa</b>Independent public guide</header>
+<h1><img alt="" src="ourrand.svg">ourRand</h1>
+<footer>Where our money goes.</footer>
+</section>
+<section class="forest"><div class="symbol" role="img" aria-label="Four leaves around a shared space"></div></section>
+<section class="peach" style="justify-content:start;padding-left:3.4cqw">
+<header>National budget</header>
+<p>Where does<br>your <span>R100</span> go?</p>
+<footer>Geist Serif</footer>
+</section>
+<section>
+<header>App icon</header>
+<img class="icon" alt="ourRand app icon" src="../../apps/web/public/logo.svg">
+<footer>Geist<span style="color:inherit">Aa  0123456789</span></footer>
+</section>
+<aside>
+<div class="forest">Forest<small>#063f33</small></div>
+<div class="mint">Mint<small>#A5F6AC</small></div>
+<div>Paper<small>#FAF5E6</small></div>
+<div class="peach">Peach<small>#FFAE89</small></div>
+</aside>
+</main>
+</html>

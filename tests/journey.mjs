@@ -24,7 +24,7 @@ for (const engine of [chromium, webkit]) {
     const dock = (name) =>
       p.getByRole("navigation", { name: "Primary" }).getByRole("button", { name, exact: true });
 
-    await p.goto("http://localhost:4173/");
+    await p.goto(process.env.TEST_ORIGIN ?? "http://localhost:4173/");
     await p.getByRole("heading", { name: "Where does your R100 go?" }).waitFor();
     await button("Open app").click();
     await p.getByRole("heading", { name: "Spending" }).waitFor();

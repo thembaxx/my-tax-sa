@@ -110,3 +110,7 @@ The local candidate was checked on 2 January 2027. Tap the year above Spending f
 ## F06 | Collections and residence
 
 Collected supports five April–March years. Its fan uses the selected year's totals. The trend shows change across the selected endpoints before inflation adjustment. The independent province ranking shows assessed personal tax by residence for the year ended February 2025. See [verification notes](reports.md) and tests/collections-browser.mjs. The fan uses SVG with perspective and depth shading. The source data is unchanged.
+
+## BR03 | ourRand
+
+The owner selected [ourRand](brand-guidelines.md) from the BR02 comparison. The four-leaf tile and serif wordmark replace the BR01 preview. The header collapses to the tile below 390 px. Paper uses Forest text and a Mint R100 oval. Ink uses Mint lettering. The title, Settings, About, Ask, footer, PWA manifest and install icons reflect the selection. Category colours, routes, saved preferences and finance rules are unchanged. Clearance remains open.

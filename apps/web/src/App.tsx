@@ -29,11 +29,11 @@ const MyTax = lazy(() => import("./views/MyTax").then((m) => ({ default: m.MyTax
 const ALIASES: Record<string, string> = { tax: "my-tax", revenue: "collected" };
 const APP_ROUTES = ["spending", "places", "collected", "my-tax"];
 const TITLES: Record<string, string> = {
-  home: "My Tax SA · Where does your R100 go?",
-  spending: "Spending · My Tax SA",
-  places: "Places · My Tax SA",
-  collected: "Collected · My Tax SA",
-  "my-tax": "My Tax · My Tax SA",
+  home: "ourRand · Where does your R100 go?",
+  spending: "Spending · ourRand",
+  places: "Places · ourRand",
+  collected: "Collected · ourRand",
+  "my-tax": "My Tax · ourRand",
 };
 const NAMES: Record<string, string> = {
   home: "Where does your R100 go?",
@@ -81,7 +81,7 @@ function RouteAnnounce({
   announce: (message: string) => void;
 }) {
   useEffect(() => {
-    document.title = TITLES[route] ?? "Page not found · My Tax SA";
+    document.title = TITLES[route] ?? "Page not found · ourRand";
     if (first.current) {
       first.current = false;
       return;
@@ -197,7 +197,7 @@ export function App() {
 
         {route !== "home" && (
           <>
-            <aside className="ask-region" aria-label="Ask My Tax SA">
+            <aside className="ask-region" aria-label="Ask ourRand">
               <ChatHost />
             </aside>
             <Dock route={route} go={go} />

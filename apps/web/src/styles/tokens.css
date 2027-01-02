@@ -6,9 +6,9 @@
 
 :root {
   /* Paper (light) */
-  --canvas: #eeebe4;
-  --surface: #f6f4ef;
-  --surface-raised: #f6f4ef;
+  --canvas: #faf5e6;
+  --surface: #fffdf6;
+  --surface-raised: #fffdf6;
   --surface-soft: #e6e2d9;
   --hairline: #cfcac0;
   --line-strong: #b8b2a6;
@@ -27,11 +27,11 @@
   --yellow: #ffee66;
   --lime: #a3e635;
   --amber: #f59e0b;
-  --accent: #c2410c;
-  --accent-bright: #ff5a2c;
+  --accent: #063f33;
+  --accent-bright: var(--accent);
 
   --btn-bg: #0d0d0d;
-  --btn-fg: #f6f4ef;
+  --btn-fg: #fffdf6;
   --dock-inactive: #5a5650;
   --dock-active: #f3efe6;
   --dock-indicator-bg: #141416;
@@ -93,8 +93,8 @@
   --dock-active: #ffffff;
   --dock-indicator-bg: #242429;
   --dock-indicator-border: #3a3a41;
-  --accent: #ff7a4d;
-  --accent-bright: #ff5a2c;
+  --accent: #a5f6ac;
+  --accent-bright: var(--accent);
   --shadow-soft: 0 22px 60px rgb(0 0 0 / 55%);
   --shadow-lift: 0 34px 90px rgb(0 0 0 / 75%);
   --shadow-dock: 0 18px 46px rgb(0 0 0 / 72%);

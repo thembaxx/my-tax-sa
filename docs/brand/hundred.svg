@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 100">
+  <title>Hundred — a slanted 100</title>
+  <g fill="#181713" transform="translate(22 10) skewX(-14)">
+    <path d="M0 18 17 0h10v80H9V24H0Z"/>
+    <path id="zero" fill-rule="evenodd" d="M33 20a20 20 0 0 1 40 0v40a20 20 0 0 1-40 0ZM49 21v38a4 4 0 0 0 8 0V21a4 4 0 0 0-8 0Z"/>
+    <use href="#zero" x="46"/>
+  </g>
+</svg>

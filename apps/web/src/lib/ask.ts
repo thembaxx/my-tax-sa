@@ -343,7 +343,7 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
   }
 
   return {
-    text: "I can only answer from reviewed figures in My Tax SA. Try asking about Health, a province such as Gauteng, tax collections, tenders, or use My Tax for a private payslip estimate.",
+    text: "I can only answer from reviewed figures in ourRand. Try asking about Health, a province such as Gauteng, tax collections, tenders, or use My Tax for a private payslip estimate.",
     sources: [],
   };
 }

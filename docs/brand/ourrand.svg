@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>ourRand — four leaves surrounding a shared space</title>
+  <g fill="#063F33">
+    <path id="leaf" d="M47 47C21 47 1 35 1 15V1H15C35 1 47 21 47 47Z"/>
+    <use href="#leaf" transform="rotate(90 50 50)"/>
+    <use href="#leaf" transform="rotate(180 50 50)"/>
+    <use href="#leaf" transform="rotate(270 50 50)"/>
+  </g>
+</svg>

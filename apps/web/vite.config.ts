@@ -60,8 +60,8 @@ export default defineConfig({
       },
       manifest: {
         id: "/",
-        name: "My Tax SA",
-        short_name: "My Tax SA",
+        name: "ourRand",
+        short_name: "ourRand",
         description:
           "Explore South Africa's budget per R100, see local spending and estimate your income tax privately.",
         lang: "en-ZA",

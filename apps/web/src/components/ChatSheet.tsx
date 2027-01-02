@@ -60,7 +60,7 @@ export function ChatSheet({
     <Drawer
       open={open}
       onOpenChange={onOpenChange}
-      title="Ask My Tax SA"
+      title="Ask ourRand"
       eyebrow="On-device · cited answers"
       className="chat-sheet"
       footer={

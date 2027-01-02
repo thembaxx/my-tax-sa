@@ -194,7 +194,7 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
         </section>
 
         <footer className="landing-foot">
-          <span>My Tax SA · Independent public guide</span>
+          <span>ourRand · Independent public guide</span>
           <span>Sources: National Treasury · vulekamali · eTenders OCDS · SARS · Stats SA</span>
         </footer>
       </div>

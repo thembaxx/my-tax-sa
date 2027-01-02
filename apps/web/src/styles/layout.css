@@ -110,24 +110,18 @@
 
 .brand-mark {
   flex: none;
-  display: grid;
-  place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 12px;
-  background: var(--text);
-  color: var(--canvas);
-  font: 650 12px/1 var(--font-mono);
-  letter-spacing: -0.04em;
+  border-radius: 10px;
 }
 
 .brand-name {
   min-width: 0;
   overflow: hidden;
-  font-size: 0.95rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
   text-overflow: ellipsis;
+  font: 400 1.5rem/1 var(--font-display);
+  color: var(--accent);
+  letter-spacing: -0.055em;
   white-space: nowrap;
 }
 
@@ -144,7 +138,7 @@
   }
 
   .brand-name {
-    font-size: 0.86rem;
+    font-size: 1.28rem;
   }
 }
 
@@ -292,7 +286,7 @@
   letter-spacing: -0.02em;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 389px) {
   .brand-name {
     display: none;
   }

@@ -37,7 +37,7 @@ export function SettingsSheet({
 }) {
   const { fiscalYear, setFiscalYear, numberFormat, setNumberFormat } = usePrefs();
   return (
-    <Sheet open={open} onOpenChange={onOpenChange} title="Settings" eyebrow="My Tax SA">
+    <Sheet open={open} onOpenChange={onOpenChange} title="Settings" eyebrow="ourRand">
       <section className="settings-group" aria-labelledby="settings-prefs">
         <h3 className="settings-group-title" id="settings-prefs">
           Preferences

@@ -22,13 +22,12 @@ export function AboutDialog({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      title="About My Tax SA"
+      title="About ourRand"
       description="Independent, account-free guide to public money."
     >
       <p className="settings-note">
-        My Tax SA helps anyone follow every rand of national spending down to a province, a
-        municipality and a payslip. Estimates, audited baselines, outcomes and contracts are kept
-        distinct and always show their period and source.
+        Explore South Africa’s national budget R100 at a time. Compare plans with outcomes, look up
+        your municipality or estimate your income tax privately.
       </p>
       <p className="settings-note">
         No accounts, no advertising and no third-party tracking. Salary inputs and questions stay in

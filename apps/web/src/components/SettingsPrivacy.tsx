@@ -30,7 +30,7 @@ export function SettingsPrivacy() {
         <button type="button" className="settings-row is-button" onClick={() => setAboutOpen(true)}>
           <Info className="settings-glyph" size={21} aria-hidden />
           <span className="settings-copy">
-            <span className="settings-label">About My Tax SA</span>
+            <span className="settings-label">About ourRand</span>
             <small>Independent, account-free guide</small>
           </span>
           <CaretRight size={16} weight="bold" aria-hidden />

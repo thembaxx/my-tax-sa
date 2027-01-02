@@ -12,6 +12,14 @@ This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status]
 4. Mark [x] only after the stated result is demonstrated. Append evidence below with paths, commands, outcomes and remaining limitations. For human, hardware or external approvals, record who verified what, when and for which version. A local pass cannot close those items.
 5. Update STATUS for shipped changes and PRODUCT for changed decisions. Clear Active, set Next and append a handoff even for partial work. Keep unresolved items open. Do not push, publish, spend money, contact others or change external infrastructure without explicit permission.
 
+## Branding
+
+- [x] BR03 Apply owner-selected [ourRand](brand-guidelines.md) to local preview and install assets.
+
+- [x] BR02 Compare three additional [identity concepts](brand/compare.png) alongside one another.
+
+- [x] BR01 Local name, mark, identity board and PWA preview. Clearance remains under S04.
+
 ## Verified starting point
 
 These checks describe the previous local milestone only. Revalidate the release candidate.
@@ -361,3 +369,21 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 - Implemented the audit findings: Ask honesty, aliases, two-part questions, monthly-pay illustration, Afrikaans keywords and answer links; medical-aid clamp and note; Paper contrast and label-in-name fixes; h1, per-route title, heading focus and live regions; landmark, focus rings and definition-list cleanup; 200% text layouts and a 12 px type floor; deferred 3D chunk with font preloads; Back closes sheets; mounted tab state; 44 px hit areas, roving chips and scroll padding; municipality search; System theme default; PWA manifest fields; right-margin dock on wide screens; lighter top-bar blur; quieter card eyebrows and tappable rail dots. Chart-tap navigation from comparison capsules to R100 layers and a pinned fan slice were left out: the two classifications do not map by name. Details in [STATUS](STATUS.md#design-and-ux-audit-follow-up).
 - Checks: oxfmt, oxlint and tsc clean; pnpm test 29/29; pnpm build; node tests/api.mjs; Chromium and WebKit journeys; pnpm exec e2e run 19/19 across 7 files including new tests/ask.e2e.ts; axe-core 4.14.1 clean on landing and all four routes in both themes; size probe reports no text under 12 px; charts, comparison and collections scripts at 320, 390 and 1280 px; editions, inventory, r100 and sculpture scripts pass. Emulation and software WebGL only; no physical device, VoiceOver/TalkBack or real-GPU sign-off.
 - U02/U04/U05/U06, O05/O06 and A01 remain open for the wider evidence they name. Next ID unchanged, F07, once Codex confirms F06. No deployment. Preview 4173 serves this worktree.
+
+### 2027-01-02 · Codex · BR01
+
+Local Randfold concept and usage in [brand guidelines](brand-guidelines.md). Updated visible name, header, icons, Ask and About labels, manifest and theme accents. No publication. Owner decision and S04 clearance pending.
+
+Passed pnpm test (29), pnpm build, node tests/api.mjs and node tests/journey.mjs (Chromium and WebKit 2405 via TEST_WEBKIT). Used TEST_ORIGIN=http://127.0.0.1:4173/ to isolate this production preview from the other worktree on IPv6 localhost. Checked reduced-motion 2D landing geometry at 320, 390, 421 and 1440 px in both themes, no horizontal overflow. Reviewed phone and desktop screenshots. Browser emulation only.
+
+Next F07. Keep the local identity provisional until owner review and clearance.
+
+### 2027-01-02 · Codex · BR02
+
+Added docs/brand/compare.html and compare.png with original hundred.svg, ourrand.svg and trace.svg. Reviewed the desktop comparison and checked stacked layout width at 390 px in emulated Chromium. No product changes. Randfold remains the local preview. No technical blockers. Selection and S04 clearance pending.
+
+Passed pnpm test (29), pnpm build (cached), node tests/api.mjs and node tests/journey.mjs on Chromium and WebKit 2405 against the IPv4 production preview on port 4173. Next F07.
+
+### 2027-01-02 · Codex · BR03
+
+Owner selected ourRand. Applied casing as typed, four-leaf icon, theme accents, PWA metadata and app labels. See docs/brand/ourrand.png. pnpm test (29), pnpm build, node tests/api.mjs and node tests/journey.mjs passed on the IPv4 preview at 127.0.0.1 port 4173 with Chromium and WebKit 2405. Checked 320, 390, 421 and 1440 px in both themes, no horizontal overflow or header collision. Inspected emulated phone and desktop screenshots in the 2D fallback. No hardware validation or publication. No technical blocker. S04 clearance remains open. Next F07.

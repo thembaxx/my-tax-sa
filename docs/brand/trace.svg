@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Trace — a T drawn as a route to a point</title>
+  <path fill="#2922CA" d="M0 5H100L81 24H0ZM0 31H74L48 57V95H28V49H0Z"/>
+  <circle cx="76" cy="78" r="17" fill="#2922CA"/>
+</svg>

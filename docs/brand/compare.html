@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hundred · OurRand · Trace</title>
+<style>
+@font-face{font-family:Geist;src:url(../../apps/web/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:Editorial;src:url(../../apps/web/node_modules/@fontsource-variable/geist-serif/files/geist-serif-latin-elsh-normal.woff2)}
+@font-face{font-family:Mono;src:url(../../apps/web/node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f6;font-family:Geist,sans-serif}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:auto;max-width:1800px}
+article{container-type:inline-size;color:var(--ink);background:var(--paper)}
+.h{--ink:#181713;--key:#ff622d;--paper:#fff3df;--alt:#ffbe31;--mark:url(hundred.svg);--w:1.4}
+.o{--ink:#063f33;--key:#a5f6ac;--paper:#faf5e6;--alt:#ffae89;--mark:url(ourrand.svg);--w:1}
+.t{--ink:#2922ca;--key:#cbcaff;--paper:#f2f4ff;--alt:#68f1f4;--mark:url(trace.svg);--w:1}
+header{height:56cqw;background:var(--key);position:relative;display:grid;place-items:center}
+small,footer,aside,div.palette{font:500 2.7cqw Mono,monospace;letter-spacing:.02em}
+small,footer{position:absolute;left:6cqw;right:6cqw;top:5cqw;display:flex;justify-content:space-between}
+footer{top:auto;bottom:5cqw;font:530 3.6cqw Geist;letter-spacing:-.035em}
+h1{display:flex;align-items:center;font:800 15cqw/.95 Geist;letter-spacing:-.075em;gap:2.8cqw;margin:0}
+i{display:block;aspect-ratio:var(--w);height:12cqw;background:currentColor;mask:var(--mark) center/contain no-repeat}
+.o h1{font:normal 16cqw Editorial;letter-spacing:-.052em}
+.t h1{font:590 17cqw Geist;letter-spacing:-.075em}
+.h h1{letter-spacing:-.055em}.h h1 i{height:14cqw}
+figure{margin:0;background:var(--ink);height:54cqw;position:relative;overflow:hidden;display:flex;align-items:center;padding-left:8cqw}
+figure>i{position:absolute;left:51%;height:74cqw;color:var(--key)}
+.h figure>i{left:37%;height:73cqw}
+.o figure>i{transform:rotate(45deg);height:85cqw;left:58%}
+b{width:27cqw;height:27cqw;background:var(--key);border-radius:26%;display:grid;place-items:center}
+b i{height:16cqw}
+.h b i{height:14cqw}
+section{height:69cqw;padding:6cqw;display:flex;flex-direction:column;justify-content:space-between}
+aside{display:flex;align-items:center;gap:2cqw}
+aside i{height:4cqw}
+p{font:760 13.4cqw/.94 Geist;letter-spacing:-.062em;margin:0}
+.o p{font:normal 14cqw/.98 Editorial;letter-spacing:-.05em}
+.t p{font:490 12.8cqw/1 Geist;letter-spacing:-.062em}
+.h em{background:linear-gradient(transparent 72%,var(--key) 72% 92%,transparent 92%)}
+.o em{background:var(--key);border-radius:50%;padding:0 1cqw}
+.t em{background:var(--alt)}
+em{font-style:normal}
+strong{font:600 3.4cqw Geist;display:flex;align-items:center;gap:3cqw}
+strong:after{content:"→";font-size:5cqw}
+div.palette{display:flex}
+span{flex:1;height:14cqw;display:grid;place-items:center}
+span:first-child{color:var(--paper);background:var(--ink)}
+span:nth-child(2){background:var(--key)}
+span:nth-child(3){background:var(--alt)}
+@media(max-width:740px){main{display:block;max-width:480px}article{margin-bottom:16px}}
+</style>
+<main>
+<article class="h">
+<header>
+  <small>01 / LEARN<div>ZA</div></small>
+  <h1><i></i>Hundred</h1>
+  <footer>The budget, R100 at a time.</footer>
+</header>
+<figure aria-label="App icon and enlarged mark"><b><i></i></b><i></i></figure>
+<section>
+  <aside><i></i>SOUTH AFRICA / NATIONAL BUDGET</aside>
+  <p>Where does<br>your <em>R100</em> go?</p>
+  <strong>Follow the rand</strong>
+</section>
+<div class="palette"><span>#181713</span><span>#FF622D</span><span>#FFBE31</span><span>#FFF3DF</span></div>
+</article>
+<article class="o">
+<header>
+  <small>02 / SHARE<div>ZA</div></small>
+  <h1><i></i>OurRand</h1>
+  <footer>Where our money goes.</footer>
+</header>
+<figure aria-label="App icon and enlarged mark"><b><i></i></b><i></i></figure>
+<section>
+  <aside><i></i>SOUTH AFRICA / NATIONAL BUDGET</aside>
+  <p>Where does<br>your <em>R100</em> go?</p>
+  <strong>Follow the rand</strong>
+</section>
+<div class="palette"><span>#063F33</span><span>#A5F6AC</span><span>#FFAE89</span><span>#FAF5E6</span></div>
+</article>
+<article class="t">
+<header>
+  <small>03 / VERIFY<div>ZA</div></small>
+  <h1><i></i>Trace</h1>
+  <footer>Follow the figures to the source.</footer>
+</header>
+<figure aria-label="App icon and enlarged mark"><b><i></i></b><i></i></figure>
+<section>
+  <aside><i></i>SOUTH AFRICA / NATIONAL BUDGET</aside>
+  <p>Where does<br>your <em>R100</em> go?</p>
+  <strong>Follow the rand</strong>
+</section>
+<div class="palette"><span>#2922CA</span><span>#CBCAFF</span><span>#68F1F4</span><span>#F2F4FF</span></div>
+</article>
+</main></html>
+

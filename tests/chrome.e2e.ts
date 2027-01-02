@@ -81,7 +81,7 @@ test.describe("native chrome, settings and ask", () => {
       "Stats SA",
       "Offline Cache",
       "Local-Only Tax Calculator",
-      "About My Tax SA",
+      "About ourRand",
       "App Version",
     ]) {
       await expect(dialog.getByText(row, { exact: true }).first()).toBeVisible();
@@ -246,7 +246,7 @@ test.describe("native chrome, settings and ask", () => {
 
     const dialog = screen.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("heading", { name: "Ask My Tax SA", level: 2 })).toBeVisible();
+    await expect(dialog.getByRole("heading", { name: "Ask ourRand", level: 2 })).toBeVisible();
     await expect(dialog.getByTestId("chat-question")).toContainText(
       "How much of R100 goes to Health?",
     );

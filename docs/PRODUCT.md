@@ -18,7 +18,7 @@ This is the agreed design direction from rounds 1–11. See [status](STATUS.md) 
 
 - 35–40. Rounded ceramic square layers, stable category colours and icons, realistic bevels and soft contact shadows. Rotate, separate, select and reset with button equivalents. Reserve elaborate motion for meaningful transformations. Use South African geography and currency naturally.
 - 41–45. Geist Serif display headings and hero figures, Geist UI text and tabular sans figures with dimmed precision, Geist Mono only for tiny metadata, local assets and responsive type. Show compact amounts with precise source detail. Floating phone tabs, collapsible titles, remembered routes, accessible sheets, direct inputs and restrained confirmations.
-- 46–50. Motion for interface changes and Three.js for geometry. Keep interactions interruptible, honour reduced motion, opt in to haptics, default silent. Give larger displays a sidebar. Follow device theme or explicit choice. Brand direction is My Tax SA and a miniature stack, pending clearance.
+- 46–50. Motion for interface changes and Three.js for geometry. Keep interactions interruptible, honour reduced motion, opt in to haptics, default silent. Give larger displays a sidebar. Follow device theme or explicit choice. The owner selected [ourRand](brand-guidelines.md) with a four-leaf mark and the tagline “Where our money goes.” Clearance remains open under S04. My Tax SA remains the project name.
 
 ## Offline system · Q51–70
 
