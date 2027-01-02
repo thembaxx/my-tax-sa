@@ -10,13 +10,13 @@ test.describe("places", () => {
   }) => {
     await app.open("/#places");
 
-    await expect(screen.getByRole("heading", { name: "Places", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Places", level: 1 })).toBeVisible();
     await expect(screen.getByTestId("province-rail")).toHaveAttribute("data-visible", "false");
     const deck = screen.getByRole("region", { name: "Province carousel" });
     await expect(deck.getByText("Data coverage")).toHaveCount(9);
     await expect(screen.getByRole("link", { name: "vulekamali" })).toHaveCount(9);
     await expect(screen.getByRole("link", { name: "eTenders OCDS" })).toHaveCount(9);
-    await expect(screen.getByRole("button", { name: /^Gauteng.*data coverage/ })).toBeVisible();
+    await expect(screen.getByRole("button", { name: /^Gauteng.*Data coverage/ })).toBeVisible();
 
     await screen.getByRole("button", { name: /^Gauteng/ }).click();
     const dialog = screen.getByRole("dialog");
@@ -88,5 +88,26 @@ test.describe("places", () => {
     });
     assert.ok(layout.gap >= 8, `content sits ${layout.gap}px above the dock`);
     assert.ok(layout.overflow <= 1, `page overflows horizontally by ${layout.overflow}px`);
+  });
+
+  test("filters the municipality list and closes the sheet on Back", async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await app.open("/#places");
+    await expect(screen.getByRole("heading", { name: "Places", level: 1 })).toBeVisible();
+    await screen.getByRole("button", { name: /^Gauteng/ }).click();
+    const dialog = screen.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    const search = dialog.getByRole("searchbox", { name: "Search municipalities in Gauteng" });
+    await search.fill("Ekurhuleni");
+    await expect(dialog.getByRole("button", { name: /Ekurhuleni/ })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: /City of Johannesburg/ })).toHaveCount(0);
+    await search.fill("Nowhere Town");
+    await expect(dialog.getByText(/No municipality matches/)).toBeVisible();
+    await browser.evaluate(() => history.back());
+    await expect(dialog).toBeHidden();
+    await expect(screen.getByRole("heading", { name: "Places", level: 1 })).toBeVisible();
   });
 });

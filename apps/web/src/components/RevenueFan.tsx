@@ -174,7 +174,7 @@ export function RevenueFan({
           <button
             key={name}
             type="button"
-            aria-label={`${name}: R${n.toLocaleString("en-US")} million, ${(share * 100).toFixed(1)}% of collections`}
+            aria-label={`${name} ${(share * 100).toFixed(1)}% — R${n.toLocaleString("en-US")} million of collections`}
             aria-pressed={i === active}
             onKeyDown={(e) => {
               const step = (
@@ -192,12 +192,12 @@ export function RevenueFan({
             onClick={() => select(i)}
           >
             <span style={{ background: color }} />
-            {name}
-            <b>{(share * 100).toFixed(1)}%</b>
+            {name} <b>{(share * 100).toFixed(1)}%</b>
           </button>
         ))}
         <p className="fan-copy" aria-live="polite">
-          {item.name} · R{item.n.toLocaleString("en-US")} million
+          {item.name} · R{item.n.toLocaleString("en-US")} million · R{(item.share * 100).toFixed(2)}{" "}
+          of every R100
           {active === 3 && !progress && (
             <small className="other-taxes">
               What remains after personal income tax, company tax and VAT.

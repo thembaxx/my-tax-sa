@@ -20,7 +20,7 @@ function Residence() {
     <section className="residence" aria-labelledby="residence-title">
       <div className="section-head">
         <p className="eyebrow">2025 tax year · March 2024 to February 2025</p>
-        <h3 id="residence-title">Personal tax by home province</h3>
+        <h2 id="residence-title">Personal tax by home province</h2>
       </div>
       <p className="tax-caption">
         SARS assessed {money(assessmentTotal)} in personal income tax. This shows what people owed
@@ -89,7 +89,7 @@ export function Collected() {
     <div className="view wrap page receipts">
       <header className="view-head">
         <p className="eyebrow">Tax collected · {year}</p>
-        <h2>Collected</h2>
+        <h1 tabIndex={-1}>Collected</h1>
         <p className="view-lede">Where did each R100 come from?</p>
       </header>
 
@@ -115,7 +115,7 @@ export function Collected() {
 
       <section aria-labelledby="revenue-title">
         <div className="section-head">
-          <h3 id="revenue-title">Where it comes from</h3>
+          <h2 id="revenue-title">Where it comes from</h2>
         </div>
         <Segmented
           className="collection-years"
@@ -130,7 +130,7 @@ export function Collected() {
       <section aria-labelledby="history-title">
         <div className="section-head">
           <p className="eyebrow">Five financial years</p>
-          <h3 id="history-title">Tax collections over time</h3>
+          <h2 id="history-title">Tax collections over time</h2>
         </div>
         <PulseTimeline points={TAX_HISTORY} title="Tax collections over time" />
       </section>

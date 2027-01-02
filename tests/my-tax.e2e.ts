@@ -20,7 +20,7 @@ test.describe("my tax", () => {
 
     await app.open("/#my-tax");
 
-    await expect(screen.getByRole("heading", { name: "My Tax", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "My Tax", level: 1 })).toBeVisible();
     await expect(screen.getByText(/Private estimate/)).toBeVisible();
 
     await screen.getByLabel("Monthly salary").fill("25000");
@@ -76,5 +76,24 @@ test.describe("my tax", () => {
       }),
     );
     assert.equal(/25000|25,000/.test(stored), false, "salary never reaches URL or storage");
+  });
+
+  test("clamps medical aid members to the range the estimate uses", async ({
+    app,
+    browser,
+    screen,
+  }) => {
+    await app.open("/#my-tax");
+    await screen.getByLabel("Monthly salary").fill("25000");
+    const members = screen.getByLabel("Medical aid members");
+    const memberCount = () =>
+      browser.evaluate(
+        () => (document.querySelector("#members") as HTMLInputElement | null)?.value ?? "",
+      );
+    await members.fill("99");
+    await expect.poll(memberCount).toBe("15");
+    await expect(screen.getByText(/Between 0 and 15 members is used/)).toBeVisible();
+    await members.fill("-4");
+    await expect.poll(memberCount).toBe("0");
   });
 });

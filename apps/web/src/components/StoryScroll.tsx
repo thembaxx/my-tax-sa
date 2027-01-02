@@ -21,6 +21,7 @@ const STAGES: { id: Phase; label: string }[] = [
 ];
 
 const compact = window.matchMedia("(max-height: 670px)");
+const SEEK: Record<Phase, number> = { capsule: 0.12, pulse: 0.52, revenue: 0.8 };
 function observeSize(update: () => void) {
   compact.addEventListener("change", update);
   return () => compact.removeEventListener("change", update);
@@ -47,6 +48,15 @@ export function StoryScroll() {
   const glowY = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
   const short = useSyncExternalStore(observeSize, () => compact.matches);
+
+  // The rail doubles as transport: tapping a stage scrolls the story to it.
+  function seek(stage: Phase) {
+    const node = ref.current;
+    if (!node) return;
+    const top = window.scrollY + node.getBoundingClientRect().top;
+    const travel = node.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + travel * SEEK[stage], behavior: reduce ? "auto" : "smooth" });
+  }
   if (reduce || short) {
     return (
       <div className="story-static" data-testid="story-static">
@@ -75,15 +85,21 @@ export function StoryScroll() {
         <motion.span className="story-glow" style={{ y: glowY }} aria-hidden />
         <motion.span className="story-dots" style={{ opacity: dotsOpacity }} aria-hidden />
 
-        <div className="story-chrome" aria-hidden>
-          <div className="story-progress">
+        <div className="story-chrome">
+          <div className="story-progress" aria-hidden>
             <motion.span style={{ scaleX: scrollYProgress }} />
           </div>
-          <ol className="story-rail">
+          <ol className="story-rail" aria-label="Story stages">
             {STAGES.map((stage, index) => (
               <li key={stage.id} className={cx(phase === stage.id && "is-active")}>
-                <span className="story-step">{String(index + 1).padStart(2, "0")}</span>
-                <span className="story-rail-label">{stage.label}</span>
+                <button
+                  type="button"
+                  aria-current={phase === stage.id ? "step" : undefined}
+                  onClick={() => seek(stage.id)}
+                >
+                  <span className="story-step">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="story-rail-label">{stage.label}</span>
+                </button>
               </li>
             ))}
           </ol>

@@ -24,7 +24,7 @@ try {
     assert.equal(await bars.nth(1).getAttribute("aria-pressed"), "true");
     await bars.nth(1).press("End");
     assert.equal(await bars.last().getAttribute("aria-pressed"), "true");
-    await chart.getByRole("button", { name: /^Health:/ }).click();
+    await chart.getByRole("button", { name: /Health:/ }).click();
     assert.match(await status.innerText(), /116.1m under plan/);
     await chart.getByRole("button", { name: /included/ }).click();
     const sheet = p.getByRole("dialog");

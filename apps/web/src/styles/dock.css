@@ -49,3 +49,18 @@
 .dock-icon {
   position: relative;
 }
+
+/* Very wide screens (1800px+): the centred 1160px column leaves room for the Ask bar
+   and dock in the right margin, so they no longer sit over the charts or headings. */
+@media (min-width: 1800px) {
+  .dock,
+  .chat-dock-shell {
+    left: auto;
+    right: max(20px, env(safe-area-inset-right, 0px));
+    width: min(300px, calc(100% - 40px));
+    transform: none;
+  }
+  .page {
+    padding-bottom: 120px;
+  }
+}

@@ -17,14 +17,17 @@ import { Sheet } from "../ui/Sheet";
 import { SPRING } from "../lib/motion";
 import { formatMoney } from "../lib/format";
 import { usePrefs } from "../lib/prefs";
+import { useMemoryState } from "../lib/memory";
 
 export function Spending() {
   const { fiscalYear, setFiscalYear } = usePrefs();
   const reduced = useReducedMotion();
   const [editionOpen, showEdition] = useState(false);
   const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
-  const [active, setActive] = useState(0);
-  const [view, setView] = useState<"layers" | "bars">("layers");
+  // Shared with the landing field, so the category you follow stays chosen.
+  const [chosen, setActive] = useMemoryState("r100-category", 0);
+  const active = Math.min(chosen, rows.length - 1);
+  const [view, setView] = useMemoryState<"layers" | "bars">("spending-view", "layers");
   const wide = useWide();
   // Wide screens already show a bar beside every category, so the switch would repeat it.
   const shownView = wide ? "layers" : view;
@@ -42,7 +45,7 @@ export function Spending() {
         >
           {years[fiscalYear]} · R100 view <Info aria-hidden size={18} />
         </button>
-        <h2>Spending</h2>
+        <h1 tabIndex={-1}>Spending</h1>
         <p className="view-lede">
           {shownView === "bars" ? "Longer bars" : "Thicker layers"} get more of each R100.
         </p>
@@ -94,7 +97,7 @@ export function Spending() {
 
         <div className="section-head">
           <p className="eyebrow">{rows.length} categories · R100 in total</p>
-          <h3 id="scrubber-title">Choose a category</h3>
+          <h2 id="scrubber-title">Choose a category</h2>
         </div>
         <CategoryStrip rows={rows} active={active} onChange={setActive} tracks />
 
@@ -108,7 +111,7 @@ export function Spending() {
         >
           <div className="category-copy">
             <span className="eyebrow">Of every R100</span>
-            <h3>{selected.name}</h3>
+            <h2>{selected.name}</h2>
             <p className="category-detail">{selected.detail}</p>
           </div>
           <div className="category-numbers">
@@ -140,7 +143,7 @@ export function Spending() {
       <section className="compare" aria-labelledby="compare-title">
         <div className="section-head">
           <p className="eyebrow">2024/25 · R million</p>
-          <h3 id="compare-title">Plan vs outcome</h3>
+          <h2 id="compare-title">Plan vs outcome</h2>
         </div>
         <CapsuleCompare />
       </section>

@@ -5,7 +5,7 @@ export default {
   targets: [
     {
       name: "phone",
-      engine: web({ viewport: { width: 390, height: 844 } }),
+      engine: web({ viewport: { width: 390, height: 844 }, colorScheme: "dark" }),
       app: { url: "http://localhost:4173" },
     },
   ],

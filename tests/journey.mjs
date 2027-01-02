@@ -30,11 +30,11 @@ for (const engine of [chromium, webkit]) {
     await p.getByRole("heading", { name: "Spending" }).waitFor();
 
     await button("Health R11.63").click();
-    await p.getByRole("heading", { name: "Health", level: 3 }).waitFor();
+    await p.getByRole("heading", { name: "Health", level: 2 }).waitFor();
     await button("Explore details").click();
     await p.getByRole("heading", { name: "Health over time" }).waitFor();
     await button("Close").click();
-    await p.getByRole("button", { name: /^General public services:/ }).click();
+    await p.getByRole("button", { name: /General public services:/ }).click();
     await p.getByRole("status").getByText("R21,002.5m over plan").waitFor();
 
     await dock("My Tax").click();

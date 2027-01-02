@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { payroll, salaryText } from "../../../../packages/finance";
 import { Sculpture } from "./Sculpture";
 import { PaySplit } from "./PaySplit";
@@ -7,7 +7,8 @@ import { budgetRows, years } from "../data";
 import { usePrefs } from "../lib/prefs";
 import { Money } from "../ui/Money";
 import { Select } from "../ui/Select";
-import { formatMoney, percent } from "../lib/format";
+import { percent } from "../lib/format";
+import { useMemoryState } from "../lib/memory";
 
 const AGE_OPTIONS = [
   { value: "0", label: "Under 65" },
@@ -20,10 +21,13 @@ export function TaxSalary() {
   const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
   const [layer, choose] = useState(0);
   const [personal, setPersonal] = useState(true);
-  const [salary, setSalary] = useState("");
-  const [retirement, setRetirement] = useState("");
-  const [age, setAge] = useState(0);
-  const [members, setMembers] = useState("0");
+  const [salary, setSalary] = useMemoryState("tax-salary", "");
+  const [retirement, setRetirement] = useMemoryState("tax-retirement", "");
+  const [age, setAge] = useMemoryState("tax-age", 0);
+  const [members, setMembers] = useMemoryState("tax-members", "0");
+  const cardRef = useRef<HTMLElement>(null);
+  // A salary restored from this session is already on screen; do not scroll on return.
+  const revealed = useRef(salary.trim().length >= 3);
 
   const parsedSalary = salaryText(salary);
   const parsedRetirement = retirement.trim() ? salaryText(retirement) : "0";
@@ -42,6 +46,21 @@ export function TaxSalary() {
     }
   }, [age, gross, invalidRetirement, invalidSalary, memberCount, retire]);
 
+  // Bring the estimate out from under the fixed bars once there is enough typed.
+  useEffect(() => {
+    if (!result || revealed.current || salary.trim().length < 3) return;
+    revealed.current = true;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    cardRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  }, [result, salary]);
+
+  function updateMembers(raw: string) {
+    if (raw.trim() === "") return setMembers("");
+    const parsed = Number.parseInt(raw, 10);
+    if (!Number.isFinite(parsed)) return;
+    setMembers(String(Math.max(0, Math.min(15, parsed))));
+  }
+
   return (
     <>
       <div className="tax-grid">
@@ -59,11 +78,17 @@ export function TaxSalary() {
                 autoComplete="off"
                 placeholder="e.g. 25,000"
                 value={salary}
+                aria-invalid={invalidSalary || undefined}
+                aria-describedby={invalidSalary ? "salary-error" : undefined}
                 onChange={(event) => setSalary(event.target.value)}
               />
             </span>
           </label>
-          {invalidSalary && <p className="field-error">Enter a salary like 25,000.</p>}
+          {invalidSalary && (
+            <p className="field-error" id="salary-error" role="alert">
+              Enter a salary like 25,000.
+            </p>
+          )}
 
           <div className="field">
             <span id="age-label">Age</span>
@@ -88,16 +113,20 @@ export function TaxSalary() {
                 autoComplete="off"
                 placeholder="0"
                 value={retirement}
+                aria-invalid={invalidRetirement || undefined}
+                aria-describedby={invalidRetirement ? "retirement-error" : undefined}
                 onChange={(event) => setRetirement(event.target.value)}
               />
             </span>
           </label>
           {invalidRetirement && (
-            <p className="field-error">Contribution must be a number up to your salary.</p>
+            <p className="field-error" id="retirement-error" role="alert">
+              Contribution must be a number up to your salary.
+            </p>
           )}
 
-          <label className="field" htmlFor="members">
-            <span>Medical aid members</span>
+          <div className="field">
+            <label htmlFor="members">Medical aid members</label>
             <input
               id="members"
               type="number"
@@ -106,12 +135,21 @@ export function TaxSalary() {
               step={1}
               inputMode="numeric"
               value={members}
-              onChange={(event) => setMembers(event.target.value)}
+              aria-describedby="members-hint"
+              onChange={(event) => updateMembers(event.target.value)}
             />
-          </label>
+            <small className="field-hint" id="members-hint">
+              Between 0 and 15 members is used in the estimate.
+            </small>
+          </div>
         </section>
 
-        <section className="tax-card" aria-label="Estimated monthly tax">
+        <section
+          className="tax-card"
+          ref={cardRef}
+          aria-label="Estimated monthly tax"
+          aria-live="polite"
+        >
           {result ? (
             <>
               <PaySplit
@@ -123,7 +161,7 @@ export function TaxSalary() {
                   { name: "Retirement", value: retire, color: "var(--cyan)" },
                 ]}
               />
-              <dl className="tax-results" aria-live="polite">
+              <dl className="tax-results">
                 <div className="tax-row">
                   <dt>PAYE</dt>
                   <dd data-testid="paye">
@@ -146,10 +184,6 @@ export function TaxSalary() {
                   <dt>PAYE rate</dt>
                   <dd>{percent(result.paye / result.gross, 1)}</dd>
                 </div>
-                <p className="sr-only" aria-live="polite">
-                  Estimated PAYE {formatMoney(result.paye)}, UIF {formatMoney(result.uif)},
-                  take-home {formatMoney(result.net)}.
-                </p>
               </dl>
             </>
           ) : (
@@ -162,7 +196,7 @@ export function TaxSalary() {
       {result && result.paye > 0 && (
         <section className="personal-stack">
           <p className="eyebrow">Monthly income tax · illustration</p>
-          <h3>Where could your tax go?</h3>
+          <h2>Where could your tax go?</h2>
           <Segmented
             label="Show amounts for"
             value={personal ? "paye" : "hundred"}

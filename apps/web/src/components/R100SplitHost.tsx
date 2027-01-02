@@ -1,9 +1,9 @@
-import { lazy, Suspense, useMemo } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import type { SplitRow } from "./split-types";
 import { R100Split2D } from "./R100Split2D";
-import { ChartBoundary, FieldSkeleton } from "../ui/States";
+import { ChartBoundary } from "../ui/States";
 import { IconButton } from "../ui/Button";
 import { supportsWebGL, wantsFallback } from "../lib/webgl";
 import { cx } from "../lib/format";
@@ -11,6 +11,36 @@ import { SPRING } from "../lib/motion";
 import { CategoryStrip } from "./CategoryStrip";
 
 const R100Split = lazy(() => import("./R100Split"));
+
+/**
+ * The 3D field weighs about 236 kB, so the flat field paints first and the
+ * three.js chunk arrives when the browser is idle. Data-saving or small
+ * devices keep the flat field.
+ */
+function useDeferred3D(enabled: boolean) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    const nav = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+      deviceMemory?: number;
+    };
+    if (nav.connection?.saveData || (nav.deviceMemory ?? 8) <= 2) return;
+    let cancelled = false;
+    const arm = () => {
+      if (!cancelled) setReady(true);
+    };
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(arm, { timeout: 1500 })
+      : window.setTimeout(arm, 400);
+    return () => {
+      cancelled = true;
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
+    };
+  }, [enabled]);
+  return ready;
+}
 
 type SplitHostProps = {
   rows: SplitRow[];
@@ -23,6 +53,7 @@ type SplitHostProps = {
 export function R100SplitHost({ rows, active, onChange, dark, showChips = false }: SplitHostProps) {
   const reduce = useReducedMotion();
   const use3d = useMemo(() => !reduce && !wantsFallback() && supportsWebGL(), [reduce]);
+  const ready3d = useDeferred3D(use3d);
   const current = rows[active] ?? rows[0];
   const share = current.fraction * 100;
   const formatted = share.toLocaleString("en-US", {
@@ -59,13 +90,22 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
         tabIndex={0}
         onKeyDown={onKeyDown}
       >
-        {use3d ? (
+        {use3d && ready3d ? (
           <ChartBoundary
             fallback={
               <R100Split2D rows={rows} active={active} label="R100 Split Field" onPick={onChange} />
             }
           >
-            <Suspense fallback={<FieldSkeleton />}>
+            <Suspense
+              fallback={
+                <R100Split2D
+                  rows={rows}
+                  active={active}
+                  label="R100 Split Field"
+                  onPick={onChange}
+                />
+              }
+            >
               <R100Split rows={rows} active={active} dark={dark} onPick={onChange} />
             </Suspense>
           </ChartBoundary>

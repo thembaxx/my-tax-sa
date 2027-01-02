@@ -111,11 +111,11 @@ export function TopBar({
               type="button"
               className="brand"
               onClick={() => go("home")}
-              aria-label="My Tax SA home"
+              aria-label="R100 My Tax SA home"
             >
               <span className="brand-mark" aria-hidden>
                 R100
-              </span>
+              </span>{" "}
               <span className="brand-name">My Tax SA</span>
             </button>
           )}

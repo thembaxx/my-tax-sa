@@ -88,7 +88,7 @@
 
 .rail-index {
   color: var(--text-tertiary);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 

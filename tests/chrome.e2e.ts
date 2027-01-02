@@ -9,7 +9,7 @@ test.describe("native chrome, settings and ask", () => {
     screen,
   }) => {
     await app.open("/#spending");
-    await expect(screen.getByRole("heading", { name: "Spending", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Spending", level: 1 })).toBeVisible();
 
     const nav = screen.getByRole("navigation", { name: "Primary" });
     const dockWeight = (label: string) =>
@@ -49,7 +49,7 @@ test.describe("native chrome, settings and ask", () => {
     assert.equal(await dockWeight("Places"), "regular");
 
     await nav.getByRole("button", { name: "Places", exact: true }).click();
-    await expect(screen.getByRole("heading", { name: "Places", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Places", level: 1 })).toBeVisible();
     assert.equal(await dockWeight("Places"), "fill");
     assert.equal(await dockWeight("Spending"), "regular");
 
@@ -121,7 +121,7 @@ test.describe("native chrome, settings and ask", () => {
     await expect(screen.getByRole("dialog")).toBeHidden();
 
     await nav.getByRole("button", { name: "Spending", exact: true }).click();
-    await expect(screen.getByRole("heading", { name: "Spending", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Spending", level: 1 })).toBeVisible();
     const chipHeights = await browser.evaluate(() =>
       [...document.querySelectorAll(".scrub-chip")].map((chip) =>
         Math.round(chip.getBoundingClientRect().height),
@@ -155,7 +155,7 @@ test.describe("native chrome, settings and ask", () => {
     screen,
   }) => {
     await app.open("/#spending");
-    await expect(screen.getByRole("heading", { name: "Spending", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Spending", level: 1 })).toBeVisible();
     await expect(screen.getByRole("button", { name: "Budget year 2026/27" })).toBeVisible();
     await screen.getByRole("button", { name: "Budget year 2026/27" }).click();
     await screen.getByRole("button", { name: /2027\/28 estimate/ }).click();
@@ -166,7 +166,7 @@ test.describe("native chrome, settings and ask", () => {
       .getByRole("navigation", { name: "Primary" })
       .getByRole("button", { name: "Places", exact: true })
       .click();
-    await expect(screen.getByRole("heading", { name: "Places", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Places", level: 1 })).toBeVisible();
     await screen.getByRole("button", { name: "National, viewing Eastern Cape" }).click();
     await screen.getByRole("button", { name: "Gauteng", exact: true }).click();
     await expect(screen.getByRole("button", { name: "National, viewing Gauteng" })).toBeVisible();
@@ -212,7 +212,7 @@ test.describe("native chrome, settings and ask", () => {
     });
 
     await app.open("/#spending");
-    await expect(screen.getByRole("heading", { name: "Spending", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Spending", level: 1 })).toBeVisible();
 
     const chatDock = screen.getByTestId("chat-dock");
     const dock = screen.getByRole("navigation", { name: "Primary" });
@@ -307,7 +307,7 @@ test.describe("native chrome, settings and ask", () => {
 
   test("keeps dark theme text at WCAG AA contrast", async ({ app, browser, screen }) => {
     await app.open("/#spending");
-    await expect(screen.getByRole("heading", { name: "Spending", level: 2 })).toBeVisible();
+    await expect(screen.getByRole("heading", { name: "Spending", level: 1 })).toBeVisible();
     await screen.getByRole("button", { name: "Settings" }).click();
     await expect(screen.getByRole("dialog")).toBeVisible();
 

@@ -30,6 +30,8 @@
 }
 
 /* The bar has no edge. Content fades under it instead of meeting a line. */
+/* The bar has no edge. Content fades under it instead of meeting a line; a gradient
+   costs far less than a full-width blur repainting on every scroll frame. */
 .topbar {
   border-bottom: 0;
   background: none;
@@ -40,8 +42,7 @@
   position: absolute;
   inset: 0 0 -20px;
   z-index: -1;
-  background: linear-gradient(var(--canvas) 40%, transparent);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(var(--canvas) 62%, transparent);
   mask-image: linear-gradient(#000 62%, transparent);
   content: "";
   pointer-events: none;
@@ -116,11 +117,19 @@
   width: 100%;
   max-width: 36rem;
   margin: 10px 0 14px;
+  /* With large text the five years keep their width and scroll sideways. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.collection-years::-webkit-scrollbar {
+  display: none;
 }
 
 .collection-years button {
+  flex: 1 0 auto;
   padding: 0 2px;
-  font-size: clamp(0.7rem, 3.2vw, 0.9rem);
+  font-size: clamp(var(--text-xs), 3.2vw, 0.9rem);
 }
 
 @media (forced-colors: active) {

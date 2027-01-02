@@ -88,7 +88,6 @@ export function ProvinceDeck({
             <button
               type="button"
               className="place-card-main"
-              aria-label={`${name} — ${coverage.label} data coverage, ${assessed.toLocaleString("en-US")} million rand in assessed personal income tax · 2024/25`}
               onClick={() => {
                 if (!moved.current) onOpen(index);
                 moved.current = false;
@@ -101,7 +100,7 @@ export function ProvinceDeck({
                     className="province-focus"
                     transition={SPRING}
                   >
-                    <span className="place-card-index mono">
+                    <span className="place-card-index mono" aria-hidden>
                       {String(index + 1).padStart(2, "0")}
                       <span> / 09</span>
                     </span>
@@ -111,7 +110,7 @@ export function ProvinceDeck({
                   <span className="province-focus is-placeholder" aria-hidden />
                 ) : (
                   <span className="province-focus">
-                    <span className="place-card-index mono">
+                    <span className="place-card-index mono" aria-hidden>
                       {String(index + 1).padStart(2, "0")}
                       <span> / 09</span>
                     </span>
@@ -125,7 +124,7 @@ export function ProvinceDeck({
                   <i>R</i>
                   {assessed.toLocaleString("en-US")}
                   <i>m</i>
-                </b>
+                </b>{" "}
                 personal income tax assessed in 2024/25
               </span>
               <CoverageBadge level={coverage.label} />
