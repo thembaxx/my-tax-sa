@@ -1,4 +1,5 @@
-import { useRef, useEffect, useMemo, useState } from "react";
+import { useCategoryStrip } from "../lib/useCategoryStrip";
+import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { Sculpture } from "../components/Sculpture";
 import { Projects } from "../components/Projects";
@@ -17,19 +18,7 @@ export function Spending() {
   const { fiscalYear } = usePrefs();
   const rows = useMemo(() => budgetRows(fiscalYear), [fiscalYear]);
   const [active, setActive] = useState(0);
-  const strip = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const node = strip.current;
-    const chip = node?.children[active];
-    if (!node || !chip) return;
-    const a = node.getBoundingClientRect(),
-      b = chip.getBoundingClientRect();
-    if (b.left < a.left || b.right > a.right)
-      node.scrollBy({
-        left: b.left - a.left + (b.width - a.width) / 2,
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-      });
-  }, [active]);
+  const strip = useCategoryStrip(active);
   const [detailOpen, setDetailOpen] = useState(false);
   const peak = Math.max(...rows.map((r) => r.fraction));
   const selected = rows[active] ?? rows[0];
@@ -99,6 +88,18 @@ export function Spending() {
             </Button>
           </div>
         </motion.article>
+        <details className="pool-note">
+          <summary>How does the R100 split work?</summary>
+          <p>
+            Government pools taxes with other income and borrows to cover the shortfall. We divide
+            each category by total planned spending and multiply by R100. This shows the national
+            mix, not where your own payment went.
+          </p>
+          <p>
+            Treasury rounds these figures to the nearest R100 million. We round each share to cents,
+            so they may add up to slightly more or less than R100.
+          </p>
+        </details>
       </section>
 
       <section className="compare" aria-labelledby="compare-title">

@@ -1,3 +1,4 @@
+import { illustrativeShare } from "../../../../packages/finance";
 import { lazy, Suspense, useSyncExternalStore, useMemo, useRef, useState } from "react";
 import { animate, motion, useSpring, useMotionValue, useScroll } from "motion/react";
 import { CaretLeft, CaretRight, Stack, ArrowCounterClockwise } from "@phosphor-icons/react";
@@ -10,7 +11,7 @@ function subscribe(update: () => void) {
   return () => query.removeEventListener("change", update);
 }
 const Layers3D = lazy(() => import("./Layers3D"));
-export type Layer = { name: string; color: string; fraction: number };
+export type Layer = { name: string; color: string; fraction: number; value: number; total: number };
 export function Sculpture({
   rows,
   active,
@@ -152,7 +153,7 @@ export function Sculpture({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.18 }}
           >
-            {formatMoney(item.fraction * base)}
+            {formatMoney(illustrativeShare(base, item))}
           </motion.strong>
         </div>
         <button type="button" aria-label="Next layer" onClick={() => step(1)}>

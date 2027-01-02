@@ -61,4 +61,17 @@ SHA-256 on retrieval
 
 ## F02 release inventory
 
-[Displayed metrics](METRICS.md) and [source checks](sources.json) cover the bundled public app, including manually entered facts and derived views. The release matched the local API at review. This is a point-in-time inventory. Runtime data still comes from the bundled snapshots. National job versions and nine local query results have regression checks. Detail digests cover normalized values. The local and province answers now use audited spending and assessed rand amounts. Local details distinguish spending history, selected costs, revenue and national contracts. The shared tile map skips zero shares. F03 still needs to evaluate how tiny positive shares appear.
+[Displayed metrics](METRICS.md) and [source checks](sources.json) cover the bundled public app, including manually entered facts and derived views. The release matched the local API at review. This is a point-in-time inventory. Runtime data still comes from the bundled snapshots. National job versions and nine local query results have regression checks. Detail digests cover normalized values. The local and province answers now use audited spending and assessed rand amounts. Local details distinguish spending history, selected costs, revenue and national contracts. The shared tile map skips zero shares. F03 replaced minimum whole tiles with fractional colours.
+
+## F03 · R100 verification
+
+Rechecked the ten expenditure rows for every column of [2026 Budget Highlights, p. 1](https://archive.treasury.gov.za/documents/National%20Budget/2026/2026%20Budget%20Highlights.pdf#page=1). Source receipt in [sources.json](sources.json), key budget. Codex engineering check on 2027-01-02. The published allocated expenditure subtotal is excluded to avoid double counting.
+
+| Period | Sum of rounded components, R billion | Published total, R billion |
+| --- | ---: | ---: |
+| 2025/26 revised | 2,578.9 | 2,578.9 |
+| 2026/27 original | 2,669.6 | 2,669.7 |
+| 2027/28 forecast | 2,768.2 | 2,768.1 |
+| 2028/29 forecast | 2,893.4 | 2,893.4 |
+
+Display amounts use the published denominator. Only the tile geometry uses the component sum so the grid fills exactly, with no balancing entry. The 2025/26 dash means zero reserve. For 2026/27 the R5 billion reserve displays as R0.19 and shares the final tile. The colour key is an editorial choice. See tests/r100.test.ts for the independent source-order fixture, colours, zero and cent rounding cases.

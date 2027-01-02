@@ -1,3 +1,4 @@
+import { useCategoryStrip } from "../lib/useCategoryStrip";
 import { lazy, Suspense, useMemo } from "react";
 import { useReducedMotion } from "motion/react";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
@@ -21,6 +22,7 @@ type SplitHostProps = {
 export function R100SplitHost({ rows, active, onChange, dark, showChips = false }: SplitHostProps) {
   const reduce = useReducedMotion();
   const use3d = useMemo(() => !reduce && !wantsFallback() && supportsWebGL(), [reduce]);
+  const strip = useCategoryStrip(active);
   const current = rows[active] ?? rows[0];
   const share = current.fraction * 100;
   const formatted = share.toLocaleString("en-US", {
@@ -102,7 +104,7 @@ export function R100SplitHost({ rows, active, onChange, dark, showChips = false 
       </div>
 
       {showChips && (
-        <div className="scrubber" role="group" aria-label="Choose a spending category">
+        <div ref={strip} className="scrubber" role="group" aria-label="Choose a spending category">
           {rows.map((row, index) => (
             <button
               key={row.name}

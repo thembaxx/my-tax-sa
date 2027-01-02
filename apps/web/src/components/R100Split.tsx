@@ -13,14 +13,25 @@ type SplitProps = {
 };
 
 const STEP = 1.04;
-const COUNT = SPLIT_COLS * SPLIT_COLS;
 
 function Tiles({ rows, active, dark, onPick }: SplitProps) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const dragging = useRef(false);
   const invalidate = useThree((state) => state.invalidate);
-  const zs = useRef<number[]>(Array.from({ length: COUNT }, () => 0));
-  const map = useMemo(() => buildTileMap(rows), [rows]);
+
+  const map = useMemo(
+    () =>
+      buildTileMap(rows).flatMap((pieces, tile) =>
+        pieces.map(({ offset, width, category }) => ({
+          category,
+          width,
+          x: ((tile % SPLIT_COLS) - 4.5) * STEP + (offset + width / 2 - 0.5) * 0.92,
+          y: (4.5 - Math.floor(tile / SPLIT_COLS)) * STEP,
+        })),
+      ),
+    [rows],
+  );
+  const zs = useMemo(() => new Float32Array(map.length), [map]);
   const geometry = useMemo(() => new RoundedBoxGeometry(0.92, 0.92, 0.24, 4, 0.2), []);
   const material = useMemo(
     () =>
@@ -58,16 +69,11 @@ function Tiles({ rows, active, dark, onPick }: SplitProps) {
   useLayoutEffect(() => {
     const current = mesh.current;
     if (!current) return;
-    const { dummy, color, base } = helpers;
-    for (let index = 0; index < COUNT; index += 1) {
-      const row = Math.floor(index / SPLIT_COLS);
-      const col = index % SPLIT_COLS;
-      const category = map[index] ?? 0;
+    const { color, base } = helpers;
+    for (let index = 0; index < map.length; index += 1) {
+      const { category } = map[index];
       const lit = category === active;
-      dummy.position.set((col - 4.5) * STEP, (4.5 - row) * STEP, 0);
-      dummy.updateMatrix();
-      current.setMatrixAt(index, dummy.matrix);
-      color.copy(base[category] ?? base[0]).multiplyScalar(lit ? 1 : 0.2);
+      color.copy(base[category]).multiplyScalar(lit ? 1 : dark ? 0.38 : 0.46);
       current.setColorAt(index, color);
     }
     current.instanceMatrix.needsUpdate = true;
@@ -79,17 +85,16 @@ function Tiles({ rows, active, dark, onPick }: SplitProps) {
     const current = mesh.current;
     if (!current) return;
     const { dummy } = helpers;
-    const ease = Math.min(1, Math.min(delta, 0.05) * 9);
+    const ease = 1 - Math.exp(-Math.min(delta, 0.05) * 17);
     let moving = false;
-    for (let index = 0; index < COUNT; index += 1) {
-      const category = map[index] ?? 0;
-      const target = category === active ? 0.42 : 0;
-      const next = zs.current[index] + (target - zs.current[index]) * ease;
-      zs.current[index] = Math.abs(target - next) < 0.002 ? target : next;
-      if (zs.current[index] !== target) moving = true;
-      const row = Math.floor(index / SPLIT_COLS);
-      const col = index % SPLIT_COLS;
-      dummy.position.set((col - 4.5) * STEP, (4.5 - row) * STEP, zs.current[index]);
+    for (let index = 0; index < map.length; index += 1) {
+      const { category, width, x, y } = map[index];
+      const target = category === active ? 0.375 : 0;
+      const next = zs[index] + (target - zs[index]) * ease;
+      zs[index] = Math.abs(target - next) < 0.002 ? target : next;
+      if (zs[index] !== target) moving = true;
+      dummy.position.set(x, y, zs[index]);
+      dummy.scale.set(width, 1, 1 + zs[index] * 0.4);
       dummy.updateMatrix();
       current.setMatrixAt(index, dummy.matrix);
     }
@@ -99,16 +104,17 @@ function Tiles({ rows, active, dark, onPick }: SplitProps) {
 
   function pick(event: ThreeEvent<PointerEvent>) {
     if (event.instanceId === undefined) return;
-    const category = map[event.instanceId];
+    const category = map[event.instanceId]?.category;
     if (category !== undefined && category !== active) onPick(category);
   }
 
   return (
     <instancedMesh
       ref={mesh}
-      args={[geometry, material, COUNT]}
+      args={[geometry, material, map.length]}
       frustumCulled={false}
       onPointerDown={(event) => {
+        if (!event.isPrimary || event.button !== 0) return;
         event.stopPropagation();
         dragging.current = true;
         pick(event);
@@ -133,7 +139,7 @@ export default function R100Split({ rows, active, dark, onPick }: SplitProps) {
       dpr={[1, 2]}
       camera={{ position: [0, 0, 18.2], fov: 34 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      style={{ touchAction: "none" }}
+      style={{ touchAction: "pan-y pinch-zoom" }}
     >
       <ambientLight intensity={dark ? 1.15 : 1.55} />
       <directionalLight position={[4, 6, 10]} intensity={2.4} />

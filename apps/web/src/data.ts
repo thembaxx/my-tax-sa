@@ -9,19 +9,7 @@ import {
 import municipal from "./municipal.json";
 import detail from "./detail.json";
 
-export const DATA_COLORS = [
-  "#FFEE66",
-  "#FFAD87",
-  "#FF5A2C",
-  "#FF5CA8",
-  "#A78BFA",
-  "#2E7BFF",
-  "#5CE1FF",
-  "#7DFFB3",
-  "#F59E0B",
-  "#FFEE66",
-] as const;
-
+export const DATA_COLORS = financeCategories.map(([, color]) => color);
 export const CATEGORY_DETAILS = financeCategories.map(([, , detailText]) => detailText);
 export const CATEGORY_COLORS = financeCategories.map((_, i) => DATA_COLORS[i % DATA_COLORS.length]);
 

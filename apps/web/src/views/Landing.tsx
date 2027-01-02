@@ -1,5 +1,12 @@
 import { useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
+import {
+  useSpring,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "motion/react";
 import {
   ArrowDown,
   ArrowRight,
@@ -58,10 +65,11 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
   const [active, setActive] = useState(0);
   const heroRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: scroll } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
+  const scrollYProgress = useSpring(scroll, { stiffness: 240, damping: 32, restDelta: 0.001 });
   const tilt = useTransform(scrollYProgress, [0, 0.3], [0, 14]);
   const fieldScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.9]);
   const fieldY = useTransform(scrollYProgress, [0, 0.3], [0, -26]);
@@ -98,8 +106,7 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
               Where does your <em className="hero-r">R100</em> go?
             </motion.h1>
             <motion.p variants={rise} className="hero-lede">
-              Every rand of national spending, split into one hundred tiles. Scrub the field, then
-              follow the money down to your province, your municipality and your payslip.
+              Each tile is R1. A split tile funds more than one category. Tap a colour to explore.
             </motion.p>
             <motion.div variants={rise} className="hero-actions">
               <Button
@@ -118,11 +125,11 @@ export function Landing({ go, dark }: { go: (route: string) => void; dark: boole
             </motion.div>
             <motion.dl variants={rise} className="hero-facts">
               <div>
-                <dt>One rand</dt>
+                <dt>R100</dt>
                 <dd>100 tiles</dd>
               </div>
               <div>
-                <dt>Functions</dt>
+                <dt>Categories</dt>
                 <dd>{rows.length}</dd>
               </div>
               <div>

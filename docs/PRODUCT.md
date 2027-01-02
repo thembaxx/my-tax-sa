@@ -95,3 +95,7 @@ Keep the selected amount and layer controls together. Phones use a horizontal ca
 ### Reading public figures
 
 Keep the [metric inventory](METRICS.md) and its source records current when figures change. Provincial residence assessments are amounts of personal income tax. Local spending totals for different years belong in a history, with costs and revenue grouped separately. Each local amount opens its Treasury query. A missing entry is distinct from a reported zero. Use zero tiles for a zero amount and keep the precise labelled share available.
+
+### Fractional R100 tiles
+
+The landing grid always contains 100 tiles. A boundary can split a tile across several categories. Represent the smallest positive share proportionally, and keep the named controls and amounts accessible even when a fragment is too narrow to tap. The published total determines the readout. Use the same category colours in the grid, Spending and My Tax. Personal allocations illustrate pooled spending financed by taxes, other income and borrowing.

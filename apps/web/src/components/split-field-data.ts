@@ -1,33 +1,23 @@
 import type { SplitRow } from "./split-types";
-
 export const SPLIT_COLS = 10;
-
-export function splitCounts(rows: SplitRow[]): number[] {
-  const raw = rows.map((row) => Math.max(0, row.fraction) * 100);
-  const counts = raw.map((value) => (value === 0 ? 0 : Math.max(1, Math.floor(value))));
-  let diff = 100 - counts.reduce((sum, count) => sum + count, 0);
-  const order = raw
-    .map((value, index) => ({ index, remainder: value - Math.floor(value) }))
-    .filter(({ index }) => raw[index] > 0)
-    .sort((a, b) => b.remainder - a.remainder);
-  for (const { index } of order) {
-    if (diff <= 0) break;
-    counts[index] += 1;
-    diff -= 1;
-  }
-  const largestFirst = [...counts.keys()].sort((a, b) => counts[b] - counts[a]);
-  for (const index of largestFirst) {
-    if (diff >= 0) break;
-    if (counts[index] > 1) {
-      counts[index] -= 1;
-      diff += 1;
+type Piece = { category: number; offset: number; width: number };
+// The printed components may differ from the total by R0.1bn. Scale area only,
+// leaving the official denominator intact for the monetary readouts.
+export function buildTileMap(rows: SplitRow[]): Piece[][] {
+  const units = rows.map((row) => Math.round(row.value * 10));
+  const sum = units.reduce((a, b) => a + b, 0);
+  if (!sum || units.some((n) => !Number.isSafeInteger(n) || n < 0))
+    throw new RangeError("Invalid tile weights");
+  const tiles: Piece[][] = Array.from({ length: 100 }, () => []);
+  let start = 0;
+  units.forEach((weight, category) => {
+    const end = start + weight * 100;
+    while (start < end) {
+      const tile = Math.floor(start / sum);
+      const next = Math.min((tile + 1) * sum, end);
+      tiles[tile].push({ category, offset: (start % sum) / sum, width: (next - start) / sum });
+      start = next;
     }
-  }
-  return counts;
-}
-
-export function buildTileMap(rows: SplitRow[]): number[] {
-  return splitCounts(rows).flatMap((count, category) =>
-    Array.from({ length: count }, () => category),
-  );
+  });
+  return tiles;
 }

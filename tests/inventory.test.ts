@@ -67,6 +67,6 @@ test("F03: each budget displays 100 tiles and no tile for a zero amount", () => 
     const rows = budget(year, national.budget);
     const tiles = buildTileMap(rows);
     assert.equal(tiles.length, 100);
-    assert(tiles.every((i) => rows[i].value > 0));
+    assert(tiles.flat().every(({ category }) => rows[category].value > 0));
   }
 });

@@ -34,7 +34,7 @@ export function R100Split2D({
       role="img"
       aria-label={label}
       onPointerDown={(event) => {
-        if (!onPick) return;
+        if (!onPick || !event.isPrimary || event.button !== 0) return;
         dragging.current = true;
         pick(event);
         try {
@@ -53,25 +53,24 @@ export function R100Split2D({
         dragging.current = false;
       }}
     >
-      {tiles.map((category, index) => {
-        const row = rows[category] ?? rows[0];
-        const isActive = category === active;
-        return (
-          <motion.span
-            key={index}
-            data-cat={category}
-            className="split-tile"
-            style={{ background: row.color, zIndex: isActive ? 2 : 1 }}
-            initial={false}
-            animate={{
-              opacity: isActive ? 1 : 0.2,
-              scale: isActive ? 1.06 : 1,
-              y: isActive ? -2 : 0,
-            }}
-            transition={reduce ? { duration: 0 } : SPRING}
-          />
-        );
-      })}
+      {tiles.map((pieces, index) => (
+        <span key={index} className="tile-cell">
+          {pieces.map(({ category, width }) => {
+            const isActive = active === category;
+            return (
+              <motion.span
+                key={category}
+                className="split-tile"
+                data-cat={category}
+                initial={false}
+                style={{ background: rows[category].color, width: width * 100 + "%" }}
+                animate={{ opacity: isActive ? 1 : 0.46, y: reduce || !isActive ? 0 : -2 }}
+                transition={reduce ? { duration: 0 } : SPRING}
+              />
+            );
+          })}
+        </span>
+      ))}
     </div>
   );
 }

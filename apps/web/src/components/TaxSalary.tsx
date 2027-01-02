@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { payroll, salaryText } from "../../../../packages/finance";
 import { Sculpture } from "./Sculpture";
-import { budgetRows } from "../data";
+import { budgetRows, years } from "../data";
 import { usePrefs } from "../lib/prefs";
 import { Money } from "../ui/Money";
 import { Select } from "../ui/Select";
@@ -169,8 +169,8 @@ export function TaxSalary() {
             base={personal ? result.paye : 100}
           />
           <p className="muted">
-            This applies national spending shares to your estimate. Your tax goes into a shared
-            pool.
+            Illustration based on the {years[fiscalYear]}. Taxes go into a shared pool. Government
+            also borrows to pay for services. We can't trace your individual payment.
           </p>
         </section>
       )}

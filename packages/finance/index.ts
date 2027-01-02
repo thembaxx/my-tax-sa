@@ -14,7 +14,7 @@ export const totals = [2578.9, 2669.7, 2768.1, 2893.4];
 export const categories = [
   [
     "Learning and culture",
-    "#ffbe22",
+    "#FFEE66",
     "Schools, universities, skills training, libraries, sport and the arts.",
     514.3,
     527.2,
@@ -23,7 +23,7 @@ export const categories = [
   ],
   [
     "Social development",
-    "#ff7028",
+    "#FFAD87",
     "Social grants and services for children, older people and people with disabilities.",
     412.2,
     446.6,
@@ -32,7 +32,7 @@ export const categories = [
   ],
   [
     "Debt-service costs",
-    "#ff4763",
+    "#FF5A2C",
     "The cost of servicing government debt, mainly interest on borrowed money.",
     420.6,
     432.4,
@@ -41,7 +41,7 @@ export const categories = [
   ],
   [
     "Health",
-    "#f05aba",
+    "#FF5CA8",
     "Public hospitals, clinics, medicine and healthcare workers.",
     295.4,
     310.4,
@@ -50,7 +50,7 @@ export const categories = [
   ],
   [
     "Community development",
-    "#ae79ff",
+    "#A78BFA",
     "Housing, municipal services, public transport and neighbourhood infrastructure.",
     291,
     294.3,
@@ -59,7 +59,7 @@ export const categories = [
   ],
   [
     "Economic development",
-    "#697dff",
+    "#2E7BFF",
     "Transport networks, agriculture, industry and support for economic activity.",
     269.1,
     283.9,
@@ -68,7 +68,7 @@ export const categories = [
   ],
   [
     "Peace and security",
-    "#39bfff",
+    "#5CE1FF",
     "Police, courts, corrections and national defence.",
     268.2,
     274.6,
@@ -77,7 +77,7 @@ export const categories = [
   ],
   [
     "General public services",
-    "#22d9ad",
+    "#7DFFB3",
     "Public administration, revenue collection and the institutions that run government.",
     86.5,
     84.4,
@@ -86,7 +86,7 @@ export const categories = [
   ],
   [
     "Financial asset payments",
-    "#8fe562",
+    "#F59E0B",
     "Payments for financial assets, such as investments in public entities.",
     21.6,
     10.8,
@@ -95,7 +95,7 @@ export const categories = [
   ],
   [
     "Contingency reserve",
-    "#dfec41",
+    "#FB7185",
     "An amount set aside for unforeseen spending needs.",
     0,
     5,
@@ -112,6 +112,7 @@ export function budget(y = 1, plan?: { totals: number[]; values: number[][] }) {
       detail,
       values,
       value: values[y],
+      total: (plan?.totals ?? totals)[y],
       fraction: values[y] / (plan?.totals ?? totals)[y],
     };
   });
@@ -187,4 +188,20 @@ export function salaryText(input: string) {
   if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(v)) return v.replaceAll(",", "");
   if (!/^\d{1,12}([.,]\d{0,2})?$/.test(v)) return null;
   return v.replace(",", ".");
+}
+
+// Highlights amounts are in tenths of a billion. Round only once, at the final cent.
+export function illustrativeShare(base: number, row: { value: number; total: number }) {
+  const cents = Math.round(base * 100),
+    part = Math.round(row.value * 10),
+    whole = Math.round(row.total * 10);
+  if (
+    ![cents, part, whole].every(Number.isSafeInteger) ||
+    cents < 0 ||
+    part < 0 ||
+    whole <= 0 ||
+    part > whole
+  )
+    throw new RangeError("Invalid share");
+  return Number((2n * BigInt(cents) * BigInt(part) + BigInt(whole)) / (2n * BigInt(whole))) / 100;
 }

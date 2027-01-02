@@ -590,3 +590,25 @@
     margin-top: 4px;
   }
 }
+
+.pool-note {
+  grid-column: 1/-1;
+  margin-top: 10px;
+  font-size: 0.93rem;
+}
+.pool-note summary {
+  cursor: pointer;
+  line-height: 1.45;
+  padding: 14px 0;
+  width: fit-content;
+}
+.pool-note p {
+  max-width: 68ch;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+.personal-stack .muted {
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
