@@ -319,5 +319,5 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 
 - Reconciled both archived Table 8 PDFs against the snapshot and independent fixtures. Reviewed both W2 classification and entity annexures. See reports.md for rounding, reserve and coverage differences. No snapshot change.
 - Shared the comparison between Spending and the landing story. Added signed percentages, report links, depth shading, drag, keyboard navigation and a reduced-motion alternative to scroll entry. Inspected Chromium phone and desktop screenshots.
-- Verification so far includes 23 passing unit tests and comparison checks at 320, 390 and 1280 px. Physical gestures and screen readers remain open. Vite warns about large chunks.
+- Verified 65b4b53 with 23 unit tests, production build and offline cache, API/admin checks, Chromium and WebKit journeys, comparison checks at 320, 390 and 1280 px and all 14 phone e2e tests. The API test now allows three minutes for startup under load and fails early on server exit. Physical gestures and screen readers remain open. Vite warns about large chunks.
 - Next F05. At release freeze check for new budgets, adjustments and outcomes. Keep the original 2024/25 comparison pinned until a new pair passes review. Local preview 4173, API 4410, automatic imports off.
