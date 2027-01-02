@@ -119,39 +119,73 @@
 }
 
 .place-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px 12px;
+  gap: 4px 12px;
   width: 100%;
-  padding: 14px;
+  padding: 12px 14px;
   text-align: left;
+  transition: background-color 0.18s;
+}
+
+.place-row:hover {
+  background: var(--surface-soft);
+}
+
+.place-row:active {
+  background: color-mix(in srgb, var(--text) 7%, var(--surface));
 }
 
 .place-row-main {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
 }
 
 .place-row-main strong {
   font-size: 0.92rem;
-  font-weight: 650;
+  font-weight: 640;
   letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: pretty;
 }
 
 .place-row-main .mono {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+}
+
+.place-row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
 }
 
 .place-row-money {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-variant-numeric: tabular-nums;
   font-weight: 620;
   letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.place-row .coverage-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.place-row .coverage-badge {
+  padding: 2px 8px 2px 7px;
+  font-size: 0.68rem;
+  gap: 5px;
 }
 
 .place-detail-value {

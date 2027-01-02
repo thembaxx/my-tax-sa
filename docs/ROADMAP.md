@@ -1,6 +1,6 @@
 # My Tax SA · Production checklist and agent handoff
 
-**State** Local preview. No public release. **Next** F06. **Active** None. **Blocked** None recorded for F06. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
+**State** Local preview. No public release. **Next** F07. **Active** None. **Blocked** None recorded. U02/U04/U05/U06 remain open for broader release-gate evidence (320-1920 px baselines, hardware gestures, VoiceOver/TalkBack, performance).
 
 This is the shared work queue. [Product](PRODUCT.md) records decisions, [Status](STATUS.md) records shipped behaviour and limitations, and [README](../README.md) covers local setup. Read [AGENTS.md](../AGENTS.md) first. The latest user instruction takes precedence. Keep these files consistent.
 
@@ -34,7 +34,7 @@ Start in packages/finance, apps/workers/national.mjs, comparison.mjs and docs/sp
 - [x] F03 Verify each R100 year, component totals, zero reserve, category colours and rounding against source cases. Explain pooled taxes and borrowing, and label personal shares as illustrative. Test tiny, zero and large amounts.
 - [x] F04 Independently reconcile the original plan, reserve and outcome against both Table 8 editions. Verify comparable entities and category definitions. Show scope changes, estimates and publication dates. Test zero denominator, sign, rounding and missing values.
 - [x] F05 Check newest available budget, adjustments and outcomes at release freeze. Keep revised estimates distinct from outcomes. Document which vintages can be compared and why others are unavailable.
-- [ ] F06 Verify collection totals, residual categories and trends against SARS tables. Keep cash collection separate from assessed personal tax by residence. Show denominator, tax year, coverage and unknown locations.
+- [x] F06 Verify collection totals, residual categories and trends against SARS tables. Keep cash collection separate from assessed personal tax by residence. Show denominator, tax year, coverage and unknown locations.
 - [ ] F07 Verify provincial transfers and municipal queries, authority codes, reporting periods, audit status and missing places. Reconcile sample metro, local and district records. Prevent double counting across spheres.
 - [ ] F08 Review payroll against current SARS rules with a qualified reviewer. Test each bracket and rebate boundary, ages, UIF caps, retirement limits, medical members, employer costs, monthly/annual equivalence and invalid inputs. Show exclusions and effective dates.
 - [ ] F09 Add tax-year rollover handling and expiry warnings. Test an outdated offline package, unsupported tax situations and a changed rate table. Keep historic rules reproducible.
@@ -328,3 +328,12 @@ OpenCode / maintenance / local workspace, pushed to `master`.
 - The year caption opens an offline report guide. Category detail buttons change years without losing the selected layer. Ask guards unavailable financial years and stages.
 - Passed lint, 25 unit tests, production build with offline cache, API/admin, Chromium and WebKit journeys and 14 phone e2e tests. Ran node tests/editions-browser.mjs at 320, 390 and 1280 px and inspected phone and desktop previews. Hardware validation and large bundle warnings remain open.
 - Next F06. Reconcile SARS tables 1.5 and 2.10 independently and document denominators, residual taxes and unknown locations. Local preview 4173 and API 4410, scheduled imports off.
+
+### 2027-01-02 | F06 complete, U02/U04/U05 UI polish pass
+
+- Verified the staged F06 collections work: SARS Table 1.5 totals, residual other taxes and endpoint trend stay separate from assessed personal tax by residence. Evidence, denominators and unknown-location limits are in [reports](reports.md).
+- UI polish: the pulse compare band reads as a cyan-edged capsule with 40 px drag handles, hover/active fill and focus rings; the peak pill is restyled; capsule columns lift 2 px when selected with hover feedback; the Revenue Fan list becomes a two-column grid with a full-width caption on phone story widths; Collected year thumbs share the app spring; place rows use a two-column grid with aligned amount and coverage badge. No financial data changed.
+- Verified: pnpm exec oxfmt --check clean, oxlint clean, pnpm test 27/27, node tests/api.mjs passed, pnpm build exit 0 (36 PWA precache entries, 1954.08 KiB; index 662,994 B, CSS 84,922 B), pnpm exec e2e run 14/14 across 6 files, node tests/collections-browser.mjs passed at 390, 1280 and 320 px, Chromium and WebKit journeys passed (TEST_WEBKIT pointed at installed webkit-2405). Phone 390x844 and desktop 1440x900 screenshot tour in Ink and Paper showed no console or page errors and scrollWidth equalled clientWidth on both. Emulation only; no physical device, screen-reader or real-GPU checks.
+- Changed paths: staged F06 imports (packages/finance/collections.ts, apps/workers/national.mjs, tests/collections.test.ts, tests/collections-browser.mjs, tests/national.test.ts, docs/METRICS.md, docs/PRODUCT.md, docs/reports.md), apps/web/src (RevenueFan, TopBar, PlaceRow, ask, Collected, viz/capsule/pulse/places styles), docs/ROADMAP.md, docs/STATUS.md. Committed and pushed to origin/master.
+- Running services: production preview on 127.0.0.1:4173 (dist index-BfA6pJ3C.js, index-B77fS6SB.css). The API ran only as the ephemeral test server. No deployment.
+- Next F07. First action: verify provincial equitable share transfers and municipal queries against Treasury tables, authority codes and reporting periods, and prevent double counting across spheres. U-gates still need 320-1920 px baselines, assistive technology and hardware validation.

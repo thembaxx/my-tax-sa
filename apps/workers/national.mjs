@@ -1,3 +1,4 @@
+import { assessmentCoverage, taxMix } from "../../packages/finance/collections.ts";
 import { contracts } from "./contracts.mjs";
 import { compareTables } from "./comparison.mjs";
 import { treasury, sars, provinces } from "../../packages/finance/index.ts";
@@ -85,18 +86,24 @@ export function collections(first, second) {
     const matches = [...table.matchAll(new RegExp(year + " " + pattern.source, "g"))];
     requireData(matches.length === 1, "Invalid collection row " + year);
     const [pit, cit, vat, total] = matches[0].slice(1).map(amount);
-    const other = total - pit - cit - vat;
-    requireData(other > 0 && pit > 0 && cit > 0 && vat > 0, "Invalid tax residual");
-    return { year, values: [pit, vat, cit, other], total };
+    return { year, values: taxMix(total, pit, cit, vat), total };
   });
   requireData(
-    clean(second).includes("Table 2.10: Assessed individual taxpayers by province, 2024 - 2025"),
+    clean(second).includes(
+      "Table 2.10: Assessed individual taxpayers by province, 2024 - 2025 (based on taxpayers’ residence)",
+    ),
     "Unexpected assessment years",
   );
   const rows = second.split("Percentage of total")[0].split("\n").map(clean);
+  const tableRows = rows.filter((row) => /^[A-Za-z -]+ \d[ \d]*$/.test(row));
+  requireData(tableRows.length === provinces.length + 1, "Unexpected residence rows");
   const assessed = [...provinces.map((p) => p[0]), "Total"].map((name) => {
     const lines = rows.filter((l) => l.startsWith(name + " "));
     requireData(lines.length === 1, "Missing or duplicate " + name);
+    if (name === "Total") {
+      const count = assessmentCoverage.assessed.toLocaleString("en-US").replaceAll(",", " ");
+      requireData(lines[0].includes(" " + count + " "), "Assessment coverage changed");
+    }
     const match = requireData(
       lines[0].slice(name.length + 1).match(/^[\d ]+ (\d{1,3} \d{3}) \d{3} \d{3}$/),
       "Invalid assessment " + name,
@@ -104,10 +111,7 @@ export function collections(first, second) {
     return requireData(amount(match[1]), "Invalid assessed amount");
   });
   const assessmentTotal = assessed.pop();
-  requireData(
-    Math.abs(assessed.reduce((a, b) => a + b, 0) - assessmentTotal) <= 4,
-    "Assessment total mismatch",
-  );
+  requireData(assessed.reduce((a, b) => a + b, 0) === assessmentTotal, "Assessment total mismatch");
   return { history, assessed, assessmentTotal };
 }
 export function projects(page) {

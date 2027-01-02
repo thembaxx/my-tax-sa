@@ -44,10 +44,15 @@ test("SARS nominal collections and residence stay separate", () => {
       )
       .join(" ");
   const second = [
-    "Table 2.10: Assessed individual taxpayers by province, 2024 - 2025",
+    "Table 2.10: Assessed individual taxpayers by province, 2024 - 2025 (based on taxpayers’ residence)",
     ...[...provinces, ["Total", 641431] as const].map(
       ([name, n]) =>
-        name + " 111 222 111 222 111 222 111 222 111 222 111 222 " + fmt(n) + " 100 200",
+        name +
+        " 111 222 111 222 111 222 111 222 " +
+        (name === "Total" ? "8 715 336" : "111 222") +
+        " 111 222 " +
+        fmt(n) +
+        " 100 200",
     ),
   ].join("\n");
   assert.deepEqual(collections(first, second), national.tax);

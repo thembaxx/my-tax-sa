@@ -7,30 +7,36 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { revenue, DATA_COLORS } from "../data";
+import { revenue, DATA_COLORS, release } from "../data";
 import { SPRING } from "../lib/motion";
 
-const total = revenue.reduce((s, [, n]) => s + n, 0);
-const sectors = revenue.map(([name, n], i) => {
-  const share = n / total;
-  const start = revenue.slice(0, i).reduce((s, [, v]) => s + v, 0) / total;
-  // Angle encodes the exact share. Ribs are texture, never rounded units of money.
-  const ribs = Math.round(share * 84);
-  return { name, n, share, start, color: DATA_COLORS[[0, 3, 4, 6][i]], ribs };
-});
+const history = release.national.tax.history;
+const mixes = history.map(({ total, values }) =>
+  revenue.map(([name], i) => {
+    const n = values[i],
+      share = n / total;
+    const start = values.slice(0, i).reduce((sum, v) => sum + v, 0) / total;
+    return {
+      name,
+      n,
+      share,
+      start,
+      color: DATA_COLORS[[0, 3, 4, 6][i]],
+      ribs: Math.max(1, Math.round(share * 84)),
+    };
+  }),
+);
 function Petals({
-  index,
+  sector,
   selected,
-  progress,
 }: {
-  index: number;
+  sector: (typeof mixes)[number][number];
   selected: boolean;
-  progress: MotionValue<number>;
 }) {
-  const { start, share, ribs, color } = sectors[index];
+  const { start, share, ribs, color } = sector;
   const id = useId().replace(/:/g, "");
   const reduce = useReducedMotion();
-  const turn = useTransform(progress, [0.68, 0.88], [-42, 0]);
+
   const step = (share * 360) / ribs;
   const half = Math.tan((step * Math.PI) / 360);
   return (
@@ -43,47 +49,52 @@ function Petals({
         </linearGradient>
       </defs>
       <motion.g
-        style={{ rotate: reduce ? 0 : turn, transformOrigin: "0px 0px", transformBox: "view-box" }}
+        className={selected ? "raised-petals" : undefined}
+        animate={{ opacity: selected ? 1 : 0.76 }}
+        initial={false}
+        transition={reduce ? { duration: 0 } : SPRING}
       >
-        <motion.g
-          animate={{ opacity: selected ? 1 : 0.76, scale: selected ? 1.045 : 1 }}
-          initial={false}
-          transition={reduce ? { duration: 0 } : SPRING}
-          style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
-        >
-          {Array.from({ length: ribs }, (_, j) => {
-            const radius = 119 + 14 * Math.sin((Math.PI * (j + 0.5)) / ribs);
-            const x = radius * half;
-            return (
-              <path
-                key={j}
-                transform={"rotate(" + step * (j + 0.5) + ")"}
-                fill={"url(#" + id + ")"}
-                d={`M ${-68 * half} -68 L ${-x} -${radius - 6} Q ${-x} -${radius} 0 -${radius} Q ${x} -${radius} ${x} -${radius - 6} L ${68 * half} -68 Z`}
-              />
-            );
-          })}
-        </motion.g>
+        {Array.from({ length: ribs }, (_, j) => {
+          const radius = (selected ? 124 : 119) + 14 * Math.sin((Math.PI * (j + 0.5)) / ribs);
+          const x = radius * half;
+          return (
+            <path
+              key={j}
+              transform={"rotate(" + step * (j + 0.5) + ")"}
+              fill={"url(#" + id + ")"}
+              d={`M ${-68 * half} -68 L ${-x} -${radius - 6} Q ${-x} -${radius} 0 -${radius} Q ${x} -${radius} ${x} -${radius - 6} L ${68 * half} -68 Z`}
+            />
+          );
+        })}
       </motion.g>
     </g>
   );
 }
 
-export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
+export function RevenueFan({
+  progress,
+  year = history.length - 1,
+}: {
+  progress?: MotionValue<number>;
+  year?: number;
+}) {
+  const sectors = mixes[year];
   const flower = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: flower, offset: ["start end", "center center"] });
   const arrival = useSpring(scrollYProgress, { stiffness: 190, damping: 27 });
   const phase = progress ?? arrival;
+  const turn = useTransform(phase, [0.68, 0.88], [-42, 0]);
+  const pitch = useTransform(arrival, [0, 1], [18, 0]);
   const [active, select] = useState(0);
   const drag = useRef<number | null>(null);
   const item = sectors[active];
   function scrub(e: React.PointerEvent<SVGSVGElement>) {
-    const r = e.currentTarget.getBoundingClientRect();
+    const r = flower.current!.getBoundingClientRect();
     const dx = e.clientX - r.left - r.width / 2,
       dy = e.clientY - r.top - r.height / 2;
     if (Math.hypot(dx, dy) < r.width * 0.215 || Math.hypot(dx, dy) > r.width * 0.5) return;
-    const rotation = reduce ? 0 : -42 * Math.max(0, Math.min(1, (0.88 - phase.get()) / 0.2));
+    const rotation = reduce ? 0 : turn.get();
     const f = (Math.atan2(dx, -dy) / (2 * Math.PI) + 1 - rotation / 360) % 1;
     select(
       Math.max(
@@ -94,11 +105,19 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
   }
   return (
     <div className="fan" data-testid="revenue-fan">
-      <div ref={flower} className="fan-flower">
-        <svg
+      <motion.div
+        ref={flower}
+        className="fan-flower"
+        style={reduce || progress ? undefined : { rotateX: pitch, transformPerspective: 800 }}
+      >
+        <motion.svg
           aria-hidden="true"
           viewBox="0 0 300 300"
-          style={{ touchAction: "pan-y pinch-zoom" }}
+          style={{
+            touchAction: "pan-y pinch-zoom",
+            rotate: reduce ? 0 : turn,
+            transformOrigin: "50% 50%",
+          }}
           onPointerDown={(e) => {
             if (e.isPrimary && e.button === 0) {
               drag.current = e.pointerId;
@@ -108,6 +127,9 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
           }}
           onPointerMove={(e) => {
             if (drag.current === e.pointerId) scrub(e);
+          }}
+          onPointerUp={() => {
+            drag.current = null;
           }}
           onPointerCancel={() => {
             drag.current = null;
@@ -127,13 +149,13 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
               strokeWidth="3"
             />
             {sectors.map((s, i) => (
-              <Petals key={s.name} index={i} selected={active === i} progress={phase} />
+              <Petals key={s.name} sector={s} selected={active === i} />
             ))}
           </g>
-        </svg>
+        </motion.svg>
         <div className="fan-centre" aria-hidden>
           <motion.span
-            key={item.name}
+            key={item.name + year}
             initial={reduce ? false : { opacity: 0.5, y: 3 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.16 }}
@@ -142,7 +164,7 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
           </motion.span>
           of R100
         </div>
-      </div>
+      </motion.div>
       <div className="fan-list" role="group" aria-label="Tax receipts by source">
         {sectors.map(({ name, n, share, color }, i) => (
           <button
@@ -172,6 +194,11 @@ export function RevenueFan({ progress }: { progress?: MotionValue<number> }) {
         ))}
         <p className="fan-copy" aria-live="polite">
           {item.name} · R{item.n.toLocaleString("en-US")} million
+          {active === 3 && !progress && (
+            <small className="other-taxes">
+              What remains after personal income tax, company tax and VAT.
+            </small>
+          )}
         </p>
       </div>
     </div>

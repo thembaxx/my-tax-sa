@@ -7,7 +7,7 @@ import { IconButton } from "../ui/Button";
 import { Popover } from "../ui/Popover";
 
 const TITLES: Record<string, string> = {
-  collected: "2025/26",
+  collected: "SARS",
   "my-tax": "2026/27",
 };
 

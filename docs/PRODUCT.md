@@ -107,3 +107,7 @@ Use the original plan and reported outcome for the same financial year. Keep the
 ## Budget years
 
 Changing the year from a category keeps that category selected. An estimate stays an estimate after year-end. The R100 view uses one publication across its four years. A newer summary or departmental adjustment cannot replace one of its totals. Ask should explain unavailable stages and years instead of substituting the selected plan.
+
+## Tax collected
+
+Changing the collection year moves the total and the fan together, preserving the selected tax. Keep the timeline range independent. The province section stays on its own assessment year and can switch units. Never use residence as a breakdown of national cash receipts or interpret an absent unknown-address row as zero.

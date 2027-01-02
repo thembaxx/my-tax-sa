@@ -71,7 +71,7 @@
 
 .pulse-plot {
   position: relative;
-  height: 172px;
+  height: 176px;
   margin: 34px 12px 0;
   background-image: repeating-linear-gradient(
     180deg,
@@ -92,14 +92,20 @@
 
 .pulse-band {
   position: absolute;
-  top: -6px;
-  bottom: 0;
+  top: -8px;
+  bottom: -2px;
   z-index: 1;
-  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 26%, var(--hairline));
+  border-radius: 20px;
   background: color-mix(in srgb, var(--text) 4%, transparent);
   cursor: grab;
   touch-action: none;
+  transition: border-color 0.2s;
+}
+
+.pulse-band:hover,
+.pulse-band:active {
+  border-color: color-mix(in srgb, var(--cyan) 42%, var(--hairline));
 }
 
 .pulse-band:active {
@@ -112,8 +118,8 @@
   border-radius: inherit;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--cyan) 16%, transparent),
-    color-mix(in srgb, var(--cyan) 2%, transparent) 62%,
+    color-mix(in srgb, var(--cyan) 18%, transparent),
+    color-mix(in srgb, var(--cyan) 3%, transparent) 62%,
     transparent
   );
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent);
@@ -127,7 +133,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 18px;
+  width: 20px;
   height: 100%;
   transform: translateX(-50%);
   pointer-events: none;
@@ -136,10 +142,10 @@
 .pulse-tick {
   position: relative;
   display: block;
-  width: 4px;
+  width: 5px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--text) 34%, transparent);
-  opacity: 0.55;
+  background: color-mix(in srgb, var(--text) 44%, transparent);
+  opacity: 0.72;
   transition:
     opacity 0.24s var(--spring),
     background 0.24s var(--spring),
@@ -150,9 +156,9 @@
   position: absolute;
   top: -7px;
   left: 50%;
-  width: 11px;
-  height: 11px;
-  border: 1px solid color-mix(in srgb, var(--text) 28%, transparent);
+  width: 12px;
+  height: 12px;
+  border: 1px solid color-mix(in srgb, var(--text) 34%, transparent);
   border-radius: 50%;
   background: inherit;
   content: "";
@@ -190,16 +196,20 @@
   z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
+  gap: 5px;
+  padding: 4px 9px;
   border-radius: var(--radius-pill);
   background: var(--lime);
   color: #0a0a0a;
-  font-size: 0.6rem;
-  font-weight: 720;
-  letter-spacing: 0.02em;
+  font-size: 0.64rem;
+  font-weight: 740;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--lime) 48%, transparent);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 18%),
+    0 4px 12px rgb(0 0 0 / 22%),
+    0 0 18px color-mix(in srgb, var(--lime) 52%, transparent);
 }
 
 .pulse-peak i {
@@ -211,12 +221,14 @@
 
 .pulse-handle {
   position: absolute;
-  top: -10px;
-  bottom: -8px;
+  top: -12px;
+  bottom: -10px;
   z-index: 3;
   display: grid;
   place-items: center;
-  width: 34px;
+  width: 40px;
+  padding: 0;
+  border-radius: var(--radius-pill);
   transform: translateX(-50%);
   cursor: ew-resize;
   touch-action: none;
@@ -228,24 +240,41 @@
   width: 2px;
   height: 100%;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--text) 40%, transparent);
+  background: color-mix(in srgb, var(--text) 42%, transparent);
+  transition: width 0.16s var(--spring);
 }
 
 .pulse-handle span::after {
   position: absolute;
-  top: -3px;
+  top: -4px;
   left: 50%;
-  width: 13px;
-  height: 13px;
-  margin-left: -6.5px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
   border: 2px solid var(--surface);
   border-radius: 50%;
   background: var(--text);
   content: "";
+  transition: transform 0.16s var(--spring);
 }
 
+.pulse-handle:hover span,
 .pulse-handle:active span {
   width: 3px;
+}
+
+.pulse-handle:hover span::after,
+.pulse-handle:active span::after {
+  transform: scale(1.12);
+}
+
+.pulse-handle:focus-visible {
+  outline: none;
+}
+
+.pulse-handle:focus-visible span::after {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 
 .pulse-handle.is-a span::after {
@@ -288,12 +317,17 @@
 }
 
 .pulse-label .mono {
-  font-size: 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: -0.03em;
 }
 
 .pulse-label.is-lit > span:first-child {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 650;
+}
+
+.pulse-label.is-lit .mono {
+  color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

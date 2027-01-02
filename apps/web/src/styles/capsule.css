@@ -22,12 +22,18 @@
   scroll-snap-align: center;
   transition:
     color 0.2s,
-    background 0.2s;
+    background 0.2s,
+    transform 0.24s var(--spring);
+}
+
+.capsule-col:hover {
+  color: var(--text);
 }
 
 .capsule-col.is-selected {
   color: var(--text);
-  background: color-mix(in srgb, var(--c) 6%, transparent);
+  background: color-mix(in srgb, var(--c) 9%, transparent);
+  transform: translateY(-2px);
 }
 
 .capsule-value {
@@ -48,12 +54,13 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 46px;
-  height: 158px;
+  width: 48px;
+  height: 160px;
   overflow: visible;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--c) 7%, transparent);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
   transition:
     border-color 0.25s,
     box-shadow 0.25s;
@@ -61,7 +68,9 @@
 
 .capsule-col.is-selected .capsule-track {
   border-color: color-mix(in srgb, var(--c) 72%, var(--hairline));
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 8%),
+    0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent);
 }
 
 .capsule-name {
@@ -93,7 +102,7 @@
 .capsule-sleeve::before {
   content: "";
   position: absolute;
-  inset: 0 -3px auto;
+  inset: -1px -4px auto;
   height: 2px;
   background: var(--text);
   border-radius: 2px;
@@ -236,6 +245,11 @@
 }
 .story-panel .comparison-key {
   margin-top: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .capsule-col.is-selected {
+    transform: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

@@ -17,7 +17,7 @@ import {
   municipalRows,
 } from "../data";
 import { payroll, rates, sars } from "../../../../packages/finance";
-import { formatMoney, percent } from "./format";
+import { formatMoney } from "./format";
 
 export type AskSource = { label: string; href: string };
 export type AskAnswer = { text: string; sources: AskSource[] };
@@ -99,24 +99,66 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
     };
   }
 
+  const provinceIndex = provinces.findIndex(([name]) => q.includes(name.toLowerCase()));
+  if (provinceIndex >= 0 && !/salary|payroll|payslip|paye/.test(q)) {
+    const [name, assessed] = provinces[provinceIndex];
+    const coverage = coverageOfProvince(provinceIndex);
+    return {
+      text: `${name} had R${assessed.toLocaleString("en-US")} million in personal income tax assessed for 2024/25, based on where taxpayers lived. This is ${((100 * assessed) / release.national.tax.assessmentTotal).toFixed(1)}% of R${release.national.tax.assessmentTotal.toLocaleString("en-US")} million assessed. This table gives no separate amount for unknown addresses or provincial cash collections. Municipal baseline coverage is ${coverage.label} (${coverage.available} of ${coverage.total} tracked fields). Residence assessments are separate from provincial transfers.`,
+      sources: [SRC.sars, SRC.municipal],
+    };
+  }
+
   if (
-    /where.*(money|tax).*come|tax collected|collections|sars|revenue|personal income tax|\bvat\b/.test(
+    /where.*(money|tax).*come|tax collected|collections|sars|revenue|personal income tax|company tax|corporate income tax|other taxes|\bvat\b/.test(
       q,
     )
   ) {
-    const total = revenue.reduce((sum, [, value]) => sum + value, 0);
-    const match = revenue.find(([name]) => q.includes(name.toLowerCase()));
-    if (match) {
+    const { history } = release.national.tax;
+    const requested = q.match(/\b20\d{2}\s*[-/]\s*(?:20)?\d{2}\b/g);
+    const row = requested
+      ? history.find((r) => r.year === requested[0].slice(0, 4) + "/" + requested[0].slice(-2))
+      : history.at(-1);
+    if (!row || (requested?.length ?? 0) > 1)
       return {
-        text: `${match[0]} contributed ${formatMoney(match[1] / 1e6, 2)} trillion, or ${percent(match[1] / total, 1)} of every R100 collected by SARS in 2025/26.`,
+        text: "Select one of the five collection years in Collected. The series starts in 2009/10 and ends in 2025/26, with four years between points.",
         sources: [SRC.sars],
       };
-    }
+    const { year, total, values } = row;
+    const i = revenue.findIndex(
+      ([name]) =>
+        q.includes(name.toLowerCase()) ||
+        (name === "Corporate income tax" && q.includes("company tax")),
+    );
+    if (i !== -1)
+      return {
+        text:
+          "In " +
+          year +
+          ", " +
+          revenue[i][0] +
+          " accounted for " +
+          formatMoney(values[i], 0) +
+          " million of " +
+          formatMoney(total, 0) +
+          " million collected, or " +
+          formatMoney((values[i] / total) * 100, 2) +
+          " of every R100." +
+          (i === 3 ? " This is what remains after personal income tax, company tax and VAT." : ""),
+        sources: [SRC.sars],
+      };
     const mix = revenue
-      .map(([name, value]) => `${name} ${formatMoney((value / total) * 100, 1)}`)
+      .map(([name], j) => name + " " + formatMoney((values[j] / total) * 100, 2))
       .join(", ");
     return {
-      text: `SARS collected ${formatMoney(total, 0)} million in 2025/26 (about ${formatMoney(total / 1e6, 2)} trillion). Of every R100: ${mix}.`,
+      text:
+        "SARS collected " +
+        formatMoney(total, 0) +
+        " million in " +
+        year +
+        ". Each R100 included " +
+        mix +
+        ".",
       sources: [SRC.sars],
     };
   }
@@ -186,16 +228,6 @@ export function answerQuestion(input: string, defaultYear = 1): AskAnswer {
         budgetCoverage +
         " Other reports include 2025/26 SARS collections, the audited municipal baseline for the year ending June 2024, a 2024/25 plan-versus-outcome comparison, and June–July 2026 eTenders contracts. The app shell and dataset are precached for offline use.",
       sources: [SRC.review, SRC.sars, SRC.municipal],
-    };
-  }
-
-  const provinceIndex = provinces.findIndex(([name]) => q.includes(name.toLowerCase()));
-  if (provinceIndex >= 0) {
-    const [name, assessed] = provinces[provinceIndex];
-    const coverage = coverageOfProvince(provinceIndex);
-    return {
-      text: `${name} had R${assessed.toLocaleString("en-US")} million in personal income tax assessed for 2024/25, based on where taxpayers lived. Municipal baseline coverage is ${coverage.label} (${coverage.available} of ${coverage.total} tracked fields). Residence assessments are separate from provincial transfers.`,
-      sources: [SRC.sars, SRC.municipal],
     };
   }
 
